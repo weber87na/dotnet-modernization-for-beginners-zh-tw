@@ -4,7 +4,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/overview)，即可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/overview)，即可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 在 Visual Studio 中使用 GitHub Copilot 升級既有 .NET 應用程式。
