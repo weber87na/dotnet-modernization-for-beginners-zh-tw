@@ -11,19 +11,19 @@ Azure 的核心成果是評估與經審查的規劃，而非部署。
 
 ## 從這裡開始
 
-- [參考指南](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/modernization-reference.md)：範圍、範例專屬的選擇、核准界限、證據限制與目前的產品文件。
-- [課程總覽](https://microsoft.github.io/dotnet-modernization-for-beginners/content/README.md)：目標、七章節學習路徑與先決條件。
+- [參考指南](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/docs/modernization-reference.md)：範圍、範例專屬的選擇、核准界限、證據限制與目前的產品文件。
+- [課程總覽](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/README.md)：目標、七章節學習路徑與先決條件。
 
 ## 主題
 
-- [設定](https://microsoft.github.io/dotnet-modernization-for-beginners/content/03-prerequisites/README.md)：Windows、Visual Studio、SDK、執行階段與 LocalDB 要求。
-- [評估](https://microsoft.github.io/dotnet-modernization-for-beginners/content/04-assessment/README.md)：相容性發現事項與應用程式要求。
-- [規劃](https://microsoft.github.io/dotnet-modernization-for-beginners/content/05-planning/README.md)：升級選擇、範圍與驗收檢查。
-- [執行與驗證](https://microsoft.github.io/dotnet-modernization-for-beginners/content/06-upgrade-execution/README.md)：經審查規劃的執行、實際應用程式檢查與復原。
-- [Azure 評估與計畫](https://microsoft.github.io/dotnet-modernization-for-beginners/content/07-cloud/README.md)：無需登入、佈建或部署的雲端就緒程度。
+- [設定](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/03-prerequisites/README.md)：Windows、Visual Studio、SDK、執行階段與 LocalDB 要求。
+- [評估](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/04-assessment/README.md)：相容性發現事項與應用程式要求。
+- [規劃](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/05-planning/README.md)：升級選擇、範圍與驗收檢查。
+- [執行與驗證](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/06-upgrade-execution/README.md)：經審查規劃的執行、實際應用程式檢查與復原。
+- [Azure 評估與計畫](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/07-cloud/README.md)：無需登入、佈建或部署的雲端就緒程度。
 
 ## 範例與證據
 
-- [已完成的參考資料](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/modernized/README.md)：提供的實作，而非學員產生的應用程式正確性的證明。
-- [先前的 BookCatalog 範例執行](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/assessments/bookcatalog/README.md)：帶有未完成檢查的歷史觀察。
-- [驗證與證據](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/validation.md)：來源審查、參考測試與平台檢查所能確立的事項。
+- [已完成的參考資料](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/examples/modernized/README.md)：提供的實作，而非學員產生的應用程式正確性的證明。
+- [先前的 BookCatalog 範例執行](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/examples/assessments/bookcatalog/README.md)：帶有未完成檢查的歷史觀察。
+- [驗證與證據](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/docs/validation.md)：來源審查、參考測試與平台檢查所能確立的事項。

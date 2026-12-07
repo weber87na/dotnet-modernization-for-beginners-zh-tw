@@ -79,7 +79,7 @@ test("repository-only guidance stays out of the course site", {
   const readmes = documents.filter(path => path === "README.md" || path.endsWith("/README.md"));
   for (const path of readmes) {
     const source = read(path);
-    const siteUrl = `https://microsoft.github.io/dotnet-modernization-for-beginners/${routeForPath(path)}`;
+    const siteUrl = `https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/${routeForPath(path)}`;
     assert.match(source, /<!-- repo-only:start -->[\s\S]*<!-- repo-only:end -->/);
     assert.ok(source.includes(siteUrl), `${path} should link to its generated page`);
     assert.doesNotMatch(read(`_site/content/${path}`), /偏好網頁版體驗/);

@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=02-introduction%2Fcode%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=02-introduction%2Fcode%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 `SimpleLegacyApp` 是一個小型的 SDK 樣式 .NET Framework 4.8 主控台專案。

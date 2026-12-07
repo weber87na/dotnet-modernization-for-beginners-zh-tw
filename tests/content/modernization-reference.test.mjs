@@ -9,7 +9,7 @@ import { selectPublicContent } from "../../webpage/tools/public-content.mjs";
 const root = resolve(import.meta.dirname, "../..");
 const read = path => readFileSync(join(root, path), "utf8");
 const guide = "docs/modernization-reference.md";
-const contentRoot = "https://microsoft.github.io/dotnet-modernization-for-beginners/content/";
+const contentRoot = "https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/";
 const indexedPaths = [...read("llms.txt").matchAll(/\[[^\]]+\]\((https:[^)]+)\)/g)].map(match => {
   assert.ok(match[1].startsWith(contentRoot), `Index links must serve public Markdown: ${match[1]}`);
   return match[1].slice(contentRoot.length);

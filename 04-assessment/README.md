@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？** [在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/01-assessment)，可獲得最佳閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？** [在課程網站開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/01-assessment)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 評估是升級流程的第一部分。

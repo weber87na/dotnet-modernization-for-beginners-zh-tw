@@ -104,7 +104,7 @@
 
 ## 不使用網站介面閱讀
 
-相同的 Markdown 可在儲存庫中取得，也可作為[純網站內容](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/modernization-reference.md)取得。
+相同的 Markdown 可在儲存庫中取得，也可作為[純網站內容](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/content/docs/modernization-reference.md)取得。
 兩種格式都不需要 JavaScript 即可讀取來源。
-公開的 [llms.txt 索引](https://microsoft.github.io/dotnet-modernization-for-beginners/llms.txt)連結到選定的 Markdown 來源。
+公開的 [llms.txt 索引](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/llms.txt)連結到選定的 Markdown 來源。
 它是探索輔助工具，不保證搜尋引擎或程式設計代理程式會使用它。

@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=shared-legacy-app%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=shared-legacy-app%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 BookCatalog 是一個使用 .NET Framework 4.8、EF6 與 SQL Server LocalDB 的 ASP.NET MVC 5 應用程式。

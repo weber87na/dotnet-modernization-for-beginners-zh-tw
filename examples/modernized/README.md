@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=examples%2Fmodernized%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=examples%2Fmodernized%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 你將執行一個已完成的 .NET 10 應用程式，讓你瀏覽書籍、新增書籍，並保留你的變更。

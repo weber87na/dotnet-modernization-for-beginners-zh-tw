@@ -3,7 +3,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁體驗？** [在課程網站開啟此頁](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=webpage%2FREADME.md)，以獲得最佳閱讀體驗與導覽。
+> **偏好網頁體驗？** [在課程網站開啟此頁](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=webpage%2FREADME.md)，以獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 閱讀器以課程的 README 作為來源。請編輯那些檔案，而不是產生的 HTML。

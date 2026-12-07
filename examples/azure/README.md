@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=examples%2Fazure%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=examples%2Fazure%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 請在完成必要的 [Azure 評估與計畫](../../07-cloud/README.md)之後，將這些檔案與[選用的部署實驗室](../../07-cloud/deployment.md)一起使用。

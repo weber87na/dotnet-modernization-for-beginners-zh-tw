@@ -3,7 +3,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/00-introduction)，即可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/00-introduction)，即可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 BookCatalog 是一個小型的 .NET Framework 4.8 網頁應用程式，用來追蹤書籍。

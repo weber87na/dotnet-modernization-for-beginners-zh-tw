@@ -16,7 +16,7 @@ for (const base of ["/workshop/", "http://127.0.0.1:4193/"]) {
     expect(index.ok()).toBeTruthy();
     expect(index.headers()["content-type"]).toContain("text/plain");
     const text = await index.text();
-    const prefix = "https://microsoft.github.io/dotnet-modernization-for-beginners/";
+    const prefix = "https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/";
     const links = [...text.matchAll(/\[[^\]]+\]\((https:[^)]+)\)/g)];
     expect(links).toHaveLength(10);
     for (const [, url] of links) {

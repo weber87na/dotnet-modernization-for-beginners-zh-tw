@@ -3,7 +3,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **想用網頁版閱讀？**[在課程網站開啟此頁](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=examples%2Fassessments%2Fbookcatalog%2FREADME.md)，可取得最佳閱讀體驗與導覽。
+> **想用網頁版閱讀？**[在課程網站開啟此頁](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=examples%2Fassessments%2Fbookcatalog%2FREADME.md)，可取得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 本頁呈現課程開始前完成的 BookCatalog 工作：一次既有應用程式啟動，以及後續的評估、規劃與升級嘗試。

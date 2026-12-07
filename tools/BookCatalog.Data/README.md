@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=tools%2FBookCatalog.Data%2FREADME.md)，可獲得最佳閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/reference?path=tools%2FBookCatalog.Data%2FREADME.md)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 這個 .NET 10 主控台輔助工具會複製一組小而明確的書籍記錄。

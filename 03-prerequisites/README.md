@@ -2,7 +2,7 @@
 
 <!-- repo-only:start -->
 > [!TIP]
-> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/prerequisites)，即可獲得最佳的閱讀體驗與導覽。
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://blog.lasai.com.tw/dotnet-modernization-for-beginners-zh-tw/#/prerequisites)，即可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
 在要求現代化代理程式升級 BookCatalog 之前，我們先來執行它。你將檢查你的工具、下載課程，並試用應用程式。
