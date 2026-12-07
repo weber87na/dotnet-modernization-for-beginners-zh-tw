@@ -1,53 +1,53 @@
-# Chapter 03: Get ready
+# 第 03 章：做好準備
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/prerequisites) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/prerequisites)，即可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-Let's run BookCatalog before we ask the modernization agent to upgrade it. You'll check your tools, download the course, and try the app.
+在要求現代化代理程式升級 BookCatalog 之前，我們先來執行它。你將檢查你的工具、下載課程，並試用應用程式。
 
-**[Already set up? Run BookCatalog](#run-bookcatalog)**
+**[已經設定好了嗎？執行 BookCatalog](#執行-bookcatalog)**
 
-![A concert-poster soundcheck: check your tools, open your learner copy, and run BookCatalog before the assessment.](../docs/illustrations/soundcheck-light.svg)
+![一張演唱會海報風格的試音圖：在評估之前，檢查你的工具、開啟你的學員副本，並執行 BookCatalog。](../docs/illustrations/soundcheck-light.svg)
 
-## Check before installing
+## 安裝前先檢查
 
-Use **Windows, Visual Studio 2026, and PowerShell**. Visual Studio Insiders also works, but isn't required.
+請使用 **Windows、Visual Studio 2026 與 PowerShell**。Visual Studio Insiders 也可以使用，但不是必需的。
 
-The software development kit (SDK) supplies build tools. The runtime runs the built application.
-You'll need tools for both the original .NET Framework app and its .NET 10 replacement.
+軟體開發套件（SDK）提供建置工具。執行階段負責執行建置完成的應用程式。
+你將需要原始 .NET Framework 應用程式與其 .NET 10 替代版本兩者的工具。
 
-### Check Visual Studio in the installer
+### 在安裝程式中檢查 Visual Studio
 
-1. Open **Visual Studio Installer** from the Windows Start menu.
-2. Find your Visual Studio 2026 installation.
-3. Select **Modify**.
-4. On **Workloads**, select **ASP.NET and web development**.
-5. On **Individual components**, check the components below.
-6. Select **Modify** to install any missing components.
+1. 從 Windows [開始] 功能表開啟 **Visual Studio Installer**。
+2. 找到你的 Visual Studio 2026 安裝。
+3. 選取 **Modify**。
+4. 在 **Workloads** 中，選取 **ASP.NET and web development**。
+5. 在 **Individual components** 中，檢查下列元件。
+6. 選取 **Modify** 以安裝任何缺少的元件。
 
-| Component | Why you need it |
+| 元件 | 為什麼你需要它 |
 | --- | --- |
-| .NET Framework 4.8 SDK and targeting pack | Supply build tools and reference libraries for the original BookCatalog project |
-| IIS Express | Run the original web app from Visual Studio |
-| SQL Server Express LocalDB | Run the demo database on your computer |
-| .NET SDK 10 or later, plus the .NET 10 runtime | Build the app with a supported SDK and run its .NET 10 target |
-| GitHub Copilot | Open Copilot Chat |
-| GitHub Copilot app modernization | Assess and upgrade the application |
+| .NET Framework 4.8 SDK and targeting pack | 為原始 BookCatalog 專案提供建置工具與參考程式庫 |
+| IIS Express | 從 Visual Studio 執行原始網頁應用程式 |
+| SQL Server Express LocalDB | 在你的電腦上執行示範資料庫 |
+| .NET SDK 10 or later, plus the .NET 10 runtime | 使用受支援的 SDK 建置應用程式，並執行其 .NET 10 目標 |
+| GitHub Copilot | 開啟 Copilot Chat |
+| GitHub Copilot app modernization | 評估與升級應用程式 |
 
-The Copilot components also appear under **.NET desktop development** in the installer.
-Search for their names on **Individual components** if you don't see them on the workload page.
+Copilot 元件也會出現在安裝程式的 **.NET desktop development** 之下。
+如果你在工作負載頁面看不到它們，請在 **Individual components** 中搜尋它們的名稱。
 
-For missing components, use the [Visual Studio modification guide](https://learn.microsoft.com/visualstudio/install/modify-visual-studio)
-and [modernization installation guide](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/install?pivots=visualstudio).
+若有缺少的元件，請使用 [Visual Studio 修改指南](https://learn.microsoft.com/visualstudio/install/modify-visual-studio)
+與[現代化安裝指南](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/install?pivots=visualstudio)。
 
-### Check the command-line tools
+### 檢查命令列工具
 
-LocalDB is a version of SQL Server for local development.
-An **instance** is a named database engine that can host several databases. We'll use the instance named `MSSQLLocalDB`.
+LocalDB 是供本機開發使用的 SQL Server 版本。
+**執行個體（instance）**是一個具名的資料庫引擎，可以裝載多個資料庫。我們將使用名為 `MSSQLLocalDB` 的執行個體。
 
-Open **PowerShell** from the Start menu. Run each command below.
+從 [開始] 功能表開啟 **PowerShell**。執行下列每個指令（指令保留英文）。
 
 ```powershell
 git --version
@@ -55,55 +55,55 @@ dotnet --list-sdks
 sqllocaldb info
 ```
 
-| Command | Result to look for | If it's missing |
+| 指令 | 要查看的結果 | 如果缺少 |
 | --- | --- | --- |
-| `git --version` | A Git version number | Install [Git for Windows](https://git-scm.com/downloads/win), then reopen PowerShell |
-| `dotnet --list-sdks` | A stable SDK version of `10.0.100` or later | Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) |
-| `sqllocaldb info` | An instance named `MSSQLLocalDB` | Install LocalDB through Visual Studio Installer |
+| `git --version` | 一個 Git 版本號碼 | 安裝 [Git for Windows](https://git-scm.com/downloads/win)，然後重新開啟 PowerShell |
+| `dotnet --list-sdks` | `10.0.100` 或更新的穩定 SDK 版本 | 安裝 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| `sqllocaldb info` | 一個名為 `MSSQLLocalDB` 的執行個體 | 透過 Visual Studio Installer 安裝 LocalDB |
 
-Later stable .NET 10 SDKs and later stable major versions are also accepted.
-Don't remove a newer SDK or install an older feature band to match an example.
-The app still targets .NET 10, so keep the .NET 10 runtime installed even when you build with a newer SDK.
+後續穩定的 .NET 10 SDK 與後續穩定的主要版本也都可以接受。
+不要為了配合範例而移除較新的 SDK，或安裝較舊的功能區段（feature band）。
+應用程式的目標仍是 .NET 10，因此即使你使用較新的 SDK 建置，也請保持安裝 .NET 10 執行階段。
 
-If LocalDB is installed but `MSSQLLocalDB` isn't listed, run:
+如果已安裝 LocalDB，但未列出 `MSSQLLocalDB`，請執行：
 
 ```powershell
 sqllocaldb create MSSQLLocalDB
 ```
 
-### Check Copilot access
+### 檢查 Copilot 存取權
 
-Open Visual Studio. Sign in to the GitHub account that has Copilot access.
-Open **GitHub Copilot Chat**. You'll check the `@Modernize` entry point after opening BookCatalog below.
+開啟 Visual Studio。登入具有 Copilot 存取權的 GitHub 帳號。
+開啟 **GitHub Copilot Chat**。你將在下方開啟 BookCatalog 後，檢查 `@Modernize` 進入點。
 
-Use the supplied sample code and demo data. Follow your organization's rules for sending source to Copilot.
-You don't need Azure CLI, Node, Python, or an Azure subscription for the required course.
+請使用提供的範例程式碼與示範資料。遵循你的組織關於將原始碼傳送給 Copilot 的規定。
+必修課程不需要 Azure CLI、Node、Python 或 Azure 訂閱。
 
-## Make your copy this repo
+## 製作你自己的此儲存庫副本
 
-Open PowerShell in the directory where you keep your projects. Run these commands:
+在你存放專案的目錄中開啟 PowerShell。執行下列指令（指令保留英文）：
 
 ```powershell
 git clone https://github.com/microsoft/dotnet-modernization-for-beginners.git bookcatalog-course
 ```
 
-After the clone finishes without errors, run:
+複製完成且沒有錯誤後，執行：
 
 ```powershell
 Set-Location bookcatalog-course
 git switch -c learn/bookcatalog-upgrade
 ```
 
-The `bookcatalog-course` directory is your **learner copy**. All lesson paths start there unless a step says otherwise.
-The branch keeps your course changes together.
+`bookcatalog-course` 目錄是你的**學員副本**。除非某個步驟另有說明，所有課程路徑都從那裡開始。
+該分支會將你的課程變更集中在一起。
 
-If `bookcatalog-course` already exists, open that directory instead of cloning over it.
-Run `git status --short` to see existing changes. Continue on your existing course branch if you've already created one.
+如果 `bookcatalog-course` 已存在，請開啟該目錄，不要在其上再次複製。
+執行 `git status --short` 查看現有變更。如果你已建立課程分支，請在現有的課程分支上繼續。
 
-The sample's `global.json` controls which SDK the `dotnet` command selects.
-This check prepares for the upgrade. Visual Studio still builds the original app against .NET Framework 4.8.
+範例的 `global.json` 控制 `dotnet` 指令選取哪個 SDK。
+此檢查是為升級做準備。Visual Studio 仍會以 .NET Framework 4.8 為目標建置原始應用程式。
 
-From `bookcatalog-course`, check the selected SDK:
+從 `bookcatalog-course` 檢查選取的 SDK：
 
 ```powershell
 Push-Location shared-legacy-app
@@ -111,68 +111,68 @@ dotnet --version
 Pop-Location
 ```
 
-Expect a stable version of `10.0.100` or later, such as `10.0.401`.
-The sample's `global.json` accepts later stable SDKs, including later major versions.
-If the command reports no compatible SDK, run `dotnet --list-sdks` and install a stable .NET 10 or later SDK.
+預期會看到 `10.0.100` 或更新的穩定版本，例如 `10.0.401`。
+範例的 `global.json` 接受後續的穩定 SDK，包括後續的主要版本。
+如果指令回報沒有相容的 SDK，請執行 `dotnet --list-sdks`，並安裝穩定的 .NET 10 或更新 SDK。
 
-## Run BookCatalog
+## 執行 BookCatalog
 
-1. In Visual Studio, select **File > Open > Project/Solution**.
-2. Open `shared-legacy-app\BookCatalog.sln` inside your learner copy.
-3. In **Solution Explorer**, right-click the solution and select **Restore NuGet Packages**.
-4. Select **Build > Rebuild Solution**.
-5. Wait for the **Output** window to report a successful build.
-6. Select **IIS Express** beside the green start button.
-7. Press F5.
+1. 在 Visual Studio 中，選取 **File > Open > Project/Solution**。
+2. 開啟學員副本中的 `shared-legacy-app\BookCatalog.sln`。
+3. 在 **Solution Explorer** 中，以滑鼠右鍵按一下方案，然後選取 **Restore NuGet Packages**。
+4. 選取 **Build > Rebuild Solution**。
+5. 等待 **Output** 視窗回報建置成功。
+6. 選取綠色啟動按鈕旁的 **IIS Express**。
+7. 按 F5。
 
-BookCatalog opens in your browser. A new demo database shows six active books in title order.
-The sample also has one inactive book, which doesn't appear in the list.
-Entity Framework creates the demo database and adds the supplied sample books. You don't need to create its files yourself.
+BookCatalog 會在你的瀏覽器中開啟。新的示範資料庫會依書名順序顯示六本已啟用的書籍。
+範例還有一本未啟用的書籍，它不會出現在清單中。
+Entity Framework 會建立示範資料庫，並加入提供的範例書籍。你不需要自行建立其檔案。
 
 <details>
-<summary>If the app doesn't start</summary>
+<summary>如果應用程式無法啟動</summary>
 
-In Visual Studio, select **View > Output**, then choose **Build** from the output list.
-Read the first error. Use **View > Error List** to find its file and line.
+在 Visual Studio 中，選取 **View > Output**，然後從輸出清單中選擇 **Build**。
+閱讀第一個錯誤。使用 **View > Error List** 找到其檔案與行號。
 
-- For missing packages, run **Restore NuGet Packages** again.
-- For missing framework or web tools, add the component named in the error through Visual Studio Installer.
-- For a LocalDB connection error, run `sqllocaldb info MSSQLLocalDB` in PowerShell.
-- If that instance is stopped, run `sqllocaldb start MSSQLLocalDB` and launch the app again.
-- For a port conflict, open the web project's **Properties > Web** page and choose an unused local port.
+- 若缺少套件，請再次執行 **Restore NuGet Packages**。
+- 若缺少框架或網頁工具，請透過 Visual Studio Installer 新增錯誤訊息中指名的元件。
+- 若發生 LocalDB 連線錯誤，請在 PowerShell 中執行 `sqllocaldb info MSSQLLocalDB`。
+- 如果該執行個體已停止，請執行 `sqllocaldb start MSSQLLocalDB`，然後再次啟動應用程式。
+- 若發生連接埠衝突，請開啟網頁專案的 **Properties > Web** 頁面，並選擇一個未使用的本機連接埠。
 
-The supplied connection is in `shared-legacy-app\src\BookCatalog.Web\Web.config`.
-It uses `(LocalDB)\MSSQLLocalDB` and an MDF file under the app's `App_Data` directory.
+提供的連線位於 `shared-legacy-app\src\BookCatalog.Web\Web.config`。
+它使用 `(LocalDB)\MSSQLLocalDB`，以及應用程式 `App_Data` 目錄下的一個 MDF 檔案。
 
 </details>
 
-## Try the catalog
+## 試用目錄
 
-1. Open a book's **View** link.
-2. Return to the list.
-3. Select **Add New Book**.
-4. Enter a sample title and author.
-5. Select **Active**.
-6. Save the book.
-7. Open the new book's **Edit** link.
-8. Change its title and save.
-9. Check that the list shows the changed title.
+1. 開啟一本書的 **View** 連結。
+2. 返回清單。
+3. 選取 **Add New Book**。
+4. 輸入範例書名與作者。
+5. 選取 **Active**。
+6. 儲存書籍。
+7. 開啟新書籍的 **Edit** 連結。
+8. 變更其書名並儲存。
+9. 確認清單顯示變更後的書名。
 
-Title and Author are required. ISBN, the book's identifying number, and Published Year are optional.
-**Active** starts cleared.
-Select it so your book appears in the list.
+書名（Title）與作者（Author）為必填。ISBN（書籍的識別號碼）與出版年份（Published Year）為選填。
+**Active** 一開始未勾選。
+請選取它，讓你的書籍出現在清單中。
 
-On the details page, **Date Added** shows when the record entered the catalog, not when the book was published.
-The code calls this field `CreatedDate`. Editing a title shouldn't change it.
+在詳細資料頁面上，**Date Added** 顯示紀錄進入目錄的時間，而不是書籍出版的時間。
+程式碼將此欄位稱為 `CreatedDate`。編輯書名不應變更它。
 
-This is demo data. The upgrade will create the database schema and seed books with EF Core.
-You don't need to carry the books you added here into the upgraded app.
+這是示範資料。升級將使用 EF Core 建立資料庫結構描述與種子書籍。
+你不需要將在此加入的書籍帶入升級後的應用程式。
 
-Return to Visual Studio and select **Debug > Stop Debugging**.
-Open **GitHub Copilot Chat** and send `@Modernize`.
-Expect an upgrade assessment choice and the **Upgrade Agent Dashboard**.
-If the command isn't available, check the installed modernization component and your Copilot sign-in.
+返回 Visual Studio，選取 **Debug > Stop Debugging**。
+開啟 **GitHub Copilot Chat** 並傳送 `@Modernize`（指令保留英文）。
+預期會看到升級評估選項與 **Upgrade Agent Dashboard**。
+如果該指令無法使用，請檢查已安裝的現代化元件與你的 Copilot 登入狀態。
 
-Continue when BookCatalog runs and `@Modernize` responds.
+當 BookCatalog 能執行且 `@Modernize` 有回應時，即可繼續。
 
-**[Next: Assess Book Catalog](../04-assessment/README.md)** · **[Back: Meet the app](../02-introduction/README.md)**
+**[下一章：評估 Book Catalog](../04-assessment/README.md)** · **[返回：認識應用程式](../02-introduction/README.md)**

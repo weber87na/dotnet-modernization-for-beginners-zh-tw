@@ -1,44 +1,44 @@
 <a id="chapter-04-prepare-for-azure"></a>
-# Chapter 07: Assess and plan for Azure
+# 第 07 章：評估並規劃 Azure
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/04-cloud) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？** [在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/04-cloud)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-Your upgraded app runs locally. Now use Visual Studio's Azure modernization workflow to find what must change before it can run in Azure.
+你升級後的應用程式已能在本機執行。現在使用 Visual Studio 的 Azure 現代化工作流程，找出它在 Azure 中執行之前必須變更的項目。
 
-Open `shared-legacy-app\BookCatalog.sln`, containing the app you upgraded in Chapter 06.
-The result of this chapter is an Azure assessment and an edited migration plan.
-**Don't create Azure resources or deploy the app in this chapter.**
+開啟 `shared-legacy-app\BookCatalog.sln`，其中包含你在第 06 章升級的應用程式。
+本章的成果是一份 Azure 評估與一份已編輯的移轉計畫。
+**不要在本章建立 Azure 資源或部署應用程式。**
 
-Use the Visual Studio installation and Copilot account from Setup.
-You don't need Azure CLI, Node, or an Azure subscription for this planning path.
+使用「設定」階段的 Visual Studio 安裝與 Copilot 帳戶。
+這條規劃路徑不需要 Azure CLI、Node 或 Azure 訂用帳戶。
 
-## What changes when the app moves?
+## 應用程式移轉時會有什麼變化？
 
-LocalDB runs on your Windows machine. Uploading the web application wouldn't move that database with it.
-The cloud app needs its own database and connection string.
-That setting identifies the database server, database, and authentication method.
+LocalDB 在你的 Windows 電腦上執行。上傳 Web 應用程式並不會把該資料庫一併移過去。
+雲端應用程式需要自己的資料庫與連接字串。
+該設定識別資料庫伺服器、資料庫與驗證方法。
 
-Use these components as the proposed target:
+使用以下元件作為建議的目標：
 
-| Component | Responsibility |
+| 元件 | 職責 |
 | --- | --- |
-| Azure App Service on Linux | Run the .NET 10 web app while Azure manages the servers and operating system |
-| Azure SQL | Store the cloud catalog in an Azure-hosted SQL database |
-| Azure Key Vault | Store secrets and sensitive settings. In this design, it holds the database connection string. |
-| Managed identity | Give the app an Azure identity it can use without storing an application password |
+| Azure App Service on Linux | 執行 .NET 10 Web 應用程式，同時由 Azure 管理伺服器與作業系統 |
+| Azure SQL | 把雲端目錄儲存在 Azure 代管的 SQL 資料庫中 |
+| Azure Key Vault | 儲存祕密與敏感設定。在這個設計中，它保存資料庫連接字串。 |
+| Managed identity（受控識別） | 給應用程式一個 Azure 識別，讓它無需儲存應用程式密碼即可使用 |
 
-The managed identity still needs permission to read Key Vault settings and access the database.
+受控識別仍需要讀取 Key Vault 設定與存取資料庫的權限。
 
-![BookCatalog runs on App Service, uses its managed identity for Key Vault and Azure SQL, and has separately approved administrator setup.](../docs/illustrations/azure-light.svg)
+![BookCatalog 在 App Service 上執行，使用其受控識別存取 Key Vault 與 Azure SQL，並有另行核准的管理員設定。](../docs/illustrations/azure-light.svg)
 
-## Ask the agent for cloud-readiness findings
+## 請代理程式提供雲端就緒發現
 
-Stop debugging. Open a new Copilot Chat for the Azure workflow.
+停止偵錯。為 Azure 工作流程開啟新的 Copilot Chat。
 
-Start the process from Copilot Chat with this request:
+使用以下要求從 Copilot Chat 開始此流程（指令保留英文，請直接貼上使用）：
 
 ```text
 @Modernize Migrate to Azure.
@@ -48,49 +48,49 @@ Identify the assessment report and configuration locations.
 Stop after assessment.
 ```
 
-This is the Azure workflow, not another .NET framework upgrade.
+這是 Azure 工作流程，不是另一次 .NET 架構升級。
 
-Approve requests to inspect the local application for assessment.
+核准檢視本機應用程式以進行評估的要求。
 
-If the tool requires Azure sign-in or resource creation, stop and record the exact message.
-Those actions aren't part of this chapter.
+如果工具要求登入 Azure 或建立資源，請停止並記錄確切訊息。
+那些動作不屬於本章範圍。
 
-## Compare the report with the real application
+## 把報告與實際應用程式對照
 
 <a id="your-decision-what-finding-changes-the-plan"></a>
-Open the report from the assessment results.
-If you can't find it, ask the agent to show the report's path and open it.
-Look for **Application Information**, **Issue Summary**, and **Issues**, or equivalent headings.
-First check that the report names your upgraded BookCatalog project.
+從評估結果開啟報告。
+如果找不到，請代理程式顯示報告路徑並開啟它。
+尋找 **Application Information**、**Issue Summary** 與 **Issues**，或同等的標題。
+先檢查報告是否指名你升級後的 BookCatalog 專案。
 
-Expand one issue about configuration, hosting, or database access.
-Read its explanation and recommended migration task.
-Identify the application setting or code that the task would change.
+展開一項關於設定、裝載或資料庫存取的問題。
+閱讀其說明與建議的移轉任務。
+找出該任務會變更的應用程式設定或程式碼。
 
-For example, a local database connection needs a cloud database and a different access configuration.
-If your report doesn't identify a LocalDB issue, ask the agent how the current connection will work on App Service.
-Keep its answer separate from the report's actual findings.
+例如，本機資料庫連接需要雲端資料庫與不同的存取設定。
+如果你的報告沒有指出 LocalDB 問題，請代理程式說明目前的連接將如何在 App Service 上運作。
+把它的回答與報告的實際發現分開看待。
 
-Report criticality labels such as **Mandatory**, **Potential**, and **Optional** help you review findings.
-They aren't instructions to execute every suggested task.
+**Mandatory**、**Potential** 與 **Optional** 等報告關鍵性標籤可協助你檢閱發現。
+它們不是要你執行每一項建議任務的指示。
 
-## Choose a target with a reason
+## 有理由地選擇目標
 
-Use **App Service on Linux** for the Azure design.
-It runs .NET 10 web applications without requiring you to manage a server.
+Azure 設計請使用 **App Service on Linux**。
+它能執行 .NET 10 Web 應用程式，而不需要你管理伺服器。
 
-Visual Studio documentation places assessment configuration under `.appmod\.appcat`, often in `assessment-config.json`.
-Ask the modernization agent to open the configuration file and show the selected target.
+Visual Studio 文件把評估設定放在 `.appmod\.appcat` 下，通常在 `assessment-config.json` 中。
+請現代化代理程式開啟設定檔並顯示選定的目標。
 
-If the target isn't `AppService.Linux`, ask the agent to select that target and rerun the assessment.
-Check that the new report names App Service on Linux.
+如果目標不是 `AppService.Linux`，請代理程式選取該目標並重新執行評估。
+檢查新報告是否指名 App Service on Linux。
 
-## Generate a migration plan without executing it
+## 產生移轉計畫但不執行
 
-Choose one recommended migration task from your report and copy its title.
-Use chat to request a plan. Don't select **Run Task** if that action would immediately change the application.
+從你的報告中選擇一項建議的移轉任務並複製其標題。
+使用聊天要求規劃。如果 **Run Task** 動作會立即變更應用程式，不要選取它。
 
-Keep the planning-only boundary explicit. Replace the placeholder below with the task's actual title:
+讓「僅規劃」的界限保持明確。用任務的實際標題取代下方預留位置（指令保留英文）：
 
 ```text
 @Modernize Prepare the plan for <actual-migration-task-title>.
@@ -101,24 +101,24 @@ Don't change application code, sign in to Azure, create resources, or deploy.
 Stop when the plan is ready for review.
 ```
 
-Ask the agent to open the files it created.
-Visual Studio documentation describes `.appmod\.migration\plan.md` and `progress.md`.
-Use the paths from your run. These aren't the framework-upgrade files under `.github\upgrades`.
+請代理程式開啟它建立的檔案。
+Visual Studio 文件描述了 `.appmod\.migration\plan.md` 與 `progress.md`。
+請使用你這次執行產生的路徑。這些不是 `.github\upgrades` 下的架構升級檔案。
 
-If the tool starts execution instead of offering a planning boundary, stop it and inspect the pending changes.
-Don't approve code changes to make the instructions appear to work.
+如果工具開始執行，而不是提供規劃界限，請停止它並檢視待處理的變更。
+不要為了讓指示看起來有效而核准程式碼變更。
 
-## Edit and reconcile the cloud plan
+## 編輯並調和雲端計畫
 
-Open the Azure migration `plan.md` (not the .NET upgrade plan from Chapter 05).
+開啟 Azure 移轉 `plan.md`（不是第 05 章的 .NET 升級計畫）。
 
-Future deployment needs its own approval.
-A **subscription** sets billing and access boundaries for Azure resources.
-A **resource group** keeps related resources together so you can manage or delete them as a group.
-A **region** is the geographic location where Azure runs those resources.
-The cleanup owner is responsible for deleting the lab resources.
+未來的部署需要它自己的核准。
+**訂用帳戶（subscription）** 設定 Azure 資源的計費與存取界限。
+**資源群組（resource group）** 把相關資源放在一起，讓你可以把它們作為一個群組來管理或刪除。
+**區域（region）** 是 Azure 執行那些資源的地理位置。
+清理負責人負責刪除實驗室資源。
 
-Find the configuration or validation section and add these requirements:
+找出設定或驗證章節，並加入以下需求（範例文字保留英文）：
 
 ```text
 Keep local BookCatalog development working without Azure access.
@@ -129,7 +129,7 @@ Create the cloud schema from the EF Core model and use demo seed data.
 After deployment, check the app by adding and editing a new sample book.
 ```
 
-Save the file and ask:
+儲存檔案並詢問（指令保留英文）：
 
 ```text
 @Modernize Read the requirements I added to the Azure migration plan.
@@ -138,18 +138,18 @@ Show the changed steps.
 Leave unrun work pending. Don't change application code, create Azure resources, or deploy.
 ```
 
-Read the changed sections.
-Check that the plan keeps local runs on LocalDB and uses the EF Core model to create the proposed cloud schema.
-Deployment must still require separate approval.
+閱讀變更後的章節。
+檢查計畫是否讓本機執行保留在 LocalDB 上，並使用 EF Core 模型建立建議的雲端結構描述。
+部署仍必須需要另行核准。
 
-## Finish the required course
+## 完成必修課程
 
-You now have the Azure assessment and a migration plan that includes your saved requirements.
+你現在已有 Azure 評估，以及一份包含你已儲存需求的移轉計畫。
 
-You've used the modernization agent to assess, plan, and upgrade an application, then prepare its cloud plan.
-Keep the reports and plans so you can review the decisions with your team.
+你已使用現代化代理程式評估、規劃並升級一個應用程式，然後準備其雲端計畫。
+保留這些報告與計畫，以便你能與團隊一起檢閱決策。
 
-**[Back to course overview](../README.md)**
+**[返回課程總覽](../README.md)**
 
 <a id="earlier-deployment-links"></a>
 <a id="check-tools-access-and-costs-first"></a>
@@ -162,8 +162,8 @@ Keep the reports and plans so you can review the decisions with your team.
 <a id="publish-your-learner-application"></a>
 <a id="delete-the-dedicated-lab-group"></a>
 
-## Reference
+## 參考
 
-- [Visual Studio Azure assessment and migration workflow](https://learn.microsoft.com/dotnet/azure/migration/appmod/quickstart?pivots=visualstudio)
-- [Assessment configuration and report interpretation](https://learn.microsoft.com/dotnet/azure/migration/appmod/working-with-assessment)
-- [Optional Azure support files](../examples/azure/README.md)
+- [Visual Studio Azure 評估與移轉工作流程](https://learn.microsoft.com/dotnet/azure/migration/appmod/quickstart?pivots=visualstudio)
+- [評估設定與報告解讀](https://learn.microsoft.com/dotnet/azure/migration/appmod/working-with-assessment)
+- [選用的 Azure 支援檔案](../examples/azure/README.md)

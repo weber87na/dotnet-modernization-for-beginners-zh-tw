@@ -1,24 +1,24 @@
-# Optional introductory assessment sample
+# 選用的入門評估範例
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=02-introduction%2Fcode%2FREADME.md) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=02-introduction%2Fcode%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-`SimpleLegacyApp` is a small SDK-style .NET Framework 4.8 console project.
-It isn't the BookCatalog web project used in the required course.
+`SimpleLegacyApp` 是一個小型的 SDK 樣式 .NET Framework 4.8 主控台專案。
+它不是必要課程中使用的 BookCatalog 網頁專案。
 
-| File | What to inspect |
+| 檔案 | 要檢視什麼 |
 | --- | --- |
-| `SimpleLegacyApp/Program.cs` | `HttpContext.Current` and legacy configuration |
-| `SimpleLegacyApp/Serialization.cs` | `BinaryFormatter` serialization and deserialization |
-| `SimpleLegacyApp/App.config` | XML application settings |
+| `SimpleLegacyApp/Program.cs` | `HttpContext.Current` 與既有設定 |
+| `SimpleLegacyApp/Serialization.cs` | `BinaryFormatter` 序列化與還原序列化 |
+| `SimpleLegacyApp/App.config` | XML 應用程式設定 |
 
-These APIs give the agent examples to assess.
-Read the explanation for each finding. The API name alone doesn't tell you its priority.
+這些 API 為代理程式提供可評估的範例。
+請閱讀每個發現事項的說明。僅憑 API 名稱無法得知其優先順序。
 
-Open `02-introduction\code\SimpleLegacyApp.sln` from the repository root in Visual Studio on Windows.
-In Copilot Chat, send:
+在 Windows 的 Visual Studio 中，從儲存庫根目錄開啟 `02-introduction\code\SimpleLegacyApp.sln`。
+在 Copilot Chat 中傳送以下指令（指令保留英文）：
 
 ```text
 @Modernize Assess SimpleLegacyApp for .NET 10.
@@ -27,8 +27,8 @@ Do not change application code or create Git commits.
 Stop after the assessment and show its path.
 ```
 
-Check that the report identifies this console solution and explains its API findings.
-The [previous BookCatalog sample run](../../examples/assessments/bookcatalog/README.md) shows output for a different application, not expected results for this console sample.
-Return to `shared-legacy-app\BookCatalog.sln` before continuing the required course.
+請確認報告有指出此主控台方案，並說明其 API 發現事項。
+[先前的 BookCatalog 範例執行](../../examples/assessments/bookcatalog/README.md)顯示的是不同應用程式的輸出，不是此主控台範例的預期結果。
+繼續必要課程之前，請回到 `shared-legacy-app\BookCatalog.sln`。
 
-The deliberately legacy serialization code is for local sample data only. Do not deserialize an untrusted payload.
+刻意保留的既有序列化程式碼僅供本機範例資料使用。不要還原序列化不受信任的承載。

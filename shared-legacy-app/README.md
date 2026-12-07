@@ -1,67 +1,67 @@
-# Run the legacy BookCatalog sample
+# 執行既有的 BookCatalog 範例
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=shared-legacy-app%2FREADME.md) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=shared-legacy-app%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-BookCatalog is an ASP.NET MVC 5 application using .NET Framework 4.8, EF6, and SQL Server LocalDB.
+BookCatalog 是一個使用 .NET Framework 4.8、EF6 與 SQL Server LocalDB 的 ASP.NET MVC 5 應用程式。
 
-Its users add, inspect, edit, and remove book records. The main list hides inactive books and sorts active books by title.
+其使用者可以新增、檢視、編輯與移除書籍紀錄。主清單會隱藏非使用中的書籍，並將使用中的書籍依書名排序。
 
-You can run this sample without completing the course. To modernize it, start with [Chapter 02](../02-introduction/README.md).
+你可以不完成本課程就直接執行此範例。若要將它現代化，請從[第 02 章](../02-introduction/README.md)開始。
 
-## Windows quickstart
+## Windows 快速入門
 
-Check the [readiness instructions](../03-prerequisites/README.md#check-before-installing). You need Visual Studio web tools, .NET Framework 4.8 targeting tools, IIS Express, and `MSSQLLocalDB`.
+請查看[就緒檢查說明](../03-prerequisites/README.md#安裝前先檢查)。你需要 Visual Studio 網頁工具、.NET Framework 4.8 目標工具、IIS Express 與 `MSSQLLocalDB`。
 
-> **Sample data only.** The EF6 `DropCreateDatabaseIfModelChanges` initializer can replace its database after model changes.
+> **僅限範例資料。** EF6 的 `DropCreateDatabaseIfModelChanges` 初始化程式可能會在模型變更後取代其資料庫。
 >
-> Never change the connection string to a business database. Do not create an empty MDF as a startup workaround.
+> 絕不要將連接字串改為業務資料庫。不要建立空的 MDF 作為啟動的變通做法。
 
-1. Open `shared-legacy-app\BookCatalog.sln` from the repository root in Visual Studio.
-2. Restore NuGet packages.
-3. Select **Build > Rebuild Solution**.
-4. Select IIS Express.
-5. Press F5.
-6. Check that the active catalog loads.
+1. 在 Visual Studio 中，從儲存庫根目錄開啟 `shared-legacy-app\BookCatalog.sln`。
+2. 還原 NuGet 套件。
+3. 選取 **Build > Rebuild Solution**。
+4. 選取 IIS Express。
+5. 按下 F5。
+6. 確認使用中的目錄已載入。
 
-`NuGet.Config` restores packages into this solution's `packages` directory. That location matches the classic project's reference paths.
+`NuGet.Config` 會將套件還原至此方案的 `packages` 目錄。該位置與傳統專案的參考路徑相符。
 
-Application startup creates `App_Data` before EF initialization. Do not precreate the directory or an empty MDF as a preparation step.
+應用程式啟動時會在 EF 初始化之前建立 `App_Data`。不要預先建立該目錄或空的 MDF 作為準備步驟。
 
-A fresh database contains six active books and one inactive Matrix record. Existing sample data can change those counts.
+全新的資料庫包含六本使用中的書籍與一筆非使用中的 Matrix 紀錄。既有的範例資料可能會改變這些數量。
 
-Try adding an active sample book and editing it. Select **Active** explicitly when creating it.
+請試著新增一本使用中的範例書籍並編輯它。建立時請明確選取 **Active**。
 
-The [setup app tour](../03-prerequisites/README.md#run-bookcatalog) covers ordinary use. The [detailed behavior checklist](../docs/learner-record.md#behavior-checks) is optional.
+[設定章節的應用程式導覽](../03-prerequisites/README.md#執行-bookcatalog)涵蓋一般使用方式。[詳細的行為檢查清單](../docs/learner-record.md#行為檢查)為選用項目。
 
-The connection uses integrated authentication and an MDF under the application's data directory. It does not contain a SQL password.
+此連接使用整合式驗證與應用程式資料目錄下的 MDF，其中不含 SQL 密碼。
 
-If startup fails, inspect the first error and check that `MSSQLLocalDB` is available. Don't create an empty MDF to fix an attachment error.
+若啟動失敗，請檢查第一個錯誤，並確認 `MSSQLLocalDB` 可用。不要建立空的 MDF 來修復附加錯誤。
 
-## Working through the course
+## 依課程進行
 
-Start with [the introduction](../02-introduction/README.md), then [Setup](../03-prerequisites/README.md). Setup prepares a learner copy and finishes with an app tour.
+請從[簡介](../02-introduction/README.md)開始，接著進行[設定](../03-prerequisites/README.md)。設定會準備一份學員副本，並以應用程式導覽作結。
 
-Chapters 04 and 05 use the modernization agent through Copilot Chat in Visual Studio to assess the app and generate its upgrade plan.
+第 04 章與第 05 章會透過 Visual Studio 中的 Copilot Chat 使用現代化代理程式，來評估應用程式並產生其升級計畫。
 
-For modernization, use a stable .NET SDK 10 or later. The upgraded app still targets .NET 10, even with a later SDK.
+進行現代化時，請使用穩定的 .NET SDK 10 或更新版本。即使使用更新的 SDK，升級後的應用程式仍以 .NET 10 為目標。
 
-Keep the .NET 10 runtime component installed through Visual Studio Installer's **Modify > Individual components** page.
+請透過 Visual Studio Installer 的 **Modify > Individual components** 頁面，保持安裝 .NET 10 執行階段元件。
 
-Chapter 06 upgrades **your copy** in place to ASP.NET Core MVC on .NET 10 with EF Core.
+第 06 章會將**你的副本**就地升級為 .NET 10 上的 ASP.NET Core MVC，並使用 EF Core。
 
-The plan replaces the old web host. It doesn't keep a side-by-side host, shared schema, YARP, or System.Web adapters.
+此規劃會取代舊的網頁主機。它不會保留並列主機、共用結構描述、YARP 或 System.Web 轉接器。
 
-The data is disposable. Let EF Core rebuild the schema and seed `BookCatalogModernizedLab`, recreating the demo database when needed.
+資料是可拋棄的。請讓 EF Core 重建結構描述並植入 `BookCatalogModernizedLab` 的種子資料，必要時重新建立示範資料庫。
 
-Don't reset it on every startup. Add a book, edit it, and restart the upgraded app to confirm that the saved edit remains.
+不要在每次啟動時重設它。請新增一本書、編輯它，然後重新啟動升級後的應用程式，確認已儲存的編輯仍然存在。
 
-Existing records don't need to survive modernization. [Data transfer](../docs/data-transfer.md) is a standalone reference, not a course prerequisite.
+既有紀錄不需要在現代化後保留。[資料移轉](../docs/data-transfer.md)是獨立的參考資料，不是課程先決條件。
 
-Chapter 07 finishes with an Azure assessment and plan. [Deployment](../07-cloud/deployment.md) needs separate access and cost approval and remains optional.
+第 07 章以 Azure 評估與計畫作結。[部署](../07-cloud/deployment.md)需要另外的存取權與成本核准，且仍為選用項目。
 
-For comparison, inspect the original Git commit or another clone. Do not reset over your work.
+若要比較，請檢視原始的 Git 提交或其他複本。不要重設並覆蓋你的成果。
 
-This project intentionally uses classic web application project format. SDK conversion and API migration belong to the exercise, not setup repairs.
+此專案刻意使用傳統網頁應用程式專案格式。SDK 轉換與 API 移轉屬於練習內容，而不是設定修復。

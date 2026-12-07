@@ -9,7 +9,7 @@ const seasonId = document.documentElement.dataset.season || "classic";
 try {
   useSeason((await import(`./seasons/${seasonId}/season.js`)).default);
 } catch (error) {
-  console.error(`The ${seasonId} season could not load; using classic.`, error);
+  console.error(`無法載入 ${seasonId} 季節主題，改用 classic。`, error);
   document.documentElement.dataset.season = "classic";
   document.querySelector("#season-stylesheet")?.setAttribute("href", "seasons/classic/season.css");
 }
@@ -56,7 +56,7 @@ chapterPager.addEventListener("click", event => {
   chapterPager.querySelector("[data-complete]")?.focus();
 });
 document.querySelector("#reset-progress").addEventListener("click", () => {
-  if (!window.confirm("Reset this course's progress? This keeps your theme and does not change your code or other browser data.")) return;
+  if (!window.confirm("要重設本課程的進度嗎？這會保留你的主題設定，且不會變更你的程式碼或其他瀏覽器資料。")) return;
   store.reset();
   renderProgress(store, getCurrentChapter());
   renderPager(getCurrentChapter(), store);

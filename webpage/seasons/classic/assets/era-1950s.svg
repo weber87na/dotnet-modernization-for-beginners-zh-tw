@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="440" viewBox="0 0 520 440" fill="none">
-  <title>BookCatalog test-flight notes</title>
-  <desc>A navy logbook with ivory pages, an orange paper airplane, a penciled flight path, and an unfinished checklist. Decorative artwork, not a report of completed checks.</desc>
+  <title>BookCatalog 試飛筆記</title>
+  <desc>一本深藍色飛行日誌，象牙色書頁、橘色紙飛機、鉛筆畫的飛行路徑與未完成的檢查清單。裝飾圖稿，不是已完成檢查的報告。</desc>
   <defs>
     <pattern id="draft-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" stroke="#8eafb9" stroke-opacity=".3"/>
@@ -18,9 +18,9 @@
     <rect x="138" y="62" width="224" height="90" fill="#fffaf0"/>
     <text x="155" y="89" fill="#183449" font-family="Georgia,serif" font-size="17" font-weight="bold" letter-spacing="1">BOOKCATALOG</text>
     <path d="M155 100h188" stroke="#9a9d95"/>
-    <text x="155" y="127" fill="#9a391c" font-family="monospace" font-size="16" letter-spacing="2">SAMPLE RUN</text>
-    <text x="140" y="206" fill="#fffaf0" font-family="Georgia,serif" font-size="39" font-weight="bold">FLIGHT</text>
-    <text x="140" y="252" fill="#fffaf0" font-family="Georgia,serif" font-size="39" font-weight="bold">NOTES</text>
+    <text x="155" y="127" fill="#9a391c" font-family="monospace" font-size="16" letter-spacing="2">範例執行</text>
+    <text x="140" y="206" fill="#fffaf0" font-family="Georgia,serif" font-size="39" font-weight="bold">試飛</text>
+    <text x="140" y="252" fill="#fffaf0" font-family="Georgia,serif" font-size="39" font-weight="bold">筆記</text>
     <path d="M142 274h196" stroke="#8eafb9"/>
     <g stroke="#d5b77b" stroke-width="2">
       <rect x="144" y="293" width="12" height="12"/>

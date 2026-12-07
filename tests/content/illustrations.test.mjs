@@ -18,13 +18,13 @@ test("each chapter embeds its own original illustration as a normal README image
     assert.equal(matching.length, 1, chapter.path);
     const [illustration] = matching;
     assert.equal(illustration.era, chapter.era);
-    assert.ok(illustration.description.length > 100);
+    assert.ok(illustration.description.length > 60);
     const markdown = await readFile(resolve(root, chapter.path), "utf8");
     const images = [...markdown.matchAll(/!\[([^\]]+)\]\(([^)\s]+)\)/g)];
     const path = resolve(root, illustrationPath(illustration.id, "light"));
     const embedded = images.filter(match => resolve(root, dirname(chapter.path), match[2]) === path);
     assert.equal(embedded.length, 1, chapter.path);
-    assert.ok(embedded[0][1].length > 60, "README images need meaningful alternative text.");
+    assert.ok(embedded[0][1].length > 25, "README images need meaningful alternative text.");
   }
   for (const document of [...chapters, ...references]) {
     const markdown = await readFile(resolve(root, document.path), "utf8");
@@ -34,22 +34,22 @@ test("each chapter embeds its own original illustration as a normal README image
 
 test("the tool-first artwork includes setup and keeps technical relationships accurate", () => {
   const text = id => renderIllustration(id, "light").replace(/<[^>]+>/g, " ");
-  assert.match(text("journey"), /seven course chapters/);
-  assert.match(text("journey"), /Setup/);
+  assert.match(text("journey"), /七個課程章節/);
+  assert.match(text("journey"), /設定/);
   assert.doesNotMatch(text("journey"), /OPTIONAL SIDE ROUTE|Deploy & clean up|Requires cost approval/);
   for (const id of ["journey", "workflow", "investigation", "plan"]) {
     assert.doesNotMatch(text(id), /baseline|inspect source|preserve stored values|compare selected records/i);
   }
-  assert.match(text("investigation"), /Edit if needed/);
-  assert.match(text("investigation"), /requirement is optional/);
-  assert.match(text("plan"), /01  Request plan/);
-  assert.match(text("plan"), /02  Review choices/);
-  assert.match(text("plan"), /03  Check plan/);
+  assert.match(text("investigation"), /需要時編輯/);
+  assert.match(text("investigation"), /新增需求是選用的/);
+  assert.match(text("plan"), /01\s+提出計畫請求/);
+  assert.match(text("plan"), /02\s+檢視選項/);
+  assert.match(text("plan"), /03\s+檢查計畫/);
   assert.doesNotMatch(text("plan"), /Instruction: Build and run|02  Instruction/);
-  assert.match(text("plan"), /Review before execution/);
-  assert.match(text("architecture"), /controller selects a Razor view/);
-  assert.match(text("architecture"), /view does not query the database directly/);
-  assert.match(text("azure"), /creates the schema from the EF Core model and adds demo seed data/);
+  assert.match(text("plan"), /執行前先檢查/);
+  assert.match(text("architecture"), /控制器選取 Razor 檢視/);
+  assert.match(text("architecture"), /檢視不會直接查詢資料庫/);
+  assert.match(text("azure"), /從 EF Core 模型建立結構描述並新增示範種子資料/);
 });
 
 test("soundcheck headers are generated for both modes without external or animated artwork", async () => {
@@ -88,8 +88,8 @@ test("saved image variants exactly match their artwork and shared palettes", asy
 });
 
 test("illustration selection rejects unknown IDs and themes", () => {
-  assert.throws(() => illustrationPath("../private", "light"), /Unknown illustration/);
-  assert.throws(() => illustrationPath("journey", "sepia"), /Unknown color mode/);
+  assert.throws(() => illustrationPath("../private", "light"), /未知的插圖/);
+  assert.throws(() => illustrationPath("journey", "sepia"), /未知的色彩模式/);
   assert.throws(() => renderIllustration("../private", "light"));
   assert.throws(() => renderIllustration("journey", "sepia"));
 });

@@ -1,23 +1,23 @@
-# Chapter 06: Upgrade and check the application
+# 第 06 章：升級並檢查應用程式
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/03-upgrade-execution) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？** [在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/03-upgrade-execution)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-Now we'll have the modernization agent upgrade BookCatalog using the plan you reviewed.
-You'll inspect the result, launch it from Visual Studio, and try the app running on the version of .NET you specified.
+現在我們將請現代化代理程式使用你已檢閱的計畫來升級 BookCatalog。
+你將檢查結果、從 Visual Studio 啟動它，並試用在你指定 .NET 版本上執行的應用程式。
 
-Keep `shared-legacy-app\BookCatalog.sln` open.
-Use the same scenario and chat from Chapter 05.
+讓 `shared-legacy-app\BookCatalog.sln` 保持開啟。
+使用與第 05 章相同的情境與聊天。
 
-## Authorize the upgrade
+## 授權升級
 
 <a id="authorize-one-execution-group"></a>
-The saved plan and `scenario-instructions.md` contain the scope you reviewed.
-Ask the agent to follow them rather than repeating the full plan in chat.
+已儲存的計畫與 `scenario-instructions.md` 包含你已檢閱的範圍。
+請代理程式遵循它們，而不是在聊天中重複完整規劃。
 
-Send this request:
+傳送以下要求（指令保留英文，請直接貼上使用）：
 
 ```text
 @Modernize Execute this scenario's reviewed plan.
@@ -27,112 +27,112 @@ Tell me which Visual Studio profile to launch and which app-use checks remain.
 Don't create Git commits, create Azure resources, or deploy.
 ```
 
-> **It may take up to an hour.** The upgrade can run for a while.
-> You may need to periodically tell the agent to `continue`. Watch for it to stop and prompt it again.
+> **最多可能需要一小時。** 升級可能會執行一段時間。
+> 你可能需要不時告訴代理程式 `continue`。留意它是否停下來，並再次提示它。
 
-Review and approve requests to edit the learner project, restore packages, and build it.
-The plan permits recreating only `BookCatalogModernizedLab`, not the original database.
-It also requires keeping saved edits across normal restarts.
+檢閱並核准編輯學員專案、還原套件與建置它的要求。
+規劃只允許重新建立 `BookCatalogModernizedLab`，不允許重新建立原始資料庫。
+它也要求在正常重新啟動後保留已儲存的編輯。
 
-The **Upgrade Agent Dashboard** shows execution progress.
-Open a task there to read its details. The agent also updates `tasks.md` and may create files under a `tasks` directory.
-Task counts and names can differ from the screenshots in this [previously executed sample](../examples/assessments/bookcatalog/README.md).
+**Upgrade Agent Dashboard** 會顯示執行進度。
+在那裡開啟一項任務以閱讀其詳細資料。代理程式也會更新 `tasks.md`，並可能在 `tasks` 目錄下建立檔案。
+任務數量與名稱可能與這份[先前執行的範例](../examples/assessments/bookcatalog/README.md)中的螢幕擷取畫面不同。
 
-![The recorded Upgrade Agent Dashboard shows most tasks complete, with final validation still in progress.](../examples/assessments/bookcatalog/images/ch3-2-most-tasks-complete.png)
+![記錄中的 Upgrade Agent Dashboard 顯示大多數任務已完成，最終驗證仍在進行中。](../examples/assessments/bookcatalog/images/ch3-2-most-tasks-complete.png)
 
-[Open the full-size dashboard screenshot](../examples/assessments/bookcatalog/images/ch3-2-most-tasks-complete.png).
+[開啟完整尺寸的儀表板螢幕擷取畫面](../examples/assessments/bookcatalog/images/ch3-2-most-tasks-complete.png)。
 
-## Check the SDK and project changes
+## 檢查 SDK 與專案變更
 
-An **SDK-style project** uses a shorter project-file format that selects build tools and lists package dependencies.
+**SDK 樣式專案（SDK-style project）** 使用較簡短的專案檔格式，可選取建置工具並列出套件相依性。
 
-After the agent reports that the conversion builds, open **View > Git Changes**.
-Open the diff for `shared-legacy-app\src\BookCatalog.Web\BookCatalog.Web.csproj`.
+代理程式回報轉換已可建置後，開啟 **View > Git Changes**。
+開啟 `shared-legacy-app\src\BookCatalog.Web\BookCatalog.Web.csproj` 的差異檢視。
 
-The project should now use `Microsoft.NET.Sdk.Web`, which selects the ASP.NET Core build tools.
-Its target should be `net10.0`.
-Look for EF Core package references instead of the EF6 package.
-Legacy MVC 5 and `System.Web` references should no longer be required by the upgraded project.
+專案現在應該使用 `Microsoft.NET.Sdk.Web`，它會選取 ASP.NET Core 建置工具。
+其目標應該是 `net10.0`。
+尋找 EF Core 套件參考，而不是 EF6 套件。
+升級後的專案應該不再需要既有的 MVC 5 與 `System.Web` 參考。
 
 <a id="inspect-responsibilities-not-only-filenames"></a>
-## Spot inspect some upgrades
+## 抽查一些升級結果
 
-ASP.NET Core creates the configured `ApplicationDbContext` and passes it to `BooksController`.
-That's **dependency injection**. The controller no longer creates its own context.
+ASP.NET Core 會建立已設定的 `ApplicationDbContext`，並把它傳給 `BooksController`。
+這就是**相依性插入（dependency injection）**。控制器不再自行建立其內容（context）。
 
-A **connection string** identifies the database server, database, and how the app connects.
-The upgraded app keeps this setting in `appsettings.json` instead of the old `Web.config`.
+**連接字串（connection string）** 識別資料庫伺服器、資料庫，以及應用程式的連接方式。
+升級後的應用程式把這項設定保留在 `appsettings.json` 中，而不是舊的 `Web.config`。
 
-Open these files under `shared-legacy-app\src\BookCatalog.Web`:
+開啟 `shared-legacy-app\src\BookCatalog.Web` 下的這些檔案：
 
-| File | What to check |
+| 檔案 | 要檢查的內容 |
 | --- | --- |
-| `Program.cs` | Configures MVC and database access, then connects URLs to controller actions |
-| `Controllers\BooksController.cs` | Uses ASP.NET Core actions and receives its context through the constructor |
-| `appsettings.json` | Configures the `BookCatalogModernizedLab` demo database |
-| `Views\Books` | Contains the book list and forms |
-| `Properties\launchSettings.json` | Stores the launch profiles and their startup settings for Visual Studio |
+| `Program.cs` | 設定 MVC 與資料庫存取，然後把 URL 連接到控制器動作 |
+| `Controllers\BooksController.cs` | 使用 ASP.NET Core 動作，並透過建構函式接收其內容 |
+| `appsettings.json` | 設定 `BookCatalogModernizedLab` 示範資料庫 |
+| `Views\Books` | 包含書籍清單與表單 |
+| `Properties\launchSettings.json` | 儲存 Visual Studio 的啟動設定檔及其啟動設定 |
 
-The agent may put database creation and seed code in another file.
-Ask it to identify that file if it isn't in `Program.cs`.
-The code should create the schema when needed, not erase the catalog each time you start the app.
+代理程式可能把資料庫建立與種子資料程式碼放在另一個檔案中。
+如果它不在 `Program.cs` 中，請代理程式指出該檔案。
+程式碼應該在需要時建立結構描述，而不是每次啟動應用程式時都清除目錄。
 
-![A browser request reaches BooksController. Its context reads or writes the EF Core demo database, and a Razor view produces the response.](../docs/illustrations/architecture-light.svg)
+![瀏覽器要求抵達 BooksController。其內容讀取或寫入 EF Core 示範資料庫，Razor 檢視則產生回應。](../docs/illustrations/architecture-light.svg)
 
 <a id="your-review-did-the-edit-preserve-the-behavior"></a>
-`CreatedDate` is the **Date Added** value you saw in the original app.
-Changing a title shouldn't change when that record entered the catalog.
+`CreatedDate` 是你在原始應用程式中看到的 **Date Added** 值。
+變更標題不應該改變該紀錄進入目錄的時間。
 
-Read the controller's `Edit` action marked `[HttpPost]`, which handles the submitted form.
-It should update the editable book fields without replacing `CreatedDate` with a form value.
+閱讀控制器中標記 `[HttpPost]` 的 `Edit` 動作，它負責處理提交的表單。
+它應該更新可編輯的書籍欄位，而不以表單值取代 `CreatedDate`。
 
-## Rebuild, run, and repeat the checks
+## 重新建置、執行，並重複檢查
 
-1. Select **Build > Rebuild Solution**.
-2. Wait for a successful build in **View > Output**.
-3. In **Solution Explorer**, right-click `BookCatalog.Web` and select **Set as Startup Project** if needed.
-4. Open the list beside Visual Studio's green start button.
-5. Select the project profile the agent reported, usually `http` or `https`, not **IIS Express**.
-6. Press F5.
+1. 選取 **Build > Rebuild Solution**。
+2. 等待 **View > Output** 顯示建置成功。
+3. 在 **Solution Explorer** 中，以滑鼠右鍵按一下 `BookCatalog.Web`，如有需要選取 **Set as Startup Project**。
+4. 開啟 Visual Studio 綠色啟動按鈕旁的清單。
+5. 選取代理程式回報的專案設定檔，通常是 `http` 或 `https`，不要選 **IIS Express**。
+6. 按 F5。
 
-The profile's `commandName` is `Project` in `Properties\launchSettings.json`.
-This profile starts the upgraded app directly instead of using the original project's IIS Express settings.
-If no project profile exists, ask the agent to add one to `BookCatalog.Web`, then rebuild.
+該設定檔在 `Properties\launchSettings.json` 中的 `commandName` 為 `Project`。
+這個設定檔會直接啟動升級後的應用程式，而不是使用原始專案的 IIS Express 設定。
+如果不存在專案設定檔，請代理程式為 `BookCatalog.Web` 加入一個，然後重新建置。
 
-Use the browser address opened by Visual Studio. The port can differ from the original app.
-Expect the book list and seed books. You don't need the books you added in Setup.
+使用 Visual Studio 開啟的瀏覽器位址。連接埠可能與原始應用程式不同。
+你應該會看到書籍清單與種子書籍資料。你不需要你在「設定」階段加入的書籍。
 
-## Check your actual upgraded application
+## 檢查你實際升級後的應用程式
 
-1. Open a book's details page.
-2. Return to the list and select **Add New Book**.
-3. Enter a sample title and author.
-4. Select **Active** and save.
-5. Open the new book's **Edit** link.
-6. Change the title and save.
-7. Select **Debug > Stop Debugging** in Visual Studio.
-8. Press F5 to start the app again.
-9. Check that the list still shows the changed title.
+1. 開啟一本書的詳細資料頁面。
+2. 返回清單並選取 **Add New Book**。
+3. 輸入範例標題與作者。
+4. 選取 **Active** 並儲存。
+5. 開啟新書的 **Edit** 連結。
+6. 變更標題並儲存。
+7. 在 Visual Studio 中選取 **Debug > Stop Debugging**。
+8. 按 F5 再次啟動應用程式。
+9. 檢查清單是否仍顯示變更後的標題。
 
-If the edit disappears, ask the agent to check the database connection and startup initialization.
-It must keep the database between normal restarts. Repeat the add/edit/restart check after the fix.
+如果編輯消失，請代理程式檢查資料庫連接與啟動初始化。
+它必須在正常重新啟動之間保留資料庫。修正後，重複新增／編輯／重新啟動檢查。
 
-A completed dashboard task or a successful build doesn't replace this browser check.
-The completed reference's tests don't test your generated application.
+已完成的儀表板任務或成功的建置，不能取代這項瀏覽器檢查。
+已完成參考範例的測試，不會測試你產生的應用程式。
 
-## Save a real checkpoint
+## 儲存真正的檢查點
 
-Stop debugging. Open **View > Git Changes** and review the files that changed.
-Keep the generated application and scenario files in your learner copy.
-The course doesn't require a commit.
+停止偵錯。開啟 **View > Git Changes** 並檢閱已變更的檔案。
+把產生的應用程式與情境檔案保留在你的學員副本中。
+本課程不要求提交。
 
-Ask the agent to leave checks it didn't run marked **not run**.
-If you performed the browser check yourself, tell it which actions passed so it can record your result.
+請代理程式把未執行的檢查保持標記為 **not run**。
+如果你自行執行了瀏覽器檢查，請告訴它哪些動作通過，以便它記錄你的結果。
 
-## Recover without discarding your work
+## 在不捨棄工作的情況下復原
 
-For a build or runtime error, copy the full error from **Output** into the same chat.
-Replace the last line below with that error:
+若發生建置或執行階段錯誤，請把 **Output** 中的完整錯誤複製到同一個聊天。
+用該錯誤取代下方最後一行（指令保留英文）：
 
 ```text
 @Modernize Fix this error in the current BookCatalog upgrade scenario.
@@ -143,21 +143,21 @@ Error:
 <paste the complete error here>
 ```
 
-For a database-schema mismatch, the agent can recreate `BookCatalogModernizedLab` from EF Core.
-It doesn't need to recover the old records.
-After repair, rerun the app and repeat the add/edit/restart check.
+若發生資料庫結構描述不相符，代理程式可以從 EF Core 重新建立 `BookCatalogModernizedLab`。
+它不需要復原舊紀錄。
+修復後，重新執行應用程式並重複新增／編輯／重新啟動檢查。
 
-If you reopen Visual Studio later, ask the agent to find this scenario and show its first unfinished task.
-Read that task before approving more work.
+如果你之後重新開啟 Visual Studio，請代理程式找出此情境並顯示其第一項未完成的任務。
+在核准更多工作之前，先閱讀該任務。
 
-## Finish the local upgrade
+## 完成本機升級
 
 <a id="finish-the-core-workshop"></a>
-Continue when your generated .NET 10 app builds, opens, and keeps a saved edit after restart.
-Chapter 07 uses this upgraded solution.
+當你產生的 .NET 10 應用程式能建置、能開啟，並在重新啟動後保留已儲存的編輯時，即可繼續。
+第 07 章會使用這個升級後的方案。
 
 <a id="preview-copy-and-verify-the-selected-records"></a>
 <a id="check-the-legacy-source-remains-unchanged"></a>
 <a id="make-an-independent-change"></a>
 <a id="optional-data-and-independent-change-exercises"></a>
-**[Next: Assess and plan for Azure](../07-cloud/README.md)** · **[Course overview](../README.md)**
+**[下一章：評估並規劃 Azure](../07-cloud/README.md)** · **[課程總覽](../README.md)**

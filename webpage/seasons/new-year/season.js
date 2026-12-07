@@ -26,26 +26,26 @@ const neon = {
 };
 // Object keys are the workshop's fixed layout slots, not the decades in the party album.
 const eras = sceneEras("new-year", {
-  "1960s": ["sock-hop", "1950s: Paper crowns at the punch bowl", brass],
-  "1970s": ["record-hop", "1960s: Daisies around the record player", neon],
-  soundcheck: ["disco", "1970s: Big shoes. Bigger mirror ball.", brass],
-  "1980s": ["cassette-karaoke", "1980s: One boombox, one mic, no backup singers", neon],
-  "1990s": ["inflatable-alien", "1990s: The inflatable alien gets the good chair", brass],
-  "2000s-2010s": ["cd-curtain", "2000s: Dress code is whatever matches the CDs", neon],
-  "2020s": ["photo-booth", "2010s: Pick a moustache for the photo booth", brass],
-  "1950s": ["party-favors", "1950s: The box of leftover party favors", brass],
-  workbench: ["rosette-table", "Tissue paper, twine, and one last rosette", neon],
-  briefing: ["video-party", "2020s: The cat joins the video countdown", neon],
-  "2050s": ["zero-gravity-disco", "2050s: Nobody tied down the disco balls", brass]
+  "1960s": ["sock-hop", "1950年代：賓治碗旁的紙皇冠", brass],
+  "1970s": ["record-hop", "1960年代：唱片機周圍的雛菊", neon],
+  soundcheck: ["disco", "1970年代：大鞋子。更大的鏡面球。", brass],
+  "1980s": ["cassette-karaoke", "1980年代：一台手提音響、一支麥克風、沒有伴唱", neon],
+  "1990s": ["inflatable-alien", "1990年代：充氣外星人坐到好椅子", brass],
+  "2000s-2010s": ["cd-curtain", "2000年代：服裝規定是跟 CD 搭就好", neon],
+  "2020s": ["photo-booth", "2010年代：為拍照亭挑一副鬍子", brass],
+  "1950s": ["party-favors", "1950年代：那盒剩下的派對小禮物", brass],
+  workbench: ["rosette-table", "薄紙、麻繩，和最後一朵紙花飾", neon],
+  briefing: ["video-party", "2020年代：貓咪加入視訊倒數", neon],
+  "2050s": ["zero-gravity-disco", "2050年代：沒人把迪斯可球綁好", brass]
 });
 
 export default {
-  id: "new-year", name: "Midnight Mixtape", eras, illustrations: true,
+  id: "new-year", name: "午夜混音帶", eras, illustrations: true,
   hero: { art: eras["1960s"].art, artDark: eras["1960s"].artDark },
   copy: {
-    navDescription: "Start at the sock hop. Jump ten years at every party.",
-    footer: "The paper hats can stay on.",
-    sampleKicker: "From the party favor box",
-    futureKicker: "Midnight in zero gravity"
+    navDescription: "從襪子舞會出發。每場派對跳十年。",
+    footer: "紙帽可以繼續戴著。",
+    sampleKicker: "來自派對小禮物盒",
+    futureKicker: "無重力中的午夜"
   }
 };

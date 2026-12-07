@@ -1,213 +1,213 @@
-# Optional instructor companion
+# 選用的講師輔助指南
 
-The course is self-paced. Learners don't need this companion, a presentation, or an instructor to follow the required path.
+本課程採自主學習方式。學員不需要這份輔助指南、簡報或講師，也能完成必修路徑。
 
-Use these notes to prepare demonstrations. Link learners to the canonical lessons instead of maintaining a second set of executable instructions.
+請用這些筆記準備示範。讓學員連結到正式課程內容，不要另外維護第二套可執行的操作說明。
 
-## Teaching goal
+## 教學目標
 
-Learners know C#, basic MVC, Visual Studio, NuGet, and Git. They're learning GitHub Copilot's .NET modernization tooling in Visual Studio.
+學員已熟悉 C#、基本的 MVC、Visual Studio、NuGet 與 Git。他們正在學習如何在 Visual Studio 中使用 GitHub Copilot 的 .NET 現代化工具。
 
-The required outcome combines two journeys:
+必修成果結合兩段歷程：
 
-1. Use the modernization agent through Copilot Chat to assess, plan, and upgrade BookCatalog to .NET 10, then run the app.
-2. Assess Azure readiness and revise a migration plan without creating resources.
+1. 透過 Copilot Chat 使用現代化代理程式，評估、規劃並將 BookCatalog 升級至 .NET 10，然後執行應用程式。
+2. 評估 Azure 就緒程度並修訂移轉計畫，但不建立任何資源。
 
-All seven numbered chapters count toward progress: Start here, introduction, Setup, assessment, planning, execution, and Azure planning.
-Learners mark Start here complete after reviewing the course goals and learning path.
+七個編號章節全都計入進度：從這裡開始、簡介、設定、評估、規劃、執行與 Azure 規劃。
+學員在看完課程目標與學習路徑後，將「從這裡開始」標記為完成。
 
-Keep the focus on the tool: read its assessment, generate a plan, review the choices, add a requirement, and run the result.
+請把重點放在工具本身：閱讀它的評估、產生計畫、檢視各項選擇、加入一項需求，然後執行成果。
 
-Introduce each new concept where learners need it.
-Connect the names to BookCatalog: the controller handles requests, its context reads and saves books, and Razor views produce pages.
-Explain schema and seed data before discussing the demo rebuild.
-Keep these explanations in the learner chapters, not only in this companion.
+在學員需要用到新概念的地方再介紹它。
+把名稱與 BookCatalog 連結起來：控制器處理要求、它的內容（context）讀取並儲存書籍，Razor 檢視則產生頁面。
+在討論示範資料重建之前，先說明結構描述（schema）與種子資料（seed data）。
+這些說明要放在學員章節裡，不要只放在這份輔助指南中。
 
-Keep an adequate assessment as-is. Learners can add context manually or through the modernization agent, but an edit isn't a completion requirement.
+如果評估內容已經足夠，就保持原樣。學員可以手動加入背景資訊，或透過現代化代理程式加入，但編輯並不是完成課程的必要條件。
 
-Use an in-place rewrite to ASP.NET Core MVC on .NET 10 with EF Core. Replace the old host rather than running both hosts.
+採用原地改寫（in-place rewrite）的方式，改成 .NET 10 上的 ASP.NET Core MVC 並使用 EF Core。取代舊的主機（host），不要同時執行兩個主機。
 
-Don't add a shared schema, YARP, or System.Web adapters. The app's demo data can be rebuilt through EF Core.
+不要加入共用結構描述、YARP 或 System.Web 配接器。應用程式的示範資料可以透過 EF Core 重建。
 
-Use `BookCatalogModernizedLab`. Recreate it when needed, but don't reset it on every startup.
+使用 `BookCatalogModernizedLab`。需要時可以重新建立，但不要在每次啟動時都重設它。
 
-The explicit plan requirement is: add a book, edit it, restart the app, and confirm the saved edit remains.
+計畫中明確的需求是：新增一本書、編輯它、重新啟動應用程式，並確認儲存的編輯仍然存在。
 
-Offer optional exercises without turning them into hidden completion criteria. Data preservation isn't part of the required outcome.
+提供選用練習，但不要把它們變成隱藏的完成標準。資料保留不是必修成果的一部分。
 
-Optional deployment adds approved resource creation, cloud checks, and cleanup. Subscription access isn't a prerequisite for the required course.
+選用的部署會加入經核准的資源建立、雲端檢查與清理。訂用帳戶存取權不是必修課程的先決條件。
 
-## Prepare before facilitating
+## 帶領課程前的準備
 
-- Follow [the introduction](../02-introduction/README.md), then [Setup](../03-prerequisites/README.md) on a clean Windows learner environment.
-- Check Visual Studio 2026 components and signed-in Copilot access.
-- Accept a stable .NET SDK 10 or later. Keep the .NET 10 runtime components installed because the upgraded app targets .NET 10.
-- Confirm the legacy app starts without a test-only setup step or empty MDF.
-- Create sample records and check persistence across restart.
-- If teaching standalone data transfer, use that exercise's own legacy clone. Don't assume the core learner copy retains earlier records.
-- Identify the actual upgrade and Azure artifact locations in your installed product version.
-- Keep completed-reference code separate from learner code. Stop the learner app before running the reference against the same demo database.
-- Use [maintainer validation](validation.md) to separate tested results from pending platform checks.
+- 在乾淨的 Windows 學員環境中，先完成[簡介](../02-introduction/README.md)，再完成[設定](../03-prerequisites/README.md)。
+- 檢查 Visual Studio 2026 元件，以及已登入的 Copilot 存取權。
+- 接受穩定的 .NET SDK 10 或更新版本。保留已安裝的 .NET 10 執行階段元件，因為升級後的應用程式以 .NET 10 為目標。
+- 確認既有應用程式不需要僅供測試的設定步驟或空的 MDF 就能啟動。
+- 建立範例紀錄，並檢查重新啟動後資料是否仍保留。
+- 如果要教獨立的資料移轉，請使用該練習自己的既有應用程式複本。不要假設核心課程的學員複本還保留著先前的紀錄。
+- 確認你安裝的產品版本中，升級與 Azure 產出檔案的實際位置。
+- 把已完成的參考程式碼與學員程式碼分開。在針對同一個示範資料庫執行參考版本之前，先停止學員的應用程式。
+- 使用[維護者驗證](validation.md)區分已測試的結果與尚待平台檢查的項目。
 
-Use the [curated BookCatalog example](../examples/assessments/bookcatalog/README.md) for recorded observations. Keep its excerpts distinct from instructor explanation.
+記錄下來的觀察請使用[精選的 BookCatalog 範例](../examples/assessments/bookcatalog/README.md)。讓其中的摘錄與講師的說明保持區隔。
 
-Don't promise identical issue counts, generated filenames beyond documented conventions, or an agent failure on a particular step.
+不要承諾問題數量會完全相同、產生的檔案名稱會超出文件記載的慣例，或代理程式會在某個特定步驟失敗。
 
-Use the installed product's actual stage boundaries. Don't require a task file before the modernization agent creates it.
+使用已安裝產品的實際階段界線。不要在現代化代理程式建立任務檔案之前，就要求學員提供任務檔案。
 
-Open `shared-legacy-app\BookCatalog.sln` in Visual Studio. Use Copilot Chat for the agent's prompts, beginning each pasted request with `@Modernize`.
+在 Visual Studio 中開啟 `shared-legacy-app\BookCatalog.sln`。使用 Copilot Chat 輸入代理程式的提示詞，每個貼上的要求都以 `@Modernize` 開頭。
 
-Typing `@Modernize` can show **@Modernize Run an assessment for BookCatalog** and open the **Upgrade Agent Dashboard**.
+輸入 `@Modernize` 可能會顯示 **@Modernize Run an assessment for BookCatalog**（介面文字保留英文），並開啟 **Upgrade Agent Dashboard**（升級代理程式儀表板）。
 
-Send the assessment prompt from Chapter 04. It names the solution, target, and stopping point.
-Approve repository inspection and assessment permissions when requested.
+送出第 04 章的評估提示詞。它會指明方案、目標與停止點。
+在系統要求時，核准儲存庫檢查與評估權限。
 
-Visual Studio opens the assessment automatically. Use that report and the dashboard to explain the findings.
+Visual Studio 會自動開啟評估。用那份報告與儀表板說明調查結果。
 
-In Chapter 05, generate the plan after its brief explanation of the chosen approach.
-Then review the proposed choices before authorizing implementation.
+在第 05 章中，先簡短說明所選的方法，然後產生計畫。
+接著在授權實作之前，先檢視建議的選擇。
 
-Use the chapter's prompt beginning `@Modernize create plan.md for .NET 10 migration`.
-Keep its in-place, EF Core, direct-API, and demo-data requirements.
-Let the agent work out the implementation details within those boundaries.
+使用該章節的提示詞，開頭為 `@Modernize create plan.md for .NET 10 migration`（指令保留英文）。
+保留其中原地改寫、EF Core、直接使用 API 與示範資料等要求。
+讓代理程式在這些界線內自行決定實作細節。
 
-If a proposed choice keeps EF6 or adds a second host, change it to the required course approach.
+如果某個建議的選擇保留 EF6 或加入第二個主機，請把它改成課程要求的作法。
 
-Before execution, inspect the saved plan and scenario instructions.
-The execution request refers to that reviewed plan instead of repeating every choice.
-Keep the restrictions on commits and Azure actions explicit.
-Use the detailed recovery prompts only when saved tasks conflict with the agreed approach.
+執行之前，先檢查已儲存的計畫與情境說明。
+執行要求會參照那份已檢視的計畫，而不是重複每一項選擇。
+讓提交（commit）與 Azure 動作的限制保持明確。
+只有在已儲存的任務與議定的方法衝突時，才使用詳細的復原提示詞。
 
-Keep the assessment and reviewed plan for later team or management discussions.
+保留評估與已檢視的計畫，供日後與團隊或管理階層討論時使用。
 
-There is no measured course duration yet. Allocate time for reading, decisions, retries, and inspection, not only command execution.
+目前還沒有量測過的課程時長。請預留閱讀、決策、重試與檢查的時間，不要只算指令執行時間。
 
-## Teaching transitions
+## 教學轉換點
 
-| Transition | Demonstration or question | Evidence to review |
+| 轉換點 | 示範或問題 | 要檢視的證據 |
 | --- | --- | --- |
-| [Setup](../03-prerequisites/README.md#run-bookcatalog) | Add a sample book with **Active** selected, then edit it | Working app and available Copilot entry point |
-| [Assessment](../04-assessment/README.md) | Read a relevant report section and decide whether it needs more context | Correct app/target and a reviewed assessment |
-| [Plan](../05-planning/README.md) | Generate the plan, review its choices, then add the add/edit/restart requirement | In-place .NET 10 and EF Core plan, with execution still unapproved |
-| [Execution](../06-upgrade-execution/README.md) | Review representative project, startup, or controller changes | Learner's own app runs and its saved edit survives restart |
-| [Recovery](../06-upgrade-execution/README.md#recover-without-discarding-your-work) | Reopen the existing scenario | Correct branch, current incomplete state, and safe next action |
-| [Azure](../07-cloud/README.md) | Read the report, choose a relevant task, and edit its plan | Assessment and updated migration plan, without resource creation |
+| [設定](../03-prerequisites/README.md#執行-bookcatalog) | 新增一本範例書並選取 **Active**（介面文字保留英文），然後編輯它 | 可運作的應用程式與可用的 Copilot 入口 |
+| [評估](../04-assessment/README.md) | 閱讀報告中相關的一節，判斷是否需要更多背景資訊 | 正確的應用程式／目標與一份已檢視的評估 |
+| [計畫](../05-planning/README.md) | 產生計畫、檢視其中的選擇，然後加入新增／編輯／重新啟動的需求 | 原地改寫至 .NET 10 並使用 EF Core 的計畫，且執行尚未獲核准 |
+| [執行](../06-upgrade-execution/README.md) | 檢視具代表性的專案、啟動或控制器變更 | 學員自己的應用程式能執行，且儲存的編輯在重新啟動後仍存在 |
+| [復原](../06-upgrade-execution/README.md#在不捨棄工作的情況下復原) | 重新開啟既有的情境 | 正確的分支、目前未完成的狀態，以及安全的下一步動作 |
+| [Azure](../07-cloud/README.md) | 閱讀報告、選一項相關任務，並編輯它的計畫 | 評估與更新後的移轉計畫，且未建立任何資源 |
 
-## Offer optional work at the right time
+## 在適當時機提供選用作業
 
-- [Data transfer](data-transfer.md) is a standalone import exercise, not a required upgrade task.
-- [Advanced checks](advanced-checks.md) cover actual server requests, antiforgery, and stored timestamps. Use disposable records.
-- [Author filter](author-filter.md) offers independent feature practice after the local app works.
-- [Learner record](learner-record.md) is a detailed workbook for learners who want it.
-- [Deployment](../07-cloud/deployment.md) generates SQL from EF Core to create tables and sample books, then tests a new cloud record.
+- [資料移轉](data-transfer.md)是獨立的匯入練習，不是必修的升級任務。
+- [進階檢查](advanced-checks.md)涵蓋實際的伺服器要求、防偽（antiforgery）與儲存的時間戳記。請使用可丟棄的紀錄。
+- [作者篩選](author-filter.md)在本機應用程式能運作之後，提供獨立的功能練習。
+- [學員紀錄](learner-record.md)是給有需要的學員使用的詳細練習簿。
+- [部署](../07-cloud/deployment.md)會從 EF Core 產生 SQL 來建立資料表與範例書籍，然後測試一筆新的雲端紀錄。
 
-Keep these branches skippable. An instructor demonstration doesn't create a new learner prerequisite.
+讓這些分支保持可略過。講師的示範不會產生新的學員先決條件。
 
-## Common misconceptions
+## 常見的誤解
 
-### A successful build proves the upgrade
+### 建置成功就證明升級完成
 
-Run the upgraded app and try its forms. For an optional deeper discussion, use the edit action's treatment of `CreatedDate`.
+執行升級後的應用程式並試用它的表單。如果想選用地深入討論，可以看編輯動作如何處理 `CreatedDate`。
 
-Keep compilation, HTTP behavior, SQL Server behavior, and stored-value comparisons separate.
+把編譯、HTTP 行為、SQL Server 行為與儲存值的比較分開看待。
 
-### Seed data proves preservation
+### 種子資料證明資料有保留下來
 
-Explain that EF Core seeds a new demo catalog. Repeated titles don't mean the app copied legacy records.
+說明 EF Core 是為新的示範目錄植入種子資料。書名重複出現，不代表應用程式複製了既有紀錄。
 
-The core outcome is a working upgraded app, not a record-preservation result.
+核心成果是一個能運作的升級後應用程式，而不是紀錄保留的結果。
 
-### Every record is safe to edit during a test
+### 測試時每一筆紀錄都可以安全編輯
 
-Use sample records for experiments. Keep a record until its add/edit/restart check is complete, then delete it if you want.
+實驗請使用範例紀錄。保留一筆紀錄直到它的新增／編輯／重新啟動檢查完成，之後想刪再刪。
 
-Explicit imports have their own conflict and verification rules in the standalone reference.
+明確匯入有它自己的衝突與驗證規則，寫在獨立的參考文件中。
 
-### All generated Markdown is the same kind of artifact
+### 所有產生的 Markdown 都是同一種產出檔案
 
-Requirements and plans describe intent. Task specifications describe work. Progress files report execution state.
+需求與計畫描述意圖。任務規格描述工作。進度檔案回報執行狀態。
 
-Learners can revise intent and acceptance conditions. They must not manufacture success by marking unfinished tasks complete.
+學員可以修訂意圖與接受條件。他們不能把未完成的任務標記為完成，藉此製造假的成功。
 
-### The Azure journey repeats the framework assessment
+### Azure 歷程重複了框架評估
 
-Use **Modernize > Migrate to Azure**. Compare a hosting or configuration finding with an earlier API-compatibility finding.
+使用 **Modernize > Migrate to Azure**（介面文字保留英文）。把主機代管或組態的調查結果，與先前 API 相容性的調查結果做比較。
 
-The Visual Studio Azure artifact locations differ from the upgrade scenario directory. Verify the actual generated files.
+Visual Studio 中 Azure 產出檔案的位置，與升級情境目錄不同。請確認實際產生的檔案。
 
-### The app needs migration permissions
+### 應用程式需要移轉權限
 
-The runtime managed identity reads configuration and performs application data operations.
+執行階段的受控識別（managed identity）會讀取組態並執行應用程式的資料操作。
 
-The approved administrator prepares the cloud schema and seeds.
+經核准的管理員負責準備雲端結構描述與種子資料。
 
-Granting schema permissions to the runtime app does not fix a bad deployment sequence.
+把結構描述權限授予執行階段的應用程式，並不能修好錯誤的部署順序。
 
-### A separate clone isolates the database
+### 另一個複本能隔離資料庫
 
-Both the completed reference and learner app default to `BookCatalogModernizedLab`. Stop one app before running the other.
+已完成的參考版本與學員應用程式預設都使用 `BookCatalogModernizedLab`。執行其中一個之前，先停止另一個。
 
-If their schemas differ, recreate the disposable demo database for the app you're testing. This isn't a side-by-side or shared-schema migration.
+如果兩者的結構描述不同，為你正在測試的應用程式重新建立可丟棄的示範資料庫。這不是並行或共用結構描述的移轉。
 
-## Recovery without losing learner decisions
+## 不遺失學員決策的復原方式
 
-For setup failures, preserve the original error. Check the documented prerequisites before changing source.
+遇到設定失敗時，保留原始錯誤。在修改原始碼之前，先檢查文件記載的先決條件。
 
-For unexpected agent edits, inspect the diff and restate the agreed boundary. Do not reset over unrelated work.
+遇到代理程式意外的編輯時，檢查差異（diff）並重申議定的界線。不要重設掉不相關的工作。
 
-For an incompatible local demo schema, let EF Core rebuild and seed `BookCatalogModernizedLab`. Repeat the add/edit/restart check afterward.
+遇到不相容的本機示範結構描述時，讓 EF Core 重建並植入 `BookCatalogModernizedLab`。之後重複新增／編輯／重新啟動檢查。
 
-Don't leave unconditional deletion or reseeding in startup code. Restart must keep the edit saved during the check.
+不要在啟動程式碼中留下無條件的刪除或重新植入種子資料。重新啟動必須保留檢查期間儲存的編輯。
 
-For an interrupted task, use its actual progress details and last successful check. Reconcile the next action with the plan.
+遇到中斷的任務時，使用它實際的進度細節與上一個成功的檢查。讓下一步動作與計畫保持一致。
 
-For unavailable Azure access, finish the required assessment and plan. Record deployment as **Not run**.
+遇到無法存取 Azure 時，完成必修的評估與計畫。把部署記錄為 **Not run**（未執行，記錄文字保留英文）。
 
-For a paid-lab failure, maintain cleanup ownership even if application checks fail. Cleanup evidence does not turn a failed deployment into a successful one.
+遇到付費實驗失敗時，即使應用程式檢查失敗，也要維持清理的責任。清理的證據不會把失敗的部署變成成功的部署。
 
-## Review understanding, not only output
+## 檢視理解程度，不只看產出
 
-Ask the learner to explain a plan choice and show the add/edit/restart requirement. Inspect the artifact, not only chat's acknowledgement.
+請學員說明計畫中的一項選擇，並展示新增／編輯／重新啟動的需求。檢查產出檔案本身，不要只看聊天中的確認回覆。
 
-Don't require a written evidence chain for every finding.
+不要要求每一項調查結果都附上書面的證據鏈。
 
-For a deeper discussion, change one assumption verbally. For example, ask whether a large EF6 data layer should move to EF Core in the same group.
+如果想深入討論，可以口頭改變一個假設。例如，問一個大型 EF6 資料層是否應該在同一個群組中移轉到 EF Core。
 
-Accept a reasoned different choice for that larger application. Keep this lab's implementation in place with EF Core.
+對於那個較大的應用程式，接受有理由的不同選擇。這個實驗的實作則保持原地改寫並使用 EF Core。
 
-Core completion requires [all seven chapters](../README.md#course-structure), including Start here, Setup, and the reviewed Azure plan.
-Optional material doesn't count toward required completion.
+核心完成需要[全部七個章節](../README.md#課程結構)，包括「從這裡開始」、「設定」與已檢視的 Azure 計畫。
+選用教材不計入必修完成條件。
 
-## Optional deployment facilitation
+## 選用部署的帶領方式
 
-Use the [deployment procedure](../07-cloud/deployment.md) only after scope and cost approval.
+只有在範圍與成本都獲核准之後，才使用[部署程序](../07-cloud/deployment.md)。
 
-Confirm the subscription, region, budget, identities, and owner before login or provisioning. Warn that the sample website is public and unauthenticated.
+在登入或佈建之前，確認訂用帳戶、區域、預算、識別與負責人。提醒學員範例網站是公開且未經驗證的。
 
-Review the broad Azure-services firewall rule and the temporary client rules. Do not loosen them during a demonstration to hide an access error.
+檢視寬鬆的 Azure 服務防火牆規則與暫時的用戶端規則。不要在示範中放寬它們來掩蓋存取錯誤。
 
-Use the learner's actual upgraded application.
-Generate the schema SQL from its EF Core model.
-Have the approved administrator apply the schema and seed books before publishing the app.
-Then check a new disposable cloud record.
+使用學員實際升級後的應用程式。
+從它的 EF Core 模型產生結構描述 SQL。
+讓經核准的管理員在發布應用程式之前，套用結構描述並植入種子書籍。
+然後檢查一筆新的可丟棄雲端紀錄。
 
-Keep the application-preparation prompt more specific than the required chapter's planning prompt.
-Its configuration names, identity setup, and generated schema and seed SQL must match the supplied Azure helpers.
-Code preparation doesn't authorize resource creation or deployment.
+讓應用程式準備提示詞比必修章節的規劃提示詞更具體。
+它的組態名稱、識別設定，以及產生的結構描述與種子 SQL，必須與所提供的 Azure 輔助工具相符。
+程式碼準備並不授權建立資源或部署。
 
-End with scoped resource-group cleanup and an observed result, even if application checks fail.
+最後以範圍明確的資源群組清理與實際觀察到的結果作結，即使應用程式檢查失敗也一樣。
 
-## Pilot questions
+## 試辦問題
 
-These are proposed learner checks, not claims that a pilot has occurred:
+這些是建議的學員檢查項目，不是宣稱已經進行過試辦：
 
-- Can a learner find the next action without reading this companion?
-- Can they find the setup shortcut when their tools are already installed?
-- Can they explain why they kept or changed the assessment?
-- Can they identify the required choices and add/edit/restart check in the generated plan?
-- Does their saved edit survive an app restart?
-- If they choose data transfer, can they distinguish preview, apply, and verify?
-- If they choose the author-filter challenge, can they attempt it before opening the worked approach?
-- Can they finish cloud planning without an Azure account?
+- 學員不看這份輔助指南，能找到下一步動作嗎？
+- 當工具已經安裝好時，他們能找到設定捷徑嗎？
+- 他們能說明為什麼保留或更改評估嗎？
+- 他們能在產生的計畫中指出必修的選擇與新增／編輯／重新啟動檢查嗎？
+- 他們儲存的編輯在應用程式重新啟動後還存在嗎？
+- 如果他們選擇資料移轉，他們能區分預覽、套用與驗證嗎？
+- 如果他們選擇作者篩選挑戰，他們能在開啟範例解法之前先嘗試嗎？
+- 他們能在沒有 Azure 帳戶的情況下完成雲端計畫嗎？
 
-Record observed difficulties and revise the affected lesson. Automated tests do not establish learner understanding.
+記錄觀察到的困難，並修訂受影響的課程。自動化測試不能證明學員理解了內容。

@@ -1,91 +1,91 @@
-# Azure lab support files
+# Azure 實驗室支援檔案
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=examples%2Fazure%2FREADME.md) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？**[在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=examples%2Fazure%2FREADME.md)，可獲得最佳的閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-Use these files with the [optional deployment lab](../../07-cloud/deployment.md), after completing the required [Azure assessment and plan](../../07-cloud/README.md).
+請在完成必要的 [Azure 評估與計畫](../../07-cloud/README.md)之後，將這些檔案與[選用的部署實驗室](../../07-cloud/deployment.md)一起使用。
 
-Do not deploy without separate access, scope, and cost approval. The lab exposes a public sample application without user authentication.
+未取得另外的存取權、範圍與成本核准前，請勿部署。此實驗室會公開一個沒有使用者驗證的範例應用程式。
 
-| File or tool | Responsibility |
+| 檔案或工具 | 職責 |
 | --- | --- |
-| `main.bicep` | Define App Service, Azure SQL, Key Vault, a user-assigned identity, and deployment outputs |
-| `lab.mjs` | Prepare schema, grant runtime table permissions, store the connection setting, and remove the dedicated group |
+| `main.bicep` | 定義 App Service、Azure SQL、Key Vault、使用者指派的身分識別，以及部署輸出 |
+| `lab.mjs` | 準備結構描述、授與執行階段資料表權限、儲存連接設定，並移除專用群組 |
 
-The Node helper doesn't transfer records. It applies the supplied schema SQL, including any reviewed seed inserts.
+Node 輔助程式不會移轉紀錄。它會套用所提供的結構描述 SQL，包括任何已檢閱的種子插入。
 
-Prepare EF Core schema and seeds, deploy the learner app, then add and edit a new cloud book. Confirm the edit survives restart.
+請準備 EF Core 結構描述與種子資料、部署學員應用程式，然後新增並編輯一本新的雲端書籍。確認該編輯在重新啟動後仍保留。
 
-Data transfer is a [standalone reference](../../docs/data-transfer.md), not a step in this deployment flow.
+資料移轉是[獨立的參考資料](../../docs/data-transfer.md)，不是此部署流程的一個步驟。
 
-## Helper inputs
+## 輔助程式輸入
 
-Run `lab.mjs` from the repository root with Node 24 or a compatible version supported by `package.json`.
+請使用 Node 24 或 `package.json` 支援的相容版本，從儲存庫根目錄執行 `lab.mjs`。
 
-Check existing dependencies with `npm ls --depth=0`. Use `npm ci` if required dependencies are missing, or after an approved dependency-manifest change.
+以 `npm ls --depth=0` 檢查既有的相依性。若缺少必要的相依性，或在已核准的相依性資訊清單變更之後，請使用 `npm ci`。
 
-The `bootstrap` command takes reviewed deployment outputs, your public IPv4 address, and SQL generated from your learner application.
+`bootstrap` 指令會接收已檢閱的部署輸出、你的公開 IPv4 位址，以及從你的學員應用程式產生的 SQL。
 
-Set `$clientIp` through the deployment procedure before running:
+執行前，請透過部署程序設定 `$clientIp`：
 
 ```powershell
 node examples\azure\lab.mjs bootstrap .azure-lab\outputs.json $clientIp .azure-lab\schema.sql
 if ($LASTEXITCODE -ne 0) { throw "Database bootstrap failed." }
 ```
 
-The helper checks the selected subscription. It creates a temporary firewall rule for exactly that IPv4 address.
+輔助程式會檢查所選的訂用帳戶。它會為恰好那個 IPv4 位址建立暫時的防火牆規則。
 
-It connects through your Azure CLI identity. That identity must be the Microsoft Entra user configured as SQL administrator.
+它透過你的 Azure CLI 身分識別連接。該身分識別必須是設定為 SQL 系統管理員的 Microsoft Entra 使用者。
 
-For an empty database, it applies schema transactionally and records a fingerprint. Later runs must use that same schema.
+對於空的資料庫，它會以交易方式套用結構描述並記錄指紋。後續執行必須使用相同的結構描述。
 
-It refuses an existing database without its marker. It does not migrate an existing schema.
+它會拒絕沒有其標記的既有資料庫。它不會移轉既有的結構描述。
 
-The runtime identity receives access to `dbo.Books`, not schema permissions. The helper stores a passwordless connection setting in Key Vault.
+執行階段身分識別會取得 `dbo.Books` 的存取權，而不是結構描述權限。輔助程式會將無密碼的連接設定儲存在 Key Vault 中。
 
-The helper closes its SQL connection and removes its temporary firewall rule after success or failure. It reports cleanup failures as errors.
+輔助程式會在成功或失敗後關閉其 SQL 連接並移除其暫時防火牆規則。它會將清理失敗回報為錯誤。
 
-If cleanup fails, inspect the server's rules. Remove only the `workshop-` rule from that run, not another learner's rule.
+若清理失敗，請檢視伺服器的規則。僅移除該次執行的 `workshop-` 規則，不要移除另一位學員的規則。
 
-## Copy selected records
+## 複製選取的紀錄
 
-For a separate import exercise, follow the [standalone Azure-copy instructions](../../docs/data-transfer.md#optional-azure-copy).
+若要進行獨立的匯入練習，請遵循[獨立的 Azure 複製說明](../../docs/data-transfer.md#選修-azure-複製)。
 
-The .NET data helper uses a selected-record export and reviewed deployment outputs. Preview, apply, and verify are separate operations.
+.NET 資料輔助程式會使用選取紀錄的匯出與已檢閱的部署輸出。預覽、套用與驗證是分開的操作。
 
-The approved CLI administrator performs the copy, not the app's managed identity. Never increase runtime permissions to make a migration operation work.
+執行複製的是已核准的 CLI 系統管理員，而不是應用程式的受控身分識別。絕不要為了讓移轉操作成功而提高執行階段權限。
 
-## Retry behavior
+## 重試行為
 
-Inspect identity and role errors before retrying. Propagation delays can occur, but a fixed wait does not guarantee readiness.
+重試前請先檢視身分識別與角色錯誤。可能會發生傳播延遲，但固定的等待並不保證就緒。
 
-Retry bootstrap with the same reviewed schema. The helper refuses a different fingerprint rather than migrating an existing schema.
+請以相同的已檢閱結構描述重試 bootstrap。輔助程式會拒絕不同的指紋，而不是移轉既有的結構描述。
 
-If the schema has changed, review the error and update the deployment plan before creating or removing resources.
+若結構描述已變更，請檢閱錯誤並在建立或移除資源之前更新部署規劃。
 
-## Cleanup
+## 清理
 
-> This command deletes every resource in the dedicated lab group. Inspect the outputs file and resource ownership first.
+> 此指令會刪除專用實驗室群組中的每個資源。請先檢視輸出檔案與資源擁有權。
 
 ```powershell
 node examples\azure\lab.mjs cleanup .azure-lab\outputs.json --confirm-delete
 if ($LASTEXITCODE -ne 0) { throw "Cleanup is not complete." }
 ```
 
-The helper checks the subscription and workshop tag. It waits for deletion and checks that the exact group no longer exists.
+輔助程式會檢查訂用帳戶與 workshop 標籤。它會等待刪除，並確認恰好那個群組已不存在。
 
-Key Vault can retain recoverable metadata after group deletion. The helper does not purge it.
+Key Vault 在群組刪除後可能保留可復原的中繼資料。輔助程式不會將它清除。
 
-Cloud cleanup removes the dedicated Azure group. It doesn't operate on local files or databases.
+雲端清理會移除專用的 Azure 群組。它不會操作本機檔案或資料庫。
 
-## Limits
+## 限制
 
-The template uses public endpoints and an Azure-services SQL firewall rule. That rule is broader than access from this application's identity.
+此範本使用公開端點與 Azure 服務 SQL 防火牆規則。該規則比來自此應用程式身分識別的存取更寬鬆。
 
-SQL authentication and permissions still apply. Production needs separate reviews of networking, user authentication, monitoring, backup, and recovery.
+SQL 驗證與權限仍然適用。生產環境需要另外檢閱網路、使用者驗證、監視、備份與復原。
 
-Mocked tests do not establish live deployment, quota, identity propagation, record transfer, or cleanup success.
+模擬測試並不能確立實際部署、配額、身分識別傳播、紀錄移轉或清理成功。
 
-References: [SQL managed identities](https://learn.microsoft.com/azure/azure-sql/database/authentication-azure-ad-user-assigned-managed-identity), [Key Vault configuration](https://learn.microsoft.com/aspnet/core/security/key-vault-configuration), and [Azure role permissions](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/privileged).
+參考資料：[SQL 受控身分識別](https://learn.microsoft.com/azure/azure-sql/database/authentication-azure-ad-user-assigned-managed-identity)、[Key Vault 設定](https://learn.microsoft.com/aspnet/core/security/key-vault-configuration)，以及 [Azure 角色權限](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/privileged)。

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="illustration-workflow-dark-title illustration-workflow-dark-desc" data-illustration="workflow" data-era="1970s" data-theme="dark">
-  <title id="illustration-workflow-dark-title">Move forward. Look back.</title>
-  <desc id="illustration-workflow-dark-desc">The workflow runs in order: Assess, read the report and add a requirement if needed; Plan, request and review the plan; Upgrade, make the approved changes; Review, inspect changes and run the app. If requirements are missed, the dashed correction route returns from Review to Plan.</desc>
+  <title id="illustration-workflow-dark-title">前進，也回頭看。</title>
+  <desc id="illustration-workflow-dark-desc">工作流程依序進行：評估，閱讀報告並在需要時新增需求；規劃，提出計畫請求並檢視計畫；升級，進行已核准的變更；檢查，檢視變更並執行應用程式。如果漏了需求，虛線的修正路線會從檢查回到規劃。</desc>
   <defs>
     <marker id="illustration-workflow-dark-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#86e1de"/></marker>
     <marker id="illustration-workflow-dark-return" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6 1 11" fill="none" stroke="#bfd8df" stroke-width="2"/></marker>
@@ -8,7 +8,7 @@
 
   </defs>
   <rect width="1100" height="820" fill="#102434"/>
-  <text x="60" y="89" fill="#eff9ff" font-size="51" font-weight="700" text-anchor="start" font-family="Georgia, Times New Roman, serif" letter-spacing="0"><tspan x="60" dy="0">Move forward. Look back.</tspan></text><text x="63" y="132" fill="#bfd8df" font-size="23" font-weight="400" text-anchor="start" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="63" dy="0">A deliberate workflow, with room to correct course.</tspan></text>
+  <text x="60" y="89" fill="#eff9ff" font-size="51" font-weight="700" text-anchor="start" font-family="Georgia, Times New Roman, serif" letter-spacing="0"><tspan x="60" dy="0">前進，也回頭看。</tspan></text><text x="63" y="132" fill="#bfd8df" font-size="23" font-weight="400" text-anchor="start" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="63" dy="0">有條不紊的工作流程，留有修正方向的空間。</tspan></text>
       <path d="M210 292C376 186 615 196 790 287S1042 532 804 582 449 703 220 580" fill="none" stroke="#63bcbf" stroke-width="106" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
       <path d="M210 292C376 186 615 196 790 287S1042 532 804 582 449 703 220 580" fill="none" stroke="#c5eaf2" stroke-width="75" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
       <path d="M210 292C376 186 615 196 790 287S1042 532 804 582 449 703 220 580" fill="none" stroke="#dc8abe" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
@@ -26,8 +26,8 @@
         <path d="M17 17h30M32 2v30" stroke="#63bcbf" stroke-width="4"/>
       </g>
       <circle cx="121" cy="217" r="23" fill="#86e1de" stroke="#163140" stroke-width="4"/><text x="121" y="225" fill="#102939" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="121" dy="0">1</tspan></text>
-      <text x="211" y="407" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="211" dy="0">Assess</tspan></text>
-      <text x="211" y="440" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="211" dy="0">Read report</tspan><tspan x="211" dy="26.88">&amp; check findings</tspan></text>
+      <text x="211" y="407" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="211" dy="0">評估</tspan></text>
+      <text x="211" y="440" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="211" dy="0">閱讀報告</tspan><tspan x="211" dy="26.88">並檢查發現</tspan></text>
       <g transform="translate(788 279)">
         <circle r="95" fill="#163140"/>
         <path d="M-67-54L-22-68 22-51 65-63V57L22 70-22 52-67 66Z" fill="#204151" stroke="#86e1de" stroke-width="4"/>
@@ -36,8 +36,8 @@
         <circle cx="-51" cy="38" r="7" fill="#63bcbf"/><circle cx="49" cy="-35" r="7" fill="#dc8abe"/>
       </g>
       <circle cx="698" cy="217" r="23" fill="#86e1de" stroke="#163140" stroke-width="4"/><text x="698" y="225" fill="#102939" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="698" dy="0">2</tspan></text>
-      <text x="788" y="407" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="788" dy="0">Plan</tspan></text>
-      <text x="788" y="437" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="788" dy="0">Request plan</tspan><tspan x="788" dy="26.88">&amp; review choices</tspan></text>
+      <text x="788" y="407" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="788" dy="0">規劃</tspan></text>
+      <text x="788" y="437" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="788" dy="0">提出計畫請求</tspan><tspan x="788" dy="26.88">並檢視選項</tspan></text>
       <g transform="translate(788 574)">
         <circle r="95" fill="#163140"/>
         <rect x="-66" y="-52" width="130" height="105" rx="9" fill="#204151" stroke="#86e1de" stroke-width="4"/>
@@ -48,8 +48,8 @@
         <path d="M47 9L57-1Q62-6 67-1L75 7Q80 12 75 17L65 27" fill="#63bcbf" stroke="#86e1de" stroke-width="3"/>
       </g>
       <circle cx="698" cy="510" r="23" fill="#86e1de" stroke="#163140" stroke-width="4"/><text x="698" y="518" fill="#102939" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="698" dy="0">3</tspan></text>
-      <text x="788" y="711" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="788" dy="0">Upgrade</tspan></text>
-      <text x="788" y="745" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="788" dy="0">Make approved changes</tspan></text>
+      <text x="788" y="711" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="788" dy="0">升級</tspan></text>
+      <text x="788" y="745" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="788" dy="0">進行已核准的變更</tspan></text>
       <g transform="translate(211 574)">
         <circle r="95" fill="#163140"/>
         <path d="M-70-44H1V59H-70Z" fill="#204151" stroke="#86e1de" stroke-width="3" transform="rotate(-8)"/>
@@ -60,11 +60,11 @@
         <circle cx="5" cy="30" r="12" fill="#86e1de"/><circle cx="8" cy="26" r="4" fill="#163140"/>
       </g>
       <circle cx="121" cy="510" r="23" fill="#86e1de" stroke="#163140" stroke-width="4"/><text x="121" y="518" fill="#102939" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="121" dy="0">4</tspan></text>
-      <text x="211" y="711" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="211" dy="0">Review</tspan></text>
-      <text x="211" y="745" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="211" dy="0">Review changes &amp; run</tspan></text>
+      <text x="211" y="711" fill="#eff9ff" font-size="34" font-weight="700" text-anchor="middle" font-family="Georgia, serif" letter-spacing="0"><tspan x="211" dy="0">檢查</tspan></text>
+      <text x="211" y="745" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="211" dy="0">檢查變更並執行</tspan></text>
       <path d="M307 547C420 550 463 406 562 369S630 326 689 307" fill="none" stroke="#bfd8df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9" marker-end="url(#illustration-workflow-dark-return)"/>
-      <text x="550" y="504" fill="#eff9ff" font-size="21" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="550" dy="0">Requirements missed?</tspan></text>
-      <text x="550" y="535" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="550" dy="0">Return to Plan</tspan></text>
+      <text x="550" y="504" fill="#eff9ff" font-size="21" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="550" dy="0">漏了需求嗎？</tspan></text>
+      <text x="550" y="535" fill="#bfd8df" font-size="21" font-weight="400" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="0"><tspan x="550" dy="0">回到規劃</tspan></text>
       <path d="M42 779Q85 765 121 779M963 171Q1000 153 1038 171" fill="none" stroke="#668c98" stroke-width="4" opacity=".5"/>
   <g aria-hidden="true"><g transform="translate(0)">
     <path d="M10-2q18 5 5 12t5 13" fill="none" stroke="#63bcbf" stroke-width="4"/>

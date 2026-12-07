@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="830" viewBox="0 0 1100 830" role="img" aria-labelledby="illustration-investigation-light-title illustration-investigation-light-desc" data-illustration="investigation" data-era="1980s" data-theme="light">
-  <title id="illustration-investigation-light-title">Make the report useful</title>
-  <desc id="illustration-investigation-light-desc">An assessment desk shows five report-review steps: 1 Open report, 2 Confirm app and target, 3 Read findings, 4 Edit if needed, and 5 Save report. Keep the assessment unchanged if it describes the correct application and target. An added requirement is optional.</desc>
+  <title id="illustration-investigation-light-title">讓報告派上用場</title>
+  <desc id="illustration-investigation-light-desc">評估桌面顯示五個檢視報告的步驟：1 開啟報告、2 確認應用程式與目標、3 閱讀發現、4 需要時編輯、5 儲存報告。如果評估描述的是正確的應用程式與目標，就不要更動它。新增需求是選用的。</desc>
   <defs>
     <marker id="illustration-investigation-light-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6 1 11Z" fill="#315a65"/></marker>
     <marker id="illustration-investigation-light-return" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6 1 11" fill="none" stroke="#55615b" stroke-width="2"/></marker>
@@ -8,7 +8,7 @@
 
   </defs>
   <rect width="1100" height="830" fill="#dde8e9"/>
-  <text x="60" y="89" fill="#252b29" font-size="46" font-weight="400" text-anchor="start" font-family="Courier New, monospace" letter-spacing="0"><tspan x="60" dy="0">Make the report useful</tspan></text><text x="63" y="132" fill="#55615b" font-size="23" font-weight="400" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="63" dy="0">Check the findings. Add a requirement only if needed.</tspan></text>
+  <text x="60" y="89" fill="#252b29" font-size="46" font-weight="400" text-anchor="start" font-family="Courier New, monospace" letter-spacing="0"><tspan x="60" dy="0">讓報告派上用場</tspan></text><text x="63" y="132" fill="#55615b" font-size="23" font-weight="400" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="63" dy="0">檢查發現。需要時才新增需求。</tspan></text>
       <path d="M35 178h1030v612H35Z" fill="#f8fbfa" stroke="#bdc6bd" stroke-width="1"/>
       <path d="M271 291L420 267" fill="none" stroke="#315a65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#illustration-investigation-light-arrow)"/>
       <path d="M646 271L787 289" fill="none" stroke="#315a65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#illustration-investigation-light-arrow)"/>
@@ -22,7 +22,7 @@
         <path d="M-27-93H26v24H-27Z" fill="#7e9fa1" opacity=".9"/>
       </g>
       <circle cx="94" cy="239" r="23" fill="#315a65" stroke="#f8fbfa" stroke-width="4"/><text x="94" y="247" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="94" dy="0">1</tspan></text>
-      <text x="176" y="425" fill="#252b29" font-size="28" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="176" dy="0">Open report</tspan></text>
+      <text x="176" y="425" fill="#252b29" font-size="28" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="176" dy="0">開啟報告</tspan></text>
       <g transform="translate(536 290) rotate(5)">
         <path d="M-92-65H69V48H-92Z" fill="#e9f0ef" stroke="#252b29" stroke-width="4"/>
         <path d="M-106 48H82L97 68H-121Z" fill="#7e9fa1" stroke="#252b29" stroke-width="3"/>
@@ -33,7 +33,7 @@
         <path d="M43 22h34M60 5v34" stroke="#315a65" stroke-width="4"/>
       </g>
       <circle cx="436" cy="212" r="23" fill="#315a65" stroke="#f8fbfa" stroke-width="4"/><text x="436" y="220" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="436" dy="0">2</tspan></text>
-      <text x="535" y="425" fill="#252b29" font-size="26" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="535" dy="0">Confirm app &amp; target</tspan></text>
+      <text x="535" y="425" fill="#252b29" font-size="26" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="535" dy="0">確認應用程式與目標</tspan></text>
       <g transform="translate(897 300) rotate(-4)">
         <rect x="-90" y="-67" width="177" height="128" fill="#e9f0ef" stroke="#252b29" stroke-width="4"/>
         <path d="M-90-38H87" stroke="#252b29" stroke-width="3"/>
@@ -44,7 +44,7 @@
         <path d="M67 25l12-8M54 12V-2M79 39l15 2" stroke="#b28660" stroke-width="4" stroke-linecap="round"/>
       </g>
       <circle cx="810" cy="232" r="23" fill="#315a65" stroke="#f8fbfa" stroke-width="4"/><text x="810" y="240" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="810" dy="0">3</tspan></text>
-      <text x="892" y="425" fill="#252b29" font-size="27" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="892" dy="0">Read findings</tspan></text>
+      <text x="892" y="425" fill="#252b29" font-size="27" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="892" dy="0">閱讀發現</tspan></text>
       <g transform="translate(757 608) rotate(7)">
         <path d="M-77-77H46L65-56V75H-77Z" fill="#dde8e9" stroke="#252b29" stroke-width="3"/>
         <circle cx="-48" cy="-35" r="10" fill="none" stroke="#315a65" stroke-width="3"/>
@@ -55,7 +55,7 @@
         <path d="M-56 53H38" stroke="#7e9fa1" stroke-width="10"/>
       </g>
       <circle cx="656" cy="537" r="23" fill="#315a65" stroke="#f8fbfa" stroke-width="4"/><text x="656" y="545" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="656" dy="0">4</tspan></text>
-      <text x="757" y="746" fill="#252b29" font-size="29" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="757" dy="0">Edit if needed</tspan></text>
+      <text x="757" y="746" fill="#252b29" font-size="29" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="757" dy="0">需要時編輯</tspan></text>
       <g transform="translate(316 617) rotate(-5)">
         <rect x="-70" y="-86" width="139" height="167" rx="6" fill="#e9f0ef" stroke="#252b29" stroke-width="3"/>
         <path d="M-29-93h57v24h-57Z" fill="#b28660" stroke="#252b29" stroke-width="3"/>
@@ -64,7 +64,7 @@
         <path d="M78-29L94-13 78 3 94 19" fill="none" stroke="#7e9fa1" stroke-width="7"/>
       </g>
       <circle cx="221" cy="543" r="23" fill="#315a65" stroke="#f8fbfa" stroke-width="4"/><text x="221" y="551" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="221" dy="0">5</tspan></text>
-      <text x="316" y="746" fill="#252b29" font-size="29" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="316" dy="0">Save report</tspan></text>
+      <text x="316" y="746" fill="#252b29" font-size="29" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" letter-spacing="0"><tspan x="316" dy="0">儲存報告</tspan></text>
       <path d="M84 482h926" fill="none" stroke="#bdc6bd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="4 8"/>
   <g aria-hidden="true"><g transform="translate(1028 75) scale(0.45)">
     <path d="M-38 43q-3-27 0-56C-35-64 33-67 38-15q0 39 18 53-21 3-29-7-10 24-29 13-18 19-36-1Z" fill="#f3ecda"/>

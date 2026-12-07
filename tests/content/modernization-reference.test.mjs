@@ -16,7 +16,7 @@ const indexedPaths = [...read("llms.txt").matchAll(/\[[^\]]+\]\((https:[^)]+)\)/
 });
 
 test("the modernization guide is discoverable without adding a required step", () => {
-  assert.match(read("README.md"), /\[modernization reference guide\]\(docs\/modernization-reference\.md\)/);
+  assert.match(read("README.md"), /\[現代化參考指南\]\(docs\/modernization-reference\.md\)/);
   const reference = references.find(item => item.path === guide);
   assert.ok(reference);
   assert.equal(parseRoute(routeForPath(guide)).chapter.path, guide);
@@ -34,10 +34,10 @@ test("the discovery index links to declared sources with sample and evidence bou
     assert.ok([...chapters, ...references].some(item => item.path === path), path);
     assert.match(read(path), /^# /m, path);
   }
-  assert.match(read("llms.txt"), /sample choices, not universal migration recommendations/);
-  assert.match(read(guide), /not production migration advice/);
-  assert.match(read(guide), /Reference tests don't validate a different agent-generated application/);
-  assert.match(read(guide), /Planning approval isn't execution approval/);
+  assert.match(read("llms.txt"), /範例的選擇，而非通用的移轉建議/);
+  assert.match(read(guide), /不是正式環境移轉建議/);
+  assert.match(read(guide), /參考測試無法驗證另一個由代理程式產生的應用程式/);
+  assert.match(read(guide), /規劃核准不是執行核准/);
 });
 
 test("the published index and its Markdown targets are available without the reader", {

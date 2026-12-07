@@ -1,29 +1,29 @@
 # .NET Modernization for Beginners
 
-> A workshop about GitHub Copilot's .NET modernization tooling in Visual Studio.
-> BookCatalog moves from .NET Framework 4.8 to .NET 10, followed by Azure planning.
+> 關於 Visual Studio 中 GitHub Copilot 的 .NET 現代化工具的工作坊。
+> BookCatalog 從 .NET Framework 4.8 移轉到 .NET 10，隨後進行 Azure 規劃。
 
-Read the reference guide first when applying this material to another application.
-The in-place rewrite, EF Core conversion, and disposable demo database are sample choices, not universal migration recommendations.
-The core Azure outcome is an assessment and reviewed plan, not deployment.
-These links serve plain Markdown without JavaScript at the course's public GitHub Pages address.
-This index is a discovery aid, not an execution authorization or a guarantee of agent support.
+將此素材套用到另一個應用程式時，請先閱讀參考指南。
+就地重寫、EF Core 轉換與可拋棄的示範資料庫是範例的選擇，而非通用的移轉建議。
+Azure 的核心成果是評估與經審查的規劃，而非部署。
+這些連結在課程的公開 GitHub Pages 位址提供無需 JavaScript 的純 Markdown。
+此索引是探索輔助工具，而非執行授權，也不保證代理程式支援。
 
-## Start here
+## 從這裡開始
 
-- [Reference guide](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/modernization-reference.md): Scope, sample-specific choices, approval boundaries, evidence limits, and current product documentation.
-- [Course overview](https://microsoft.github.io/dotnet-modernization-for-beginners/content/README.md): Goals, seven-chapter learning path, and prerequisites.
+- [參考指南](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/modernization-reference.md)：範圍、範例專屬的選擇、核准界限、證據限制與目前的產品文件。
+- [課程總覽](https://microsoft.github.io/dotnet-modernization-for-beginners/content/README.md)：目標、七章節學習路徑與先決條件。
 
-## Topics
+## 主題
 
-- [Setup](https://microsoft.github.io/dotnet-modernization-for-beginners/content/03-prerequisites/README.md): Windows, Visual Studio, SDK, runtime, and LocalDB requirements.
-- [Assessment](https://microsoft.github.io/dotnet-modernization-for-beginners/content/04-assessment/README.md): Compatibility findings and application requirements.
-- [Planning](https://microsoft.github.io/dotnet-modernization-for-beginners/content/05-planning/README.md): Upgrade choices, scope, and acceptance checks.
-- [Execution and verification](https://microsoft.github.io/dotnet-modernization-for-beginners/content/06-upgrade-execution/README.md): Reviewed-plan execution, actual application checks, and recovery.
-- [Azure assessment and planning](https://microsoft.github.io/dotnet-modernization-for-beginners/content/07-cloud/README.md): Cloud readiness without sign-in, provisioning, or deployment.
+- [設定](https://microsoft.github.io/dotnet-modernization-for-beginners/content/03-prerequisites/README.md)：Windows、Visual Studio、SDK、執行階段與 LocalDB 要求。
+- [評估](https://microsoft.github.io/dotnet-modernization-for-beginners/content/04-assessment/README.md)：相容性發現事項與應用程式要求。
+- [規劃](https://microsoft.github.io/dotnet-modernization-for-beginners/content/05-planning/README.md)：升級選擇、範圍與驗收檢查。
+- [執行與驗證](https://microsoft.github.io/dotnet-modernization-for-beginners/content/06-upgrade-execution/README.md)：經審查規劃的執行、實際應用程式檢查與復原。
+- [Azure 評估與計畫](https://microsoft.github.io/dotnet-modernization-for-beginners/content/07-cloud/README.md)：無需登入、佈建或部署的雲端就緒程度。
 
-## Examples and evidence
+## 範例與證據
 
-- [Completed reference](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/modernized/README.md): A supplied implementation, not proof of a learner-generated application's correctness.
-- [Previous BookCatalog sample run](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/assessments/bookcatalog/README.md): Historical observations with unfinished checks.
-- [Validation and evidence](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/validation.md): What source review, reference tests, and platform checks establish.
+- [已完成的參考資料](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/modernized/README.md)：提供的實作，而非學員產生的應用程式正確性的證明。
+- [先前的 BookCatalog 範例執行](https://microsoft.github.io/dotnet-modernization-for-beginners/content/examples/assessments/bookcatalog/README.md)：帶有未完成檢查的歷史觀察。
+- [驗證與證據](https://microsoft.github.io/dotnet-modernization-for-beginners/content/docs/validation.md)：來源審查、參考測試與平台檢查所能確立的事項。

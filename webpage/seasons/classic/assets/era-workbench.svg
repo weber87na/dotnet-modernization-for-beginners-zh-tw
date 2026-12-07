@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" fill="none">
-  <title>The original BookCatalog workshop</title>
-  <desc>An olive parts cabinet holds labeled catalog cards. A brass ruler and a pencil sit beside the cabinet, ready to inspect the starting application.</desc>
+  <title>原始的 BookCatalog 工作坊</title>
+  <desc>橄欖綠零件櫃裝著標示好的目錄卡，黃銅尺與鉛筆放在櫃旁，準備檢視起始應用程式。</desc>
   <path d="M35 339h410" stroke="#b77932" stroke-width="5"/>
   <rect x="55" y="38" width="324" height="290" rx="3" fill="#283b2a" stroke="#a7ba79" stroke-width="3"/>
   <rect x="72" y="54" width="290" height="42" fill="#e2bb51"/>
-  <text x="90" y="82" font-family="monospace" font-size="19" font-weight="bold" fill="#283b2a">BOOKCATALOG / PARTS</text>
+  <text x="90" y="82" font-family="monospace" font-size="19" font-weight="bold" fill="#283b2a">BOOKCATALOG／零件</text>
   <g fill="#eeeddd" stroke="#718344" stroke-width="3">
     <path d="M76 110h129v89H76zM221 110h129v89H221zM76 214h129v89H76zM221 214h129v89H221z"/>
   </g>
@@ -13,7 +13,7 @@
   </g>
   <g fill="#283b2a" font-family="monospace" font-size="15" text-anchor="middle">
     <text x="140" y="147">MVC 5</text><text x="285" y="147">EF6</text>
-    <text x="140" y="251">NET 4.8</text><text x="285" y="251">BOOKS</text>
+    <text x="140" y="251">NET 4.8</text><text x="285" y="251">書籍</text>
   </g>
   <g stroke="#b77932" stroke-width="5" stroke-linecap="round">
     <path d="M126 180h28m117 0h28M126 284h28m117 0h28"/>

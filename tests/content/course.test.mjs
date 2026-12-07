@@ -57,8 +57,8 @@ test("each chapter has the planned era and complete palettes", () => {
     }
   }
   assert.equal(referenceEra, "2020s");
-  assert.throws(() => getEra("unknown"), /Unknown visual era/);
-  assert.throws(() => eraPalette("1960s", "unknown"), /Unknown color mode/);
+  assert.throws(() => getEra("unknown"), /未知的視覺年代/);
+  assert.throws(() => eraPalette("1960s", "unknown"), /未知的色彩模式/);
 });
 
 test("all declared local links and images resolve", () => {
@@ -82,7 +82,7 @@ test("repository-only guidance stays out of the course site", {
     const siteUrl = `https://microsoft.github.io/dotnet-modernization-for-beginners/${routeForPath(path)}`;
     assert.match(source, /<!-- repo-only:start -->[\s\S]*<!-- repo-only:end -->/);
     assert.ok(source.includes(siteUrl), `${path} should link to its generated page`);
-    assert.doesNotMatch(read(`_site/content/${path}`), /Prefer the web experience/);
+    assert.doesNotMatch(read(`_site/content/${path}`), /偏好網頁版體驗/);
   }
   assert.equal(stripRepositoryOnlySections("before\n<!-- repo-only:start -->\nhidden\n<!-- repo-only:end -->\nafter"),
     "before\nafter");
@@ -131,9 +131,9 @@ test("routes constrain references and preserve sections", () => {
   assert.equal(routeForPath("03-prerequisites/README.md", "run-bookcatalog"),
     "#/prerequisites?section=run-bookcatalog");
   assert.equal(parseRoute("#/prerequisites").chapter.number, "03");
-  assert.throws(() => parseRoute("#/reference?path=../../secret"), /not in the course/);
-  assert.throws(() => normalizePath("../../secret"), /leaves the course/);
-  assert.throws(() => parseRoute("#/unknown"), /not in the course/);
+  assert.throws(() => parseRoute("#/reference?path=../../secret"), /不在本課程中/);
+  assert.throws(() => normalizePath("../../secret"), /指向課程之外/);
+  assert.throws(() => parseRoute("#/unknown"), /不在本課程中/);
 });
 
 test("old reference links resolve to the renamed chapter folders", () => {
@@ -147,8 +147,8 @@ test("old reference links resolve to the renamed chapter folders", () => {
     assert.equal(parsed.chapter.path, newPath);
     assert.equal(parsed.section, "reference");
   }
-  assert.throws(() => parseRoute("#/reference?path=04-cloud%2Fprivate.md"), /not in the course/);
-  assert.throws(() => parseRoute("#/reference?path=..%2F..%2Fsecret"), /not in the course/);
+  assert.throws(() => parseRoute("#/reference?path=04-cloud%2Fprivate.md"), /不在本課程中/);
+  assert.throws(() => parseRoute("#/reference?path=..%2F..%2Fsecret"), /不在本課程中/);
 });
 
 test("the completed reference has its own future era without adding a course step", () => {
@@ -166,22 +166,22 @@ test("the completed reference has its own future era without adding a course ste
 test("the previous sample run has its own logbook theme without claiming a completed upgrade", () => {
   const path = "examples/assessments/bookcatalog/README.md";
   const reference = parseRoute(`#/reference?path=${encodeURIComponent(path)}`).chapter;
-  assert.equal(reference.title, "Previous BookCatalog sample run");
+  assert.equal(reference.title, "先前的 BookCatalog 範例執行紀錄");
   assert.equal(reference.era, "1950s");
   assert.ok(!reference.core);
-  assert.match(read(path), /# BookCatalog: a previous sample run/);
-  assert.match(read(path), /not a completed upgrade/);
+  assert.match(read(path), /# BookCatalog：先前的一次範例執行/);
+  assert.match(read(path), /不是已完成的升級/);
   assert.match(read(path), /id="bookcatalog-visual-studio-recording"/);
   assert.match(read(path), /id="recording-environment"/);
-  assert.match(read("README.md"), /\[Previous BookCatalog sample run\]/);
+  assert.match(read("README.md"), /\[先前的 BookCatalog 範例執行紀錄\]/);
   const art = read(`webpage/seasons/classic/assets/${getEra("1950s").art}`);
-  assert.match(art, /<title>BookCatalog test-flight notes<\/title>/);
+  assert.match(art, /<title>BookCatalog 試飛筆記<\/title>/);
   assert.doesNotMatch(art, /<script|<image|<animate|(?:href|src)=["']https?:/i);
   assert.ok(!references.find(item => item.path.endsWith("bookcatalog/assessment-excerpts.md")).era);
 });
 
 test("Samples and help keeps useful themed references and excludes the old console report", () => {
-  const section = read("README.md").split("## Samples and help")[1].split("## Contributing")[0];
+  const section = read("README.md").split("## 範例與協助")[1].split("## 貢獻")[0];
   const links = [...section.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map(match => match[1]);
   const local = links.filter(path => !path.startsWith("https:"));
   assert.deepEqual(local, ["shared-legacy-app/README.md", "examples/modernized/README.md",
@@ -225,18 +225,18 @@ test("unavailable storage reports its limit and retains in-session changes", () 
   const store = createProgressStore({ getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); } }, "course");
   store.toggle("01-assessment");
   assert.deepEqual(store.value.completed, ["01-assessment"]);
-  assert.match(store.warning, /this visit/);
-  assert.throws(() => store.toggle("bad"), /Unknown/);
+  assert.match(store.warning, /本次造訪/);
+  assert.throws(() => store.toggle("bad"), /未知/);
 });
 test("malformed progress recovers without deleting other data", () => {
   const storage = memory([["course", "{invalid"], ["other-app", "keep"]]);
   const store = createProgressStore(storage, "course");
-  assert.match(store.warning, /could not read/);
+  assert.match(store.warning, /無法讀取/);
   store.toggle("02-planning");
   assert.deepEqual(createProgressStore(storage, "course").value.completed, ["02-planning"]);
   assert.equal(storage.values.get("other-app"), "keep");
   const invalidFields = memory([["course", '{"version":2,"completed":"not-an-array"}']]);
-  assert.match(createProgressStore(invalidFields, "course").warning, /could not read/);
+  assert.match(createProgressStore(invalidFields, "course").warning, /無法讀取/);
 });
 
 test("starter stays classic and uses a stable SDK policy", () => {
@@ -263,45 +263,45 @@ test("setup uses a copyable official clone and accepts newer stable SDKs", () =>
   const setup = read("03-prerequisites/README.md");
   assert.match(setup, /git clone https:\/\/github\.com\/microsoft\/dotnet-modernization-for-beginners\.git bookcatalog-course/);
   assert.doesNotMatch(setup, /<course-repository-url>/);
-  assert.match(setup, /stable SDK version of `10\.0\.100` or later/);
+  assert.match(setup, /`10\.0\.100` 或更新的穩定版本/);
   assert.doesNotMatch(setup, /`10\.0\.401` is supported/);
-  assert.match(setup, /later stable major versions/i);
+  assert.match(setup, /後續穩定的主要版本/);
   assert.match(setup, /Visual Studio Installer[\s\S]*Individual components/);
 });
 test("assessment uses the recorded dashboard workflow without a mandatory report edit", () => {
   const assessment = read("04-assessment/README.md");
-  assert.match(assessment, /Why assess the app/);
-  assert.match(assessment, /team or management/);
-  assert.match(assessment, /First, send just `@Modernize`/);
+  assert.match(assessment, /為什麼要評估應用程式/);
+  assert.match(assessment, /團隊或管理階層/);
+  assert.match(assessment, /先只傳送 `@Modernize`/);
   assert.match(assessment, /@Modernize open the web version of the dashboard/);
   assert.match(assessment, /Upgrade Agent Dashboard/);
-  assert.match(assessment, /Keep it unchanged/);
-  assert.match(assessment, /zero packages[\s\S]*seven package issues/);
+  assert.match(assessment, /請保持不變/);
+  assert.match(assessment, /套件數量為零[\s\S]*七項套件問題/);
   assert.doesNotMatch(assessment, /<details>|Earlier detailed-review links|Copilot writes the report/);
 });
 test("lessons introduce concepts before prompts and application inspections", () => {
   const introduction = read("02-introduction/README.md");
-  assert.match(introduction, /Entity Framework 6 \(EF6\)[\s\S]*reads and saves book records/);
-  assert.match(introduction, /`BooksController` asks `ApplicationDbContext` for the active books/);
-  assert.match(introduction, /schema[\s\S]*tables and columns/);
-  assert.match(introduction, /Seed data[\s\S]*sample content/);
+  assert.match(introduction, /Entity Framework 6（EF6）[\s\S]*讀取與儲存書籍紀錄/);
+  assert.match(introduction, /`BooksController` 會向 `ApplicationDbContext` 要求已啟用的書籍/);
+  assert.match(introduction, /結構描述（schema）\*\*定義其資料表與資料行/);
+  assert.match(introduction, /種子資料[\s\S]*範例內容/);
   assert.doesNotMatch(introduction, /Earlier setup and exercise links|Setup has moved to/);
   const setup = read("03-prerequisites/README.md");
   assert.match(setup, /Date Added[\s\S]*`CreatedDate`/);
   const assessment = read("04-assessment/README.md");
   const assessmentPrompt = assessment.indexOf("```text");
-  for (const term of ["**Guided mode**", "**scenario**"]) {
+  for (const term of ["**Guided mode（引導模式）**", "**scenario（情境）**"]) {
     const definition = assessment.indexOf(term);
     assert.ok(definition >= 0 && definition < assessmentPrompt, `${term} must precede the assessment prompt.`);
   }
   const planning = read("05-planning/README.md");
-  const definition = planning.indexOf("**in-place upgrade**");
+  const definition = planning.indexOf("**原地升級（in-place upgrade）**");
   assert.ok(definition >= 0 && definition < planning.indexOf("```text"));
   const execution = read("06-upgrade-execution/README.md");
-  const injection = execution.indexOf("**dependency injection**");
+  const injection = execution.indexOf("**相依性插入（dependency injection）**");
   assert.ok(injection >= 0 && injection < execution.indexOf("| `Program.cs`"));
   const cloud = read("07-cloud/README.md");
-  for (const term of ["**subscription**", "**resource group**", "**region**"]) {
+  for (const term of ["**訂用帳戶（subscription）**", "**資源群組（resource group）**", "**區域（region）**"]) {
     const definition = cloud.indexOf(term);
     assert.ok(definition >= 0 && definition < cloud.indexOf("Keep local BookCatalog development working"), term);
   }
@@ -309,7 +309,7 @@ test("lessons introduce concepts before prompts and application inspections", ()
 test("the reviewed plan owns the demo scope without preservation or side-by-side prerequisites", () => {
   const planning = read("05-planning/README.md");
   const execution = read("06-upgrade-execution/README.md");
-  assert.ok(planning.indexOf("## Ask for the plan") < planning.indexOf("## Understand the choices"));
+  assert.ok(planning.indexOf("## 要求提出計畫") < planning.indexOf("## 了解各項選擇"));
   const prompt = firstModernizationPrompt(planning);
   assert.match(prompt, /only BookCatalog\.Web in place[\s\S]*EF Core/i);
   assert.match(prompt, /ASP\.NET Core APIs directly[\s\S]*without a second web app or compatibility adapters/);
@@ -322,29 +322,29 @@ test("the reviewed plan owns the demo scope without preservation or side-by-side
     assert.doesNotMatch(lesson, /Leave the legacy database unchanged|separate-database boundary|finish its export first|import your snapshot|Stop before the first upgraded-app launch/i);
   }
   assert.match(planning, /Direct Migration to ASP\.NET Core APIs/);
-  assert.match(planning, /You may also see `upgrade-options\.md`/);
+  assert.match(planning, /你也可能看到 `upgrade-options\.md`/);
   assert.doesNotMatch(execution, /## If the agent keeps working on database preservation/);
   assert.doesNotMatch(execution, /still in progress after more than five hours/);
 });
 test("execution follows the saved plan and retains approval and reporting boundaries", () => {
   const execution = read("06-upgrade-execution/README.md");
   const prompt = firstModernizationPrompt(execution);
-  assert.match(execution, /saved plan and `scenario-instructions\.md` contain the scope you reviewed/i);
+  assert.match(execution, /已儲存的計畫與 `scenario-instructions\.md` 包含你已檢閱的範圍/);
   assert.match(prompt, /Execute this scenario's reviewed plan/);
   assert.match(prompt, /Follow the plan through to completion/);
   assert.match(prompt, /Build the app and report which checks ran/);
   assert.match(prompt, /Visual Studio profile[\s\S]*app-use checks remain/);
   assert.match(prompt, /Don't create Git commits, create Azure resources, or deploy/);
-  assert.match(execution, /only `BookCatalogModernizedLab`, not the original database/);
-  assert.match(execution, /keeping saved edits across normal restarts/);
-  assert.match(execution, /checks it didn't run marked \*\*not run\*\*/);
-  assert.match(execution, /^> \*\*It may take up to an hour\.\*\*/m);
-  assert.match(execution, /^> .*tell the agent to `continue`/m);
+  assert.match(execution, /只允許重新建立 `BookCatalogModernizedLab`，不允許重新建立原始資料庫/);
+  assert.match(execution, /在正常重新啟動後保留已儲存的編輯/);
+  assert.match(execution, /未執行的檢查保持標記為 \*\*not run\*\*/);
+  assert.match(execution, /^> \*\*最多可能需要一小時。\*\*/m);
+  assert.match(execution, /^> .*告訴代理程式 `continue`/m);
 });
 test("cloud assessment starts in chat without the old deployment-links panel", () => {
   const cloud = read("07-cloud/README.md");
-  assert.match(cloud, /Start the process from Copilot Chat/);
-  assert.match(cloud, /Back to course overview/);
+  assert.match(cloud, /使用以下要求從 Copilot Chat 開始此流程/);
+  assert.match(cloud, /返回課程總覽/);
   assert.doesNotMatch(cloud, /Right-click the solution|Earlier activities and deployment links|<details>/);
 });
 test("optional application preparation retains the Azure helper contract", () => {

@@ -68,7 +68,7 @@ test("the calendar, pins, and preview override choose a season", () => {
 
 test("a season must define every era before it can be used", async () => {
   const { default: halloween } = await import("../../webpage/seasons/halloween/season.js");
-  assert.throws(() => useSeason({ id: "broken", eras: { "1960s": classic.eras["1960s"] } }), /missing eras/);
+  assert.throws(() => useSeason({ id: "broken", eras: { "1960s": classic.eras["1960s"] } }), /缺少以下年代/);
   useSeason(halloween);
   assert.equal(activeSeason().id, "halloween");
   assert.equal(eras, halloween.eras);

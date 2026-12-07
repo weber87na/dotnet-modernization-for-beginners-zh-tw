@@ -1,50 +1,50 @@
 export const illustrations = [
   {
     id: "journey", document: "README.md", era: "1960s",
-    title: "One app, a new foundation",
-    caption: "Follow the seven chapters from the starting point through Azure planning.",
-    description: "Start with BookCatalog, meet the tools, get ready, read the assessment report, shape the plan, run and review the upgrade, and prepare an Azure plan."
+    title: "一個應用程式，一個全新基礎",
+    caption: "跟著七個章節，從起點一路走到 Azure 規劃。",
+    description: "從 BookCatalog 開始，認識工具、做好準備、閱讀評估報告、擬定計畫、執行並檢視升級成果，最後準備 Azure 計畫。"
   },
   {
     id: "workflow", document: "02-introduction/README.md", era: "1970s",
-    title: "Assess, plan, upgrade, review",
-    caption: "Read the report, shape the plan, then review and run the app.",
-    description: "Read the modernization agent's assessment report. Add a requirement only if needed. Request an upgrade plan, review its choices, and check its tasks. Let the agent make the approved changes. Review the changes and run the application. If a requirement was missed, return to the plan."
+    title: "評估、規劃、升級、檢視",
+    caption: "閱讀報告、擬定計畫，然後檢視並執行應用程式。",
+    description: "閱讀現代化代理程式的評估報告。如有需要才新增需求。要求產生升級計畫，檢視其中的選擇，並檢查各項工作項目。讓代理程式進行已核准的變更。檢視變更並執行應用程式。若有需求被遺漏，回到計畫重新調整。"
   },
   {
     id: "soundcheck", document: "03-prerequisites/README.md", era: "soundcheck",
-    title: "Soundcheck: get ready",
-    caption: "Check your tools, open BookCatalog, and try the app before the assessment.",
-    description: "Three soundcheck tickets show the setup sequence: check your installed tools and Copilot access, open the BookCatalog solution in your learner copy, then run the app and try adding and editing a sample book. If your tools are ready, go straight to running BookCatalog."
+    title: "試音：做好準備",
+    caption: "在評估之前，先檢查工具、開啟 BookCatalog，並試用應用程式。",
+    description: "三張試音票券呈現設定順序：檢查已安裝的工具與 Copilot 存取權限、在你的學員副本中開啟 BookCatalog 方案，然後執行應用程式，試著新增與編輯一本範例書籍。若工具已就緒，可直接執行 BookCatalog。"
   },
   {
     id: "investigation", document: "04-assessment/README.md", era: "1980s",
-    title: "Make the report useful",
-    caption: "Read the agent's report. Add a requirement only if needed.",
-    description: "Open the assessment report, confirm BookCatalog and .NET 10, and read the findings. Add an application requirement if something is missing, or keep the report unchanged. Save the report for planning and for discussions with your team."
+    title: "讓報告發揮用處",
+    caption: "閱讀代理程式的報告。如有需要才新增需求。",
+    description: "開啟評估報告，確認 BookCatalog 與 .NET 10，並閱讀評估結果。若有遺漏，新增一項應用程式需求；否則保持報告不變。儲存報告，供規劃以及與團隊討論時使用。"
   },
   {
     id: "plan", document: "05-planning/README.md", era: "1990s",
-    title: "Shape the upgrade plan",
-    caption: "Request the plan, review the choices, then check its tasks before execution.",
-    description: "Ask the modernization agent to create a .NET 10 plan. Choose an in-place ASP.NET Core MVC upgrade with EF Core and demo database creation. Read the saved plan and check that its final task includes launching, adding a book, editing it, and restarting. Run the app in Chapter 06, not while planning."
+    title: "擬定升級計畫",
+    caption: "要求產生計畫、檢視其中的選擇，然後在執行前檢查各項工作項目。",
+    description: "請現代化代理程式建立 .NET 10 計畫。選擇就地升級為 ASP.NET Core MVC，搭配 EF Core 與示範資料庫建立方式。閱讀已儲存的計畫，確認最後一項工作包含啟動應用程式、新增一本書、編輯該書並重新啟動。請在第 06 章執行應用程式，不要在規劃期間執行。"
   },
   {
     id: "architecture", document: "06-upgrade-execution/README.md", era: "2000s-2010s",
-    title: "Inside the upgraded application",
-    caption: "Follow the request to the database and the rendered response back to the browser.",
-    description: "The browser sends a request to BooksController. The controller uses the injected ApplicationDbContext, which executes operations against BookCatalogModernizedLab. The controller selects a Razor view. The view renders the response for the browser."
+    title: "升級後應用程式的內部運作",
+    caption: "跟著請求前往資料庫，再跟著呈現的回應回到瀏覽器。",
+    description: "瀏覽器將請求傳送給 BooksController。控制器使用注入的 ApplicationDbContext，對 BookCatalogModernizedLab 執行操作。控制器選取 Razor 檢視，檢視再呈現回應給瀏覽器。"
   },
   {
     id: "azure", document: "07-cloud/README.md", era: "2020s",
-    title: "A proposed home in Azure",
-    caption: "Separate runtime access from administrator setup. This picture is a plan, not a deployed environment.",
-    description: "A public sample user reaches BookCatalog on App Service. The app reads its connection setting from Key Vault and accesses Books in Azure SQL. Its runtime managed identity authorizes both operations. An approved administrator creates the schema from the EF Core model and adds demo seed data. The sample has no application-user authentication."
+    title: "Azure 中的預定新家",
+    caption: "將執行階段存取與系統管理員設定分開。這張圖是計畫，不是已部署的環境。",
+    description: "公開的範例使用者透過 App Service 存取 BookCatalog。應用程式從 Key Vault 讀取連線設定，並存取 Azure SQL 中的 Books。其執行階段受控識別授權這兩項操作。經核准的系統管理員依 EF Core 模型建立結構描述，並加入示範種子資料。此範例沒有應用程式使用者驗證。"
   }
 ];
 
 export function illustrationPath(id, mode) {
-  if (!illustrations.some(item => item.id === id)) throw new Error(`Unknown illustration: ${id}`);
-  if (!["light", "dark"].includes(mode)) throw new Error(`Unknown color mode: ${mode}`);
+  if (!illustrations.some(item => item.id === id)) throw new Error(`未知的插圖：${id}`);
+  if (!["light", "dark"].includes(mode)) throw new Error(`未知的色彩模式：${mode}`);
   return `docs/illustrations/${id}-${mode}.svg`;
 }

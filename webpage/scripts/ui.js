@@ -15,25 +15,25 @@ export function renderProgress(store, chapter) {
   const { completed, previousCompleted, previousReading, lastVisited } = store.value;
   const core = chapters.filter(item => item.core);
   const count = core.filter(item => completed.includes(item.slug)).length;
-  courseProgress.textContent = `${count} of ${core.length} required steps complete`;
+  courseProgress.textContent = `已完成 ${count} / ${core.length} 個必要步驟`;
   document.querySelector("#completion-bar").style.width = `${100 * count / core.length}%`;
   const resume = document.querySelector("#resume-link");
   const start = core.find(item => !completed.includes(item.slug)) || core[0];
   resume.href = `#/${lastVisited || start.slug}`;
-  resume.textContent = lastVisited ? "Resume your last chapter" : "Start the course";
+  resume.textContent = lastVisited ? "繼續上次的章節" : "開始課程";
   const notice = document.querySelector("#storage-notice");
   notice.textContent = store.warning || (previousCompleted.length
-    ? "Your earlier completion marks are saved as history. Follow each chapter's current steps before marking it complete."
+    ? "你先前的完成標記已儲存為歷史紀錄。標記完成前，請先依每個章節目前的步驟操作。"
     : previousReading.length
-    ? "Your previous reading marks are saved. Follow each chapter's steps before marking it complete." : "");
+    ? "你先前的閱讀標記已儲存。標記完成前，請先依每個章節的步驟操作。" : "");
   notice.hidden = !notice.textContent;
   chapterNav.innerHTML = `<ol class="chapter-list">${chapters.map(item => `
     <li><a class="chapter-link" href="#/${item.slug}" ${item.slug === chapter.slug ? 'aria-current="page"' : ""}>
       <span class="chapter-number ${completed.includes(item.slug) ? "is-complete" : ""}">${completed.includes(item.slug) ? "✓" : item.number}</span>
-      <span>${item.title}${item.slug === "04-cloud" ? '<small>Assessment and plan</small>' : ""}
-      ${previousCompleted.some(mark => mark.slug === item.slug) && !completed.includes(item.slug) ? "<small>Earlier exercise completed</small>" : ""}
-      ${previousReading.includes(item.slug) && !completed.includes(item.slug) ? "<small>Previously read</small>" : ""}
-      ${completed.includes(item.slug) ? '<span class="sr-only">Completed</span>' : ""}</span>
+      <span>${item.title}${item.slug === "04-cloud" ? '<small>評估與計畫</small>' : ""}
+      ${previousCompleted.some(mark => mark.slug === item.slug) && !completed.includes(item.slug) ? "<small>已完成先前的練習</small>" : ""}
+      ${previousReading.includes(item.slug) && !completed.includes(item.slug) ? "<small>先前已閱讀</small>" : ""}
+      ${completed.includes(item.slug) ? '<span class="sr-only">已完成</span>' : ""}</span>
     </a></li>`).join("")}</ol>`;
 }
 
@@ -72,20 +72,20 @@ export function renderPager(chapter, store) {
   const next = chapters[index + 1];
   const complete = store.value.completed.includes(chapter.slug);
   chapterPager.innerHTML = `
-    ${chapter.core ? `<div class="chapter-completion"><div><strong>Ready for the next step?</strong>
+    ${chapter.core ? `<div class="chapter-completion"><div><strong>準備好進入下一步了嗎？</strong>
       <p>${chapter.slug === "overview"
-        ? "Review the course goals and learning path, then continue to meet BookCatalog."
+        ? "檢視課程目標與學習路徑，然後繼續認識 BookCatalog。"
         : chapter.slug === "04-cloud"
-        ? "Complete the Azure assessment and migration plan."
+        ? "完成 Azure 評估與移轉計畫。"
         : chapter.slug === "prerequisites"
-        ? "Check your tools, run BookCatalog, and try adding and editing a sample book."
+        ? "檢查工具、執行 BookCatalog，並試著新增與編輯一本範例書籍。"
         : chapter.slug === "00-introduction"
-        ? "Meet BookCatalog and the Copilot workflow, then continue to Setup."
-        : "Finish this chapter's tool steps, then mark it complete."}</p></div>
-      <button type="button" data-complete="${chapter.slug}" aria-pressed="${complete}">${complete ? "Marked complete" : "Mark step complete"}</button></div>` : ""}
+        ? "認識 BookCatalog 與 Copilot 工作流程，然後繼續前往「做好準備」。"
+        : "完成本章節的工具步驟，然後標記為完成。"}</p></div>
+      <button type="button" data-complete="${chapter.slug}" aria-pressed="${complete}">${complete ? "已標記完成" : "標記步驟完成"}</button></div>` : ""}
     <div class="pager-grid">
-      ${previous ? `<a href="#/${previous.slug}"><small>Previous chapter</small><strong>${previous.title}</strong></a>` : '<a href="#/overview"><small>Course</small><strong>Return to the overview</strong></a>'}
-      ${next ? `<a href="#/${next.slug}"><small>Next chapter</small><strong>${next.title} <span aria-hidden="true">→</span></strong></a>` : ""}
+      ${previous ? `<a href="#/${previous.slug}"><small>上一章</small><strong>${previous.title}</strong></a>` : '<a href="#/overview"><small>課程</small><strong>返回總覽</strong></a>'}
+      ${next ? `<a href="#/${next.slug}"><small>下一章</small><strong>${next.title} <span aria-hidden="true">→</span></strong></a>` : ""}
     </div>`;
 }
 
@@ -134,7 +134,7 @@ export function handleDrawerKey(event) {
 export function setTheme(theme, store) {
   document.documentElement.dataset.theme = theme;
   applyEra(document.documentElement.dataset.era || "1960s", theme);
-  themeToggle.textContent = theme === "light" ? "Dark theme" : "Light theme";
-  themeToggle.setAttribute("aria-label", `Use ${theme === "light" ? "dark" : "light"} theme`);
+  themeToggle.textContent = theme === "light" ? "深色主題" : "淺色主題";
+  themeToggle.setAttribute("aria-label", `使用${theme === "light" ? "深色" : "淺色"}主題`);
   store.theme(theme);
 }

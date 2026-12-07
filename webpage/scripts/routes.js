@@ -5,7 +5,7 @@ export function normalizePath(path) {
   for (const part of path.replace(/\\/g, "/").split("/")) {
     if (!part || part === ".") continue;
     if (part === "..") {
-      if (!parts.length) throw new Error("The link leaves the course.");
+      if (!parts.length) throw new Error("連結指向課程之外。");
       parts.pop();
     } else parts.push(part);
   }
@@ -25,11 +25,11 @@ export function parseRoute(hash) {
   if (slug === "reference") {
     const path = canonicalPath(parameters.get("path") || "");
     const reference = references.find(item => item.path === path);
-    if (!reference) throw new Error("This reference is not in the course.");
-    return { chapter: { ...reference, slug: "reference", number: "Reference" }, section: parameters.get("section") };
+    if (!reference) throw new Error("此參考文件不在本課程中。");
+    return { chapter: { ...reference, slug: "reference", number: "參考" }, section: parameters.get("section") };
   }
   const chapter = chapters.find(item => item.slug === (slug || "overview"));
-  if (!chapter) throw new Error("This chapter is not in the course.");
+  if (!chapter) throw new Error("此章節不在本課程中。");
   return { chapter, section: parameters.get("section") };
 }
 

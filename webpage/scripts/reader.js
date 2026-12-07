@@ -14,7 +14,7 @@ function reportImageFailure(image) {
     const notice = document.createElement("p");
     notice.className = "notice";
     notice.setAttribute("role", "status");
-    notice.textContent = `The image could not load. ${image.alt}`;
+    notice.textContent = `圖片無法載入。${image.alt}`;
     image.replaceWith(notice);
   }, { once: true });
 }
@@ -24,7 +24,7 @@ function rewriteLinks(chapter) {
   for (const image of article.querySelectorAll("img[src]")) {
     const src = image.getAttribute("src");
     if (/^https?:/i.test(src)) {
-      image.replaceWith(document.createTextNode(image.alt || "External image"));
+      image.replaceWith(document.createTextNode(image.alt || "外部圖片"));
       continue;
     }
     image.src = contentUrl(normalizePath(folder + src));
@@ -49,23 +49,23 @@ function addCodeCopy() {
     if (!code) continue;
     const toolbar = document.createElement("div");
     toolbar.className = "code-toolbar";
-    const language = [...code.classList].find(value => value.startsWith("language-"))?.slice(9) || "text";
-    toolbar.innerHTML = `<span>${escapeHtml(language)}</span><button type="button">Copy code</button>`;
+    const language = [...code.classList].find(value => value.startsWith("language-"))?.slice(9) || "文字";
+    toolbar.innerHTML = `<span>${escapeHtml(language)}</span><button type="button">複製程式碼</button>`;
     const button = toolbar.querySelector("button");
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
-        button.textContent = "Copied";
-        document.querySelector("#copy-notice").textContent = "The code is copied.";
+        button.textContent = "已複製";
+        document.querySelector("#copy-notice").textContent = "程式碼已複製。";
       } catch {
-        button.textContent = "Copy failed";
-        document.querySelector("#copy-notice").textContent = "Copy failed. Select the code and copy it manually.";
+        button.textContent = "複製失敗";
+        document.querySelector("#copy-notice").textContent = "複製失敗。請選取程式碼並手動複製。";
       }
     });
     pre.before(toolbar);
     pre.classList.add("with-toolbar");
     pre.tabIndex = 0;
-    pre.setAttribute("aria-label", `${language} code`);
+    pre.setAttribute("aria-label", `${language} 程式碼`);
   }
 }
 
@@ -114,7 +114,7 @@ function addHero() {
 
 function addChapterHeader(chapter) {
   const heading = article.querySelector("h1");
-  if (!heading) throw new Error("The chapter has no title. Check its source.");
+  if (!heading) throw new Error("此章節沒有標題。請檢查其來源。");
   const panel = document.createElement("div");
   panel.className = "era-intro";
   const era = getEra(chapter.era);
@@ -129,15 +129,15 @@ function addChapterHeader(chapter) {
     kicker.textContent = activeSeason().copy.sampleKicker;
     const caption = document.createElement("p");
     caption.className = "flight-caption";
-    caption.textContent = "Earlier observations. Not a finished upgrade.";
+    caption.textContent = "先前的觀察紀錄，並非完成的升級。";
     copy.append(kicker, heading, caption);
     panel.append(copy);
     const tabs = document.createElement("nav");
     tabs.className = "flight-tabs";
-    tabs.setAttribute("aria-label", "Sample run dates");
+    tabs.setAttribute("aria-label", "範例執行日期");
     for (const [date, label, description, section] of [
-      ["2026-09-18", "18 Sep 2026", "Legacy launch", "sample-run-environment"],
-      ["2026-09-21", "21 Sep 2026", "Assessment and upgrade attempt", "september-21-supplied-assessment-and-upgrade"]
+      ["2026-09-18", "2026 年 9 月 18 日", "既有版本啟動", "範例執行環境"],
+      ["2026-09-21", "2026 年 9 月 21 日", "評估與升級嘗試", "9-月-21-日提供的評估與升級"]
     ]) {
       const link = document.createElement("a");
       link.href = routeForPath(chapter.path, section);
@@ -160,10 +160,10 @@ function addChapterHeader(chapter) {
     kicker.textContent = activeSeason().copy.futureKicker;
     const caption = document.createElement("p");
     caption.className = "future-caption";
-    caption.textContent = "AI can write the upgrade. You run the result.";
+    caption.textContent = "AI 可以撰寫升級內容，由你執行成果。";
     const stack = document.createElement("ul");
     stack.className = "future-stack";
-    stack.setAttribute("aria-label", "Application stack");
+    stack.setAttribute("aria-label", "應用程式技術堆疊");
     for (const name of [".NET 10", "ASP.NET Core MVC", "EF Core + SQL Server"]) {
       const item = document.createElement("li");
       item.textContent = name;
@@ -201,7 +201,7 @@ function renderIllustrations() {
       link.href = versionUrl(theme);
       link.target = "_blank";
       link.rel = "noreferrer";
-      link.setAttribute("aria-label", `Open full-size image: ${illustration.title} (new tab)`);
+      link.setAttribute("aria-label", `開啟完整尺寸圖片：${illustration.title}（新分頁）`);
       const img = document.createElement("img");
       img.src = link.href;
       img.alt = illustration.description;
@@ -209,7 +209,7 @@ function renderIllustrations() {
       reportImageFailure(img);
       const label = document.createElement("span");
       label.className = "illustration-open";
-      label.textContent = "Open full-size image";
+      label.textContent = "開啟完整尺寸圖片";
       link.append(img, label);
       figure.append(link);
     }
@@ -217,7 +217,7 @@ function renderIllustrations() {
     caption.textContent = illustration.caption;
     const details = document.createElement("details");
     const summary = document.createElement("summary");
-    summary.textContent = "Read the illustration";
+    summary.textContent = "閱讀插圖說明";
     const description = document.createElement("p");
     description.textContent = illustration.description;
     details.append(summary, description);
@@ -234,7 +234,7 @@ export async function renderRoute(store) {
   const { signal } = request;
   closeDrawers();
   article.setAttribute("aria-busy", "true");
-  article.innerHTML = '<p role="status">The lesson is loading.</p>';
+  article.innerHTML = '<p role="status">課程內容載入中。</p>';
   chapterPager.innerHTML = "";
   outlineNav.innerHTML = "";
   let routeResolved = false;
@@ -243,12 +243,12 @@ export async function renderRoute(store) {
     const era = chapter.era || referenceEra;
     applyEra(era, document.documentElement.dataset.theme);
     document.querySelector("#chapter-label").textContent = chapter.slug === "overview"
-      ? "A .NET course with GitHub Copilot" : chapter.slug === "reference"
-      ? "Your course reference" : `${chapter.number} / Core course`;
+      ? "使用 GitHub Copilot 的 .NET 課程" : chapter.slug === "reference"
+      ? "你的課程參考文件" : `${chapter.number} / 核心課程`;
     document.body.classList.toggle("is-overview", chapter.slug === "overview");
     routeResolved = true;
     const response = await fetch(contentUrl(chapter.path), { signal });
-    if (!response.ok) throw new Error(`The lesson could not load (HTTP ${response.status}).`);
+    if (!response.ok) throw new Error(`課程內容無法載入（HTTP ${response.status}）。`);
     const markdown = await response.text();
     if (signal.aborted) return;
     current = chapter;
@@ -263,7 +263,7 @@ export async function renderRoute(store) {
     store.visit(chapter.slug);
     renderProgress(store, chapter);
     renderPager(chapter, store);
-    document.title = `${chapter.title} | .NET Modernization`;
+    document.title = `${chapter.title} | .NET 現代化`;
     article.removeAttribute("aria-busy");
     const main = document.querySelector("#main-content");
     main.focus({ preventScroll: true });
@@ -271,7 +271,7 @@ export async function renderRoute(store) {
     if (section && !target) {
       const notice = document.createElement("p");
       notice.className = "notice";
-      notice.textContent = "This section moved. Use the page outline to find it.";
+      notice.textContent = "此小節已移動。請使用本頁目錄尋找。";
       article.prepend(notice);
     }
     if (target) {
@@ -284,13 +284,13 @@ export async function renderRoute(store) {
     if (signal.aborted) return;
     if (!routeResolved) {
       applyEra(referenceEra, document.documentElement.dataset.theme);
-      document.querySelector("#chapter-label").textContent = "Course";
+      document.querySelector("#chapter-label").textContent = "課程";
       document.body.classList.remove("is-overview");
     }
     article.removeAttribute("aria-busy");
-    article.innerHTML = `<div class="notice" role="alert"><h1>The lesson could not load</h1>
-      <p>${escapeHtml(error.message)}</p><button id="retry-lesson" type="button">Try again</button>
-      <a href="#/overview">Return to the overview</a></div>`;
+    article.innerHTML = `<div class="notice" role="alert"><h1>課程內容無法載入</h1>
+      <p>${escapeHtml(error.message)}</p><button id="retry-lesson" type="button">再試一次</button>
+      <a href="#/overview">返回總覽</a></div>`;
     document.querySelector("#retry-lesson").addEventListener("click", () => renderRoute(store));
     console.error(error);
   }

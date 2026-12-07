@@ -1,203 +1,205 @@
-# Writing guide
+# 寫作指南
 
-Write short, direct English without changing technical meaning. Teach the next decision and action, not the entire architecture at once.
+以簡短、直接的英文寫作（本節規範的是英文原文的用字），不要改變技術含義。教下一個決策與動作，不要一次教完整個架構。
 
-The subject is GitHub Copilot's .NET modernization tooling in Visual Studio. This isn't a general modernization-methodology workshop.
+主題是 Visual Studio 中的 GitHub Copilot .NET 現代化工具。這不是一般現代化方法論的工作坊。
 
-Use `asd-ste100` for clear actors, consistent terms, and precise conditions. Use `rewrite-matt-voice` for natural explanations, contractions, and functional headings.
+使用 `asd-ste100` 讓執行者清楚、術語一致、條件精確。使用 `rewrite-matt-voice` 讓說明自然、善用縮略形（contractions），並使用功能性的標題。
 
-Let the technical detail carry the interest. Don't invent an anecdote or tool response to make the writing lively.
+讓技術細節本身帶來趣味。不要為了讓文章生動而編造軼事或工具回應。
 
-## Teaching pattern
+## 教學模式
 
-Each lesson needs a clear starting state, a useful change or decision, and observable exit evidence.
+每一課都需要清楚的起始狀態、一個有用的改變或決策，以及可觀察的完成證據。
 
-Explain the concept before the action that needs it. Keep its purpose, instructions, and expected result close together.
+在需要某個概念的動作之前先說明該概念。讓它的目的、操作說明與預期結果彼此靠近。
 
-Introduce a technical term before its first use in a prompt or procedure.
-Give a short definition where the learner needs it, not only in an optional reference.
-For application components, name their BookCatalog responsibility instead of listing technologies.
-Don't reteach assumed C# and MVC basics unless the next action needs a distinction.
+在提示詞或程序中第一次使用技術術語之前，先介紹它。
+在學員需要的地方給出簡短定義，不要只放在選用的參考文件中。
+對於應用程式元件，指出它在 BookCatalog 中的職責，不要只列出技術名稱。
+不要重教已假設具備的 C# 與 MVC 基礎，除非下一個動作需要某個區別。
 
-Use **what, why, and how** as a reasoning check, not mandatory headings.
+把 **what、why 與 how**（做什麼、為什麼、怎麼做）當作推理檢查，而不是強制標題。
 
-Keep one useful participation point near a tool action. Let learners read a report, review choices, add a requirement, or inspect a result.
+在工具動作附近保留一個有用的參與點。讓學員閱讀報告、檢視選擇、加入需求，或檢查結果。
 
-Don't require a source-evidence table or questionnaire after every section. A copied prompt alone doesn't establish understanding.
+不要在每一節之後都要求來源證據表或問卷。光是複製貼上的提示詞不能證明理解。
 
-Give learners a chance to decide, predict, inspect, or attempt a change before showing worked reasoning.
+在展示範例推理之前，給學員機會做決定、預測、檢查或嘗試修改。
 
-Keep the continuing BookCatalog project. Distinguish supplied helpers from learner application code and from product features.
+保留持續使用的 BookCatalog 專案。區分所提供的輔助工具、學員的應用程式程式碼與產品功能。
 
-Preserve standalone sample quickstarts. Do not make reference users complete the course merely to run an example.
+保留獨立範例的快速入門。不要強迫參考文件的使用者為了執行範例而完成整個課程。
 
-## Required path and optional work
+## 必修路徑與選用作業
 
-Keep all seven numbered chapters completable: Start here, introduction, Setup, assessment, planning, execution, and Azure planning.
+讓七個編號章節全都能完成：從這裡開始、簡介、設定、評估、規劃、執行與 Azure 規劃。
 
-The introduction explains the project and tool workflow. Setup checks existing tools before installation and finishes with running and exploring BookCatalog.
+簡介說明專案與工具工作流程。設定在安裝前先檢查既有工具，最後以執行並探索 BookCatalog 作結。
 
-Use `03-prerequisites/README.md#check-before-installing` for readiness links and `03-prerequisites/README.md#run-bookcatalog` for the app shortcut. Adjust relative paths to the linking file.
+就緒程度的連結使用 `03-prerequisites/README.md#check-before-installing`，應用程式捷徑使用 `03-prerequisites/README.md#run-bookcatalog`。依連結所在檔案調整相對路徑。
 
-The modernization agent writes the learner's assessment and plan. Copilot Chat is the interface, not the actor that writes these artifacts.
+現代化代理程式撰寫學員的評估與計畫。Copilot Chat 是介面，不是撰寫這些產出檔案的執行者。
 
-Explain why assessment matters: it identifies changes for the selected framework and gives the learner a report to share with their team or management.
+說明評估為什麼重要：它指出所選框架需要哪些變更，並給學員一份可與團隊或管理階層分享的報告。
 
-Assessment edits are optional. Learners can keep an adequate report, edit it manually, or ask the modernization agent to add context.
+評估編輯是選用的。學員可以保留足夠的報告、手動編輯，或請現代化代理程式加入背景資訊。
 
-Generate the plan immediately after the planning introduction. Then explain the generated choices and ask the learner to review them.
+在規劃簡介之後立即產生計畫。然後說明產生的選擇，並請學員檢視它們。
 
-Start the planning prompt with `@Modernize create plan.md for .NET 10 migration`.
-State the target, application scope, chosen approach, demo-data rules, and planning-only boundary.
+規劃提示詞以 `@Modernize create plan.md for .NET 10 migration` 開頭（指令保留英文）。
+指明目標、應用程式範圍、所選方法、示範資料規則，以及僅限規劃的界線。
 
-Require an in-place ASP.NET Core MVC rewrite on .NET 10 with EF Core. Don't keep the old host, shared schema, YARP, or System.Web adapters.
+要求原地改寫為 .NET 10 上的 ASP.NET Core MVC 並使用 EF Core。不要保留舊主機、共用結構描述、YARP 或 System.Web 配接器。
 
-Add one explicit plan requirement: add a book, edit it, restart the app, and confirm that the saved edit remains.
+加入一項明確的計畫需求：新增一本書、編輯它、重新啟動應用程式，並確認儲存的編輯仍然存在。
 
-Execution ends with the learner's upgraded app passing that check. Azure planning stops before provisioning.
+執行以學員升級後的應用程式通過該檢查作結。Azure 規劃在佈建之前停止。
 
-Treat `BookCatalogModernizedLab` as disposable demo data. Let EF Core rebuild the schema and seed it, recreating the database when needed.
+把 `BookCatalogModernizedLab` 當作可丟棄的示範資料。讓 EF Core 重建結構描述並植入種子資料，需要時重新建立資料庫。
 
-Don't reset or replace records on every startup. Remove data-preservation gates from the core path, including backups, snapshots, source checks, and ID/date comparisons.
+不要在每次啟動時重設或取代紀錄。把資料保留的關卡從核心路徑中移除，包括備份、快照、來源檢查與 ID／日期比較。
 
-Keep [advanced checks](advanced-checks.md), [author filtering](author-filter.md), and the [workbook](learner-record.md) optional.
+讓[進階檢查](advanced-checks.md)、[作者篩選](author-filter.md)與[練習簿](learner-record.md)保持選用。
 
-[Data transfer](data-transfer.md) is a standalone opt-in reference. Don't add its prerequisites to assessment, planning, execution, or deployment.
+[資料移轉](data-transfer.md)是獨立的自願參加參考文件。不要把它的先決條件加到評估、規劃、執行或部署中。
 
-Start that exercise from its own untouched legacy clone. Don't assume the core learner copy retains its old configuration or records.
+該練習從它自己未動過的既有應用程式複本開始。不要假設核心課程的學員複本還保留著舊組態或紀錄。
 
-Keep warnings that apply to explicit imports in that reference. Don't change executable helper safeguards to simplify prose.
+把適用於明確匯入的警告留在那份參考文件中。不要為了簡化文字而改變可執行輔助工具的安全防護。
 
-Optional deployment prepares EF Core schema and seeds, then tests new cloud records. Link the standalone transfer reference instead of adding snapshot branches.
+選用部署會準備 EF Core 結構描述與種子資料，然後測試新的雲端紀錄。連結到獨立的移轉參考文件，不要加入快照分支。
 
-Keep cost, public-access, credential, identity, resource-approval, and cleanup warnings visible.
+讓成本、公開存取、認證、識別、資源核准與清理的警告保持可見。
 
-## Rules for authors
+## 作者規則
 
-1. State one instruction per sentence.
-2. Name the actor in procedures.
-3. Aim for at most 20 words per instruction where precision permits.
-4. Keep descriptions within 25 words where practical.
-5. Use one topic per paragraph.
-6. Replace prose semicolons with separate sentences.
-7. Use the same term for the same concept.
-8. Preserve uncertainty, conditions, warnings, and scope limits.
+以下規則針對英文原文的寫作（字數限制以英文單字計）：
 
-Keep commands, identifiers, product names, and quoted output exact. Do not remove a safety condition to shorten a sentence.
+1. 一句話只寫一項操作說明。
+2. 在程序中指明執行者。
+3. 在精確度允許的情況下，操作說明以不超過 20 個英文單字為目標。
+4. 在可行的情況下，描述控制在 25 個英文單字以內。
+5. 一個段落只談一個主題。
+6. 把散文中的分號改成獨立的句子。
+7. 同一個概念使用同一個術語。
+8. 保留不確定性、條件、警告與範圍限制。
 
-Use strict structural rules for procedures and errors. Use approachable technical prose for explanations.
+指令、識別字、產品名稱與引用的輸出要保持精確。不要為了縮短句子而移除安全條件。
 
-Use contractions where they read naturally. Keep humor occasional, and never let it weaken a warning or dismiss a difficult step.
+程序與錯誤訊息使用嚴格的結構規則。說明文字使用平易近人的技術散文。
 
-Do not claim that a rewrite proves technical accuracy or official ASD-STE100 compliance.
+在讀起來自然的地方使用縮略形。幽默要偶爾使用，絕不能削弱警告或輕視困難的步驟。
 
-## Terms used in this course
+不要宣稱改寫能證明技術正確性或正式的 ASD-STE100 合規性。
 
-| Term | Meaning |
+## 本課程使用的術語
+
+| 術語 | 意義 |
 | --- | --- |
-| Assessment | Findings about what must change for the selected framework |
-| Requirement | A learner-owned condition the result must satisfy |
-| Plan | Chosen actions, dependencies, order, and acceptance checks |
-| Task specification | Instructions and acceptance conditions for a unit of planned work |
-| Progress | Agent-updated execution state, which still needs evidence |
-| Runnable group | Coupled changes with a stated runnable boundary |
-| Checkpoint | Reviewed Git commit with its recorded checks |
-| Compatibility | Whether source, binaries, or behavior work with a change |
-| Business priority | Importance of the affected behavior to its users |
-| Carry-forward record | One of two stable learner-created records selected for the optional data-transfer lab |
-| Throwaway record | A separate record used for edits and destructive checks |
-| Snapshot | Versioned export of selected source records and their stored values |
-| Preview | Nonmutating inspection of the proposed selected-record copy |
-| Apply | Explicit transactional selected-record import |
-| Verify | Comparison of stored target values with the source snapshot |
-| Managed identity | Azure identity the running application uses for supported service access |
-| Core completion | Learner-confirmed outcomes for all seven numbered chapters, from Start here through Azure planning |
+| 評估（Assessment） | 關於所選框架需要哪些變更的調查結果 |
+| 需求（Requirement） | 學員自訂、成果必須滿足的條件 |
+| 計畫（Plan） | 所選的動作、相依性、順序與接受檢查 |
+| 任務規格（Task specification） | 一個規劃工作單位的操作說明與接受條件 |
+| 進度（Progress） | 代理程式更新的執行狀態，仍需要證據支持 |
+| 可執行群組（Runnable group） | 彼此耦合的變更，具有明確的可執行界線 |
+| 檢查點（Checkpoint） | 已檢視的 Git 提交，附其記錄的檢查 |
+| 相容性（Compatibility） | 原始碼、二進位檔或行為是否能配合某項變更運作 |
+| 業務優先順序（Business priority） | 受影響行為對其使用者的重要性 |
+| 延續紀錄（Carry-forward record） | 為選用資料移轉實驗選出的兩筆穩定、由學員建立的紀錄之一 |
+| 可丟棄紀錄（Throwaway record） | 用於編輯與破壞性檢查的另一筆紀錄 |
+| 快照（Snapshot） | 所選來源紀錄及其儲存值的版本化匯出 |
+| 預覽（Preview） | 不變更資料地檢查建議複製的所選紀錄 |
+| 套用（Apply） | 明確以交易方式匯入所選紀錄 |
+| 驗證（Verify） | 把目標儲存值與來源快照做比較 |
+| 受控識別（Managed identity） | 執行中的應用程式用於存取受支援服務的 Azure 識別 |
+| 核心完成（Core completion） | 學員確認的七個編號章節成果，從「從這裡開始」到 Azure 規劃 |
 
-Do not use seed, copy, and schema migration as synonyms.
+不要把 seed（植入種子資料）、copy（複製）與 schema migration（結構描述移轉）當作同義詞使用（英文詞彙保留原文，以利對照課程用語）。
 
-Use **modernization agent** for the actor and **Copilot Chat** for the interface. Both journeys start through Visual Studio's Modernize experience.
+執行者使用**現代化代理程式**（modernization agent），介面使用 **Copilot Chat**。兩段歷程都從 Visual Studio 的 Modernize 體驗開始。
 
-Begin every pasted upgrade request with `@Modernize`. Name the open solution, selected UI action, and scope before the prompt.
+每個貼上的升級要求都以 `@Modernize` 開頭。在提示詞之前指明已開啟的方案、所選的 UI 動作與範圍。
 
-Use a short request for the current stage, not a repeated specification of the entire upgrade.
-The agent can inspect the project and choose implementation details within the reviewed requirements.
-Don't prescribe package versions, code layout, or every rejected alternative unless the task needs that detail.
+使用針對目前階段的簡短要求，不要重複整份升級規格。
+代理程式可以在已檢視的需求範圍內檢查專案並選擇實作細節。
+除非任務需要該細節，否則不要指定套件版本、程式碼配置或每一個被否決的替代方案。
 
-Save the chosen approach in the plan and scenario instructions.
-Have learners inspect those files before asking the agent to execute the reviewed plan.
-Execution prompts should refer to that plan rather than repeat it.
-Keep approval boundaries explicit, including restrictions on application changes, commits, Azure access, and deployment where needed.
+把所選方法儲存在計畫與情境說明中。
+讓學員在請代理程式執行已檢視的計畫之前，先檢查那些檔案。
+執行提示詞應該參照該計畫，而不是重複它。
+讓核准界線保持明確，包括需要時對應用程式變更、提交、Azure 存取與部署的限制。
 
-Recovery prompts can be more detailed.
-Name the error or conflicting decision and the saved files that need correction.
-Protect completed work and require review before execution resumes.
-For optional deployment, retain the configuration names, identity requirements, schema and seed behavior that the supplied helpers require.
-Don't remove a required contract merely to shorten a prompt.
+復原提示詞可以更詳細。
+指明錯誤或衝突的決策，以及需要修正的已儲存檔案。
+保護已完成的工作，並要求在恢復執行前先檢視。
+對於選用部署，保留所提供輔助工具要求的組態名稱、識別需求、結構描述與種子資料行為。
+不要只為了縮短提示詞而移除必要的合約。
 
-Document actual artifact paths and purposes. Do not assume Azure and framework-upgrade state share a schema.
+記錄產出檔案的實際路徑與用途。不要假設 Azure 與框架升級的狀態共用同一個結構描述。
 
-## Executable content
+## 可執行內容
 
-State the shell, directory, file, action, and expected result. This learner path uses Windows, Visual Studio 2026, and PowerShell.
+指明殼層（shell）、目錄、檔案、動作與預期結果。這個學員路徑使用 Windows、Visual Studio 2026 與 PowerShell。
 
-Describe the SDK requirement as a stable .NET SDK 10 or later. The application target remains .NET 10.
+把 SDK 需求描述為穩定的 .NET SDK 10 或更新版本。應用程式目標仍為 .NET 10。
 
-Distinguish SDK selection from runtime availability. Keep the .NET 10 runtime components installed for local execution, even with a later SDK.
+區分 SDK 選擇與執行階段可用性。即使使用更新的 SDK，也保留已安裝的 .NET 10 執行階段元件供本機執行。
 
-Use Windows paths in commands. Keep URL and Markdown link syntax valid.
+指令中使用 Windows 路徑。保持 URL 與 Markdown 連結語法有效。
 
-Add native-command error checks when later steps depend on success. Distinguish an external command's exit code from a PowerShell cmdlet error.
+當後續步驟依賴成功時，加入原生指令的錯誤檢查。區分外部指令的結束代碼與 PowerShell cmdlet 錯誤。
 
-Mark every placeholder and explain its replacement. Do not assume selected record IDs, issue counts, package patches, or promised failures.
+標記每個預留位置並說明如何取代。不要假設所選紀錄的 ID、問題數量、套件修補或承諾會發生的失敗。
 
-Name a code fragment's insertion point. Say whether it is an example, focused edit, or complete replacement.
+指明程式碼片段的插入點。說明它是範例、重點編輯，還是完整取代。
 
-Never hide approval, cost, data, or destructive-action warnings inside optional explanation.
+絕不要把核准、成本、資料或破壞性動作的警告藏在選用說明裡。
 
-## Evidence and continuity
+## 證據與連續性
 
-Offer the [learner record](learner-record.md) as an optional detailed workbook. Never make it a condition for continuing.
+提供[學員紀錄](learner-record.md)作為選用的詳細練習簿。絕不要把它當作繼續課程的條件。
 
-Keep commands for maintainers and actual execution records in [validation](validation.md).
+維護者的指令與實際執行紀錄放在[驗證](validation.md)中。
 
-Keep deeper demonstrations and review criteria in the optional [instructor companion](instructor-guide.md). Do not require instructor reading or a presentation.
+更深入的示範與檢視標準放在選用的[講師輔助指南](instructor-guide.md)中。不要要求閱讀講師文件或簡報。
 
-Separate planned checks, source inspection, local execution, rendered-page review, live Azure results, and observed learner understanding.
+區分規劃的檢查、原始碼檢查、本機執行、呈現頁面檢視、實際 Azure 結果與觀察到的學員理解。
 
-Identify a recorded example's source commit, product version, stage, and artifact path. Label excerpt boundaries and redactions.
+指出記錄範例的來源提交、產品版本、階段與產出檔案路徑。標示摘錄界線與刪節處。
 
-Keep recorded tool output exact. Don't rewrite a quotation to satisfy language checks or present instructor text as a real result.
+記錄下來的工具輸出保持精確。不要為了滿足語言檢查而改寫引文，也不要把講師文字呈現為真實結果。
 
-A reference test does not validate a different learner-generated application. A date-only screenshot does not prove stored timestamp preservation.
+參考測試不能驗證另一個由學員產生的應用程式。只有日期的螢幕截圖不能證明儲存的時間戳記有保留下來。
 
-Preserve public chapter routes and existing deep links. Keep compact compatibility anchors with links when moving sections to an optional reference.
+保留公開的章節路徑與既有的深層連結。把章節移到選用參考文件時，保留附連結的精簡相容性錨點。
 
-Use direct canonical links for normal navigation. An old local anchor doesn't redirect to another document on its own.
+一般導覽使用直接的正式連結。舊的本機錨點不會自行重新導向到另一份文件。
 
-Retain compatible completion marks when a lesson's outcome narrows. New Setup completion starts incomplete.
-Start here also starts incomplete for existing readers. Don't award completion from an earlier reading mark.
+當課程成果縮小時，保留相容的完成標記。新的「設定」完成狀態從未完成開始。
+「從這裡開始」對既有讀者也從未完成開始。不要因為先前的閱讀標記就授予完成。
 
-If a required action genuinely changes, revise only the affected completion criterion. Preserve the learner's theme and valid resume destination.
+如果必修動作確實改變，只修訂受影響的完成標準。保留學員的主題與有效的續讀目的地。
 
-Keep the existing era styles and Setup's concert-poster interlude. Artwork and optional routes don't change the seven-step completion count.
+保留既有的時代風格與「設定」中的演唱會海報插曲。美術與選用路徑不會改變七步完成的計數。
 
-## Language checks
+## 語言檢查
 
-The project uses [ASD-STE100-inspired guidance](https://github.com/danyuchn/asd-ste100-skill). The included linter checks structural patterns, not the official ASD dictionary.
+本專案使用 [ASD-STE100 啟發的指南](https://github.com/danyuchn/asd-ste100-skill)。隨附的 linter 檢查結構模式，不檢查官方 ASD 字典。
 
-The vendor copy comes from commit `7d4a135a199a5d7447c4886bcd7ffe742a627bc9`. Its MIT license remains in `tools\vendor\STE-LICENSE`.
+廠商複本來自提交 `7d4a135a199a5d7447c4886bcd7ffe742a627bc9`。其 MIT 授權保留在 `tools\vendor\STE-LICENSE`。
 
-The wrapper excludes code, historical records, and third-party notices. It treats table cells separately.
+包裝工具（wrapper）排除程式碼、歷史紀錄與第三方聲明。它把表格儲存格分開處理。
 
-Include Setup and new authored optional pages in the wrapper's file list. Preserve quoted technical outputs during review.
+把「設定」與新撰寫的選用頁面加入包裝工具的檔案清單。檢視時保留引用的技術輸出。
 
-From the repository root, use `npm run test:language`. On Windows, a direct check is:
+從儲存庫根目錄使用 `npm run test:language`。在 Windows 上，直接檢查的指令是（指令保留英文）：
 
 ```powershell
 py -3 -B tools\check-language.py
 if ($LASTEXITCODE -ne 0) { throw "Review the language findings." }
 ```
 
-Review each finding in context. For example, deleting a database and removing a package are different operations.
+在脈絡中檢視每一項調查結果。例如，deleting a database（刪除資料庫）與 removing a package（移除套件）是不同的操作（英文範例保留原文，用於說明用字區別）。
 
-Passing a structural check does not establish teaching quality. Reread the complete learner sequence after edits.
+通過結構檢查不能證明教學品質。編輯後重新閱讀完整的學員順序。

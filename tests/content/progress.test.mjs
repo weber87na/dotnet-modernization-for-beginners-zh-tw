@@ -109,7 +109,7 @@ test("reference and overview visits preserve resume, and reset preserves theme",
 test("malformed completion does not discard valid preferences", () => {
   const data = storage({ ...old, completed: "invalid" });
   const store = createProgressStore(data, key);
-  assert.match(store.warning, /could not read/);
+  assert.match(store.warning, /無法讀取/);
   assert.equal(store.value.theme, "dark");
   assert.equal(store.value.lastVisited, "03-upgrade-execution");
   assert.deepEqual(store.value.completed, []);
@@ -124,6 +124,6 @@ test("unknown chapters and invalid revision values never count or become resume 
   assert.deepEqual(store.value.completed, []);
   assert.equal(store.value.lastVisited, "");
   for (const slug of ["bad", "reference", "docs/data-transfer.md", "docs/author-filter.md"]) {
-    assert.throws(() => store.toggle(slug), /Unknown chapter/);
+    assert.throws(() => store.toggle(slug), /未知的章節/);
   }
 });

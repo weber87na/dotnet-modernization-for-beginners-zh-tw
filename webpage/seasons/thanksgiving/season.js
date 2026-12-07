@@ -27,26 +27,26 @@ const orchard = {
 
 const eras = sceneEras("thanksgiving", {
   // Layout slots stay fixed. The parade starts in the 1950s and setup is its third stop.
-  "1960s": ["pie-cutout", "1950s: One plywood slice on a little red wagon", cider, "1950s"],
-  "1970s": ["pie-wagon", "1960s: A whole lattice pie on whitewall tires", cider, "1960s"],
-  soundcheck: ["pumpkin-train", "1970s: All aboard the pumpkin train", orchard, "1970s"],
-  "1980s": ["turkey-balloon", "1980s: Two sandbags and the turkey still takes off", cider],
-  "1990s": ["cranberry-scoop", "1990s: The cranberries make a break for it", orchard],
-  "2000s-2010s": ["squash-float", "2000s: A squash takes the wheel of a pie tin", cider],
-  "2020s": ["electric-pie", "2010s: The turkey drives. The pumpkin pie rides shotgun.", orchard],
-  "1950s": ["leaf-bunting", "From the parade scrapbook: The runaway spool of leaves", cider, "soundcheck"],
-  workbench: ["apple-cutout", "Wet paint on the plywood apple", orchard],
-  briefing: ["parade-map", "The parade map on the apple crate", orchard],
-  "2050s": ["orbital-float", "The pie float that really floats", cider]
+  "1960s": ["pie-cutout", "1950年代：小紅推車上的一片合板派", cider, "1950s"],
+  "1970s": ["pie-wagon", "1960年代：白牆輪胎上的一整個格紋派", cider, "1960s"],
+  soundcheck: ["pumpkin-train", "1970年代：全員登上南瓜列車", orchard, "1970s"],
+  "1980s": ["turkey-balloon", "1980年代：兩個沙包，火雞還是起飛了", cider],
+  "1990s": ["cranberry-scoop", "1990年代：蔓越莓們落跑了", orchard],
+  "2000s-2010s": ["squash-float", "2000年代：南瓜掌舵派盤", cider],
+  "2020s": ["electric-pie", "2010年代：火雞開車，南瓜派坐副駕。", orchard],
+  "1950s": ["leaf-bunting", "來自遊行剪貼簿：落跑的葉子線軸", cider, "soundcheck"],
+  workbench: ["apple-cutout", "合板蘋果上的濕油漆", orchard],
+  briefing: ["parade-map", "蘋果箱上的遊行地圖", orchard],
+  "2050s": ["orbital-float", "真的會漂浮的派花車", cider]
 });
 
 export default {
-  id: "thanksgiving", name: "Pie Parade", eras, illustrations: true,
+  id: "thanksgiving", name: "派的遊行", eras, illustrations: true,
   hero: { art: eras["1960s"].art, artDark: eras["1960s"].artDark },
   copy: {
-    navDescription: "Follow the floats from a red wagon to a battery-powered pumpkin pie.",
-    footer: "Save a slice for the cleanup crew.",
-    sampleKicker: "From the parade scrapbook",
-    futureKicker: "Dessert in orbit"
+    navDescription: "跟著花車，從小紅推車到電池驅動的南瓜派。",
+    footer: "替清理小組留一片。",
+    sampleKicker: "來自遊行剪貼簿",
+    futureKicker: "軌道上的甜點"
   }
 };

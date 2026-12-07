@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="480" viewBox="0 0 520 480" data-era="soundcheck" data-theme="dark">
-    <title>Soundcheck concert poster</title>
+    <title>試音演唱會海報</title>
     <rect x="12" y="12" width="496" height="456" rx="130" fill="#261a2b"/>
     <path d="M-20 295C119 482 139 63 307 80S462 378 553 188" fill="none" stroke="#56c6bd" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
     <path d="M-20 326C119 513 139 94 307 111S462 409 553 219" fill="none" stroke="#ef925a" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
@@ -12,5 +12,5 @@
       <text x="260" y="311" fill="#312137" font-size="87" font-weight="700" text-anchor="middle" font-family="Georgia, Times New Roman, serif" letter-spacing="-6"><tspan x="260" dy="0">CHECK</tspan></text>
     </g>
     <path d="M159 367h239v17a14 14 0 0 0 0 28v17H159v-17a14 14 0 0 0 0-28Z" fill="#312137" stroke="#ffc189" stroke-width="2"/>
-    <text x="278" y="406" fill="#fff1d5" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="2"><tspan x="278" dy="0">READY TO RUN</tspan></text>
+    <text x="278" y="406" fill="#fff1d5" font-size="24" font-weight="700" text-anchor="middle" font-family="Trebuchet MS, Verdana, sans-serif" letter-spacing="2"><tspan x="278" dy="0">準備執行</tspan></text>
   </svg>

@@ -31,44 +31,44 @@ const makeEra = (id, label, scene, heading, interfaceFont, radius, control, colo
 });
 
 const eras = {
-  workbench: makeEra("workbench", "A coat of spots for the plywood reindeer", "yard-workbench",
+  workbench: makeEra("workbench", "給合板馴鹿上一層斑點", "yard-workbench",
     '"Courier New", Consolas, monospace', 'Verdana, Tahoma, sans-serif', "0px", "2px",
     holly),
-  "1960s": makeEra("1960s", "Flamingos in scarves", "yard-flamingos",
+  "1960s": makeEra("1960s", "圍著圍巾的紅鶴", "yard-flamingos",
     'Georgia, "Times New Roman", serif', '"Trebuchet MS", Verdana, sans-serif', "4px", "5px",
     holly),
-  "1970s": makeEra("1970s", "The peppermint lawn train", "yard-train",
+  "1970s": makeEra("1970s", "薄荷草坪小火車", "yard-train",
     '"Palatino Linotype", "Book Antiqua", Palatino, serif', '"Trebuchet MS", Verdana, sans-serif', "18px", "8px",
     holly),
-  soundcheck: makeEra("soundcheck", "Who packed the lights like this?", "yard-tangle",
+  soundcheck: makeEra("soundcheck", "誰把燈串收成這樣？", "yard-tangle",
     'Georgia, "Times New Roman", serif', '"Trebuchet MS", Verdana, sans-serif', "10px", "7px",
     frost),
-  "1980s": makeEra("1980s", "The blow-mold snowman family", "yard-snowmen",
+  "1980s": makeEra("1980s", "吹塑雪人一家", "yard-snowmen",
     '"Courier New", Consolas, monospace', '"Trebuchet MS", Verdana, sans-serif', "0px", "2px",
     holly),
-  "1990s": makeEra("1990s", "The reindeer caught in the lights", "yard-reindeer",
+  "1990s": makeEra("1990s", "被燈串纏住的馴鹿", "yard-reindeer",
     '"Palatino Linotype", "Book Antiqua", Palatino, serif', '"Trebuchet MS", Verdana, sans-serif', "3px", "4px",
     frost),
-  "2000s-2010s": makeEra("2000s-2010s", "The two-story inflatable penguin", "yard-penguin",
+  "2000s-2010s": makeEra("2000s-2010s", "兩層樓高的充氣企鵝", "yard-penguin",
     '"Trebuchet MS", Verdana, sans-serif', '"Trebuchet MS", Verdana, sans-serif', "10px", "6px",
     holly),
-  "2020s": makeEra("2020s", "The dinosaur in earmuffs", "yard-dinosaur",
+  "2020s": makeEra("2020s", "戴耳罩的恐龍", "yard-dinosaur",
     '"Trebuchet MS", Verdana, sans-serif', 'system-ui, -apple-system, "Segoe UI", sans-serif', "20px", "10px",
     frost),
-  briefing: makeEra("briefing", "The lights tour starts at the mailbox", "yard-map",
+  briefing: makeEra("briefing", "賞燈之旅從郵箱出發", "yard-map",
     '"Trebuchet MS", Verdana, sans-serif', '"Trebuchet MS", Verdana, sans-serif', "6px", "6px",
     holly),
-  "1950s": makeEra("1950s", "The hand-painted plywood snowman", "yard-cutout",
+  "1950s": makeEra("1950s", "手繪合板雪人", "yard-cutout",
     'Georgia, "Times New Roman", serif', '"Trebuchet MS", Verdana, sans-serif', "2px", "3px",
     holly),
-  "2050s": makeEra("2050s", "One small step for a snowman", "yard-moon",
+  "2050s": makeEra("2050s", "雪人的一小步", "yard-moon",
     '"Trebuchet MS", Verdana, sans-serif', '"Trebuchet MS", Verdana, sans-serif', "40px", "12px",
     frost)
 };
 
 export default {
   id: "christmas",
-  name: "Tinsel Lane",
+  name: "金蔥巷",
   eras,
   hero: {
     art: "christmas-1960s-light.webp",
@@ -76,9 +76,9 @@ export default {
   },
   illustrations: true,
   copy: {
-    navDescription: "Follow the lights from one front yard to the next.",
-    footer: "Last one home, unplug the penguin.",
-    sampleKicker: "From the neighborhood album",
-    futureKicker: "The view from the moon"
+    navDescription: "跟著燈光，從一戶前院走到下一戶。",
+    footer: "最後回家的人，記得拔掉企鵝的插頭。",
+    sampleKicker: "來自鄰里相簿",
+    futureKicker: "從月球看出去的景色"
   }
 };

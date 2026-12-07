@@ -73,11 +73,11 @@ function journey(p, { text, path, number, heading }, prefix) {
     return path(`M${point(50)}L${point(70)}`, { stroke: p.c, width: 7 });
   }).join("");
   return {
-    title: "A route to modernization",
-    description: "A travel-poster road follows seven course chapters in order: 01 Start here, 02 Meet the app, 03 Get ready, 04 Assess, 05 Plan, 06 Upgrade and run, and 07 Azure plan.",
+    title: "邁向現代化之路",
+    description: "旅行海報風的道路依序經過七個課程章節：01 從這裡開始、02 認識應用程式與工具、03 做好準備、04 評估應用程式、05 選擇計畫、06 升級與檢查、07 規劃 Azure。",
     defs: `<clipPath id="${prefix}-landscape"><rect x="35" y="171" width="1030" height="492" rx="8"/></clipPath>`,
     art: `<rect x="24" y="24" width="1052" height="792" rx="8" fill="none" stroke="${p.line}" stroke-width="2"/>
-      ${heading("A route to modernization", "Keep the working application in view.", { font: "Georgia, Times New Roman, serif", size: 51 })}
+      ${heading("邁向現代化之路", "隨時看見能運作的應用程式。", { font: "Georgia, Times New Roman, serif", size: 51 })}
       ${rays}<circle cx="940" cy="185" r="37" fill="${p.c}"/>
       <g clip-path="url(#${prefix}-landscape)">
         <path d="M35 519Q187 305 349 422T628 382T1065 442V663H35Z" fill="${p.soft}"/>
@@ -88,14 +88,14 @@ function journey(p, { text, path, number, heading }, prefix) {
         ${path(road, { stroke: p.accentText, width: 3, dash: "11 17" })}
         ${path("M191 574l10-14-17 3M355 353l18 1-12 12M578 428l13 15-18-3M803 371l17-9-6 17", { stroke: p.accentText, width: 4 })}
       </g>
-      ${text(64, 201, "THE REQUIRED ROUTE", { size: 18, weight: 700, spacing: 2, fill: p.muted })}
+      ${text(64, 201, "必經路線", { size: 18, weight: 700, spacing: 2, fill: p.muted })}
       <circle cx="193" cy="570" r="29" fill="${p.surface}" stroke="${p.accent}" stroke-width="4"/>
       <path d="M181 558q12-13 24 0v19h-6v-18q-6-7-12 0v18h-6Z" fill="${p.b}"/>
       ${path("M226 570h24", { stroke: p.accent, width: 3 })}
-      ${text(268, 580, "Setup", { size: 29, weight: 700, font: "Georgia, serif" })}
+      ${text(268, 580, "設定", { size: 29, weight: 700, font: "Georgia, serif" })}
       ${number(140, 645, "00", p.c, "#102e2a", 27)}
-      ${text(140, 711, "Meet the app", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
-      ${text(140, 744, "Start here", { size: 20, anchor: "middle", fill: p.muted })}
+      ${text(140, 711, "認識應用程式", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(140, 744, "從這裡開始", { size: 20, anchor: "middle", fill: p.muted })}
       <g transform="translate(130 355)">
         <circle r="43" fill="${p.surface}" stroke="${p.accent}" stroke-width="4"/>
         <circle r="33" fill="none" stroke="${p.line}" stroke-width="2"/>
@@ -103,9 +103,9 @@ function journey(p, { text, path, number, heading }, prefix) {
         <path d="M0-32V24L-12-10Z" fill="${p.a}"/>
         <circle r="5" fill="${p.ink}"/>
       </g>
-      ${text(130, 438, "Assess", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(130, 438, "評估應用程式", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
       ${number(245, 490, "01", p.c, "#102e2a", 27)}
-      ${text(465, 306, "Plan", { size: 30, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(465, 306, "選擇計畫", { size: 30, weight: 700, anchor: "middle", font: "Georgia, serif" })}
       ${number(465, 365, "02", p.c, "#102e2a", 27)}
       <g transform="translate(414 446) rotate(-7 52 37)">
         <path d="M0 6L36-3 71 9 106 0v76L71 85 36 72 0 81Z" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
@@ -118,12 +118,12 @@ function journey(p, { text, path, number, heading }, prefix) {
         <circle cx="25" cy="87" r="4" fill="${p.surface}"/>
       </g>
       ${number(700, 490, "03", p.c, "#102e2a", 27)}
-      ${text(670, 586, "Upgrade & run", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
-      ${text(670, 621, "Review the changes", { size: 20, anchor: "middle", fill: p.muted })}
-      ${text(924, 281, "Azure plan", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(670, 586, "升級與執行", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(670, 621, "檢查變更", { size: 20, anchor: "middle", fill: p.muted })}
+      ${text(924, 281, "規劃 Azure", { size: 29, weight: 700, anchor: "middle", font: "Georgia, serif" })}
       ${number(935, 320, "04", p.c, "#102e2a", 27)}
-      ${text(911, 714, "Azure plan", { size: 25, weight: 700, anchor: "middle", font: "Georgia, serif" })}
-      ${text(911, 746, "Review the migration plan", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(911, 714, "規劃 Azure", { size: 25, weight: 700, anchor: "middle", font: "Georgia, serif" })}
+      ${text(911, 746, "檢視移轉計畫", { size: 19, anchor: "middle", fill: p.muted })}
       ${path("M319 756h210M319 768h161M319 780h188", { stroke: p.line, width: 2, opacity: .4 })}
       <circle cx="581" cy="766" r="18" fill="none" stroke="${p.line}" stroke-width="2" opacity=".4"/>`
   };
@@ -132,9 +132,9 @@ function journey(p, { text, path, number, heading }, prefix) {
 function workflow(p, { text, path, number, lines, heading }) {
   const route = "M210 292C376 186 615 196 790 287S1042 532 804 582 449 703 220 580";
   return {
-    title: "Move forward. Look back.",
-    description: "The workflow runs in order: Assess, read the report and add a requirement if needed; Plan, request and review the plan; Upgrade, make the approved changes; Review, inspect changes and run the app. If requirements are missed, the dashed correction route returns from Review to Plan.",
-    art: `${heading("Move forward. Look back.", "A deliberate workflow, with room to correct course.", { font: "Georgia, Times New Roman, serif", size: 51 })}
+    title: "前進，也回頭看。",
+    description: "工作流程依序進行：評估，閱讀報告並在需要時新增需求；規劃，提出計畫請求並檢視計畫；升級，進行已核准的變更；檢查，檢視變更並執行應用程式。如果漏了需求，虛線的修正路線會從檢查回到規劃。",
+    art: `${heading("前進，也回頭看。", "有條不紊的工作流程，留有修正方向的空間。", { font: "Georgia, Times New Roman, serif", size: 51 })}
       ${path(route, { stroke: p.a, width: 106 })}
       ${path(route, { stroke: p.c, width: 75 })}
       ${path(route, { stroke: p.b, width: 44 })}
@@ -152,8 +152,8 @@ function workflow(p, { text, path, number, lines, heading }) {
         <path d="M17 17h30M32 2v30" stroke="${p.a}" stroke-width="4"/>
       </g>
       ${number(121, 217, "1")}
-      ${text(211, 407, "Assess", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
-      ${text(211, 440, ["Read report", "& check findings"], { size: 21, anchor: "middle", fill: p.muted })}
+      ${text(211, 407, "評估", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
+      ${text(211, 440, ["閱讀報告", "並檢查發現"], { size: 21, anchor: "middle", fill: p.muted })}
       <g transform="translate(788 279)">
         <circle r="95" fill="${p.surface}"/>
         <path d="M-67-54L-22-68 22-51 65-63V57L22 70-22 52-67 66Z" fill="${p.soft}" stroke="${p.accent}" stroke-width="4"/>
@@ -162,8 +162,8 @@ function workflow(p, { text, path, number, lines, heading }) {
         <circle cx="-51" cy="38" r="7" fill="${p.a}"/><circle cx="49" cy="-35" r="7" fill="${p.b}"/>
       </g>
       ${number(698, 217, "2")}
-      ${text(788, 407, "Plan", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
-      ${text(788, 437, ["Request plan", "& review choices"], { size: 21, anchor: "middle", fill: p.muted })}
+      ${text(788, 407, "規劃", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
+      ${text(788, 437, ["提出計畫請求", "並檢視選項"], { size: 21, anchor: "middle", fill: p.muted })}
       <g transform="translate(788 574)">
         <circle r="95" fill="${p.surface}"/>
         <rect x="-66" y="-52" width="130" height="105" rx="9" fill="${p.soft}" stroke="${p.accent}" stroke-width="4"/>
@@ -174,8 +174,8 @@ function workflow(p, { text, path, number, lines, heading }) {
         <path d="M47 9L57-1Q62-6 67-1L75 7Q80 12 75 17L65 27" fill="${p.a}" stroke="${p.accent}" stroke-width="3"/>
       </g>
       ${number(698, 510, "3")}
-      ${text(788, 711, "Upgrade", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
-      ${text(788, 745, "Make approved changes", { size: 21, anchor: "middle", fill: p.muted })}
+      ${text(788, 711, "升級", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
+      ${text(788, 745, "進行已核准的變更", { size: 21, anchor: "middle", fill: p.muted })}
       <g transform="translate(211 574)">
         <circle r="95" fill="${p.surface}"/>
         <path d="M-70-44H1V59H-70Z" fill="${p.soft}" stroke="${p.accent}" stroke-width="3" transform="rotate(-8)"/>
@@ -186,11 +186,11 @@ function workflow(p, { text, path, number, lines, heading }) {
         <circle cx="5" cy="30" r="12" fill="${p.accent}"/><circle cx="8" cy="26" r="4" fill="${p.surface}"/>
       </g>
       ${number(121, 510, "4")}
-      ${text(211, 711, "Review", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
-      ${text(211, 745, "Review changes & run", { size: 21, anchor: "middle", fill: p.muted })}
+      ${text(211, 711, "檢查", { size: 34, anchor: "middle", weight: 700, font: "Georgia, serif" })}
+      ${text(211, 745, "檢查變更並執行", { size: 21, anchor: "middle", fill: p.muted })}
       ${path("M307 547C420 550 463 406 562 369S630 326 689 307", { stroke: p.muted, width: 3, dash: "7 9", arrow: "return" })}
-      ${text(550, 504, "Requirements missed?", { size: 21, weight: 700, anchor: "middle" })}
-      ${text(550, 535, "Return to Plan", { size: 21, anchor: "middle", fill: p.muted })}
+      ${text(550, 504, "漏了需求嗎？", { size: 21, weight: 700, anchor: "middle" })}
+      ${text(550, 535, "回到規劃", { size: 21, anchor: "middle", fill: p.muted })}
       <path d="M42 779Q85 765 121 779M963 171Q1000 153 1038 171" fill="none" stroke="${p.line}" stroke-width="4" opacity=".5"/>`
   };
 }
@@ -209,7 +209,7 @@ export function renderSoundcheckHeader(mode) {
   const p = getEra("soundcheck")[mode];
   const { text, path } = primitives(p, `soundcheck-header-${mode}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="480" viewBox="0 0 520 480" data-era="soundcheck" data-theme="${mode}">
-    <title>Soundcheck concert poster</title>
+    <title>試音演唱會海報</title>
     <rect x="12" y="12" width="496" height="456" rx="130" fill="${p.paper}"/>
     ${path("M-20 295C119 482 139 63 307 80S462 378 553 188", { stroke: p.a, width: 28 })}
     ${path("M-20 326C119 513 139 94 307 111S462 409 553 219", { stroke: p.b, width: 19 })}
@@ -222,7 +222,7 @@ export function renderSoundcheckHeader(mode) {
       ${text(260, 311, "CHECK", { size: 87, weight: 700, anchor: "middle", fill: p.accentText, font: "Georgia, Times New Roman, serif", spacing: -6 })}
     </g>
     <path d="M159 367h239v17a14 14 0 0 0 0 28v17H159v-17a14 14 0 0 0 0-28Z" fill="${p.surface}" stroke="${p.accent}" stroke-width="2"/>
-    ${text(278, 406, "READY TO RUN", { size: 24, weight: 700, anchor: "middle", spacing: 2 })}
+    ${text(278, 406, "準備執行", { size: 24, weight: 700, anchor: "middle", spacing: 2 })}
   </svg>`;
 }
 
@@ -234,25 +234,25 @@ function soundcheck(p, { text, path }) {
     ${text(x + 150, 499, title, { size: 31, weight: 700, anchor: "middle", font: "Georgia, Times New Roman, serif" })}
     ${text(x + 150, 550, lines, { size: 23, anchor: "middle", fill: p.muted })}`;
   return {
-    title: "Soundcheck: get ready",
-    description: "A concert poster with three numbered tickets: 1 Check tools and Copilot access; 2 Open the BookCatalog solution in a learner copy; 3 Run the app, add a sample book, and edit it. Already set up? Go straight to running BookCatalog. Flowing ribbons connect the tickets, but the body instructions remain plain and readable.",
+    title: "試音：做好準備",
+    description: "演唱會海報上有三張編號票券：1 檢查工具與 Copilot 存取權；2 在學員副本中開啟 BookCatalog 解決方案；3 執行應用程式、新增一本範例書籍並編輯它。已經設定好了嗎？直接開始執行 BookCatalog。流動的緞帶串連票券，但內文說明保持簡單易讀。",
     art: `<rect x="24" y="24" width="1052" height="802" rx="38" fill="none" stroke="${p.accent}" stroke-width="3"/>
       <g transform="translate(0 48)">
       ${path("M-30 312C118 163 218 417 409 310S706 89 868 258 1027 321 1140 259", { stroke: p.a, width: 27 })}
       ${path("M-30 345C118 196 218 450 409 343S706 122 868 291 1027 354 1140 292", { stroke: p.b, width: 21 })}
       ${path("M-30 371C118 222 218 476 409 369S706 148 868 317 1027 380 1140 318", { stroke: p.c, width: 14 })}
       </g>
-      ${text(69, 71, "BEFORE THE FIRST REPORT", { size: 23, weight: 700, spacing: 3, fill: p.muted })}
+      ${text(69, 71, "第一份報告之前", { size: 23, weight: 700, spacing: 3, fill: p.muted })}
       <g transform="rotate(-4 455 174)">
-        ${text(61, 214, "Soundcheck", { size: 105, weight: 700, font: "Georgia, Times New Roman, serif", spacing: -5, fill: p.accent })}
+        ${text(61, 214, "試音檢查", { size: 105, weight: 700, font: "Georgia, Times New Roman, serif", spacing: -5, fill: p.accent })}
       </g>
       ${starburst(948, 153, 82, p.b)}
       ${starburst(948, 153, 42, p.c)}
-      ${ticket(60, "01", "Check tools", ["Installed tools", "+ Copilot access"])}
-      ${ticket(400, "02", "Open the app", ["BookCatalog solution", "in your learner copy"])}
-      ${ticket(740, "03", "Try the app", ["Run, add a book,", "then edit it"])}
-      ${text(550, 706, "Already set up?", { size: 32, weight: 700, anchor: "middle", font: "Georgia, Times New Roman, serif" })}
-      ${text(550, 751, "Go straight to running BookCatalog.", { size: 26, anchor: "middle" })}
+      ${ticket(60, "01", "檢查工具", ["已安裝的工具", "+ Copilot 存取權"])}
+      ${ticket(400, "02", "開啟應用程式", ["BookCatalog 解決方案", "在你的學員副本中"])}
+      ${ticket(740, "03", "試用應用程式", ["執行、新增一本書，", "再編輯它"])}
+      ${text(550, 706, "已經設定好了嗎？", { size: 32, weight: 700, anchor: "middle", font: "Georgia, Times New Roman, serif" })}
+      ${text(550, 751, "直接開始執行 BookCatalog。", { size: 26, anchor: "middle" })}
       ${path("M289 788Q550 818 811 788", { stroke: p.a, width: 10 })}
       ${starburst(116, 745, 45, p.c)}${starburst(984, 745, 45, p.a)}`
   };
@@ -260,9 +260,9 @@ function soundcheck(p, { text, path }) {
 
 function investigation(p, { text, path, number, lines, heading }) {
   return {
-    title: "Make the report useful",
-    description: "An assessment desk shows five report-review steps: 1 Open report, 2 Confirm app and target, 3 Read findings, 4 Edit if needed, and 5 Save report. Keep the assessment unchanged if it describes the correct application and target. An added requirement is optional.",
-    art: `${heading("Make the report useful", "Check the findings. Add a requirement only if needed.", { font: "Trebuchet MS, Verdana, sans-serif", size: 53 })}
+    title: "讓報告派上用場",
+    description: "評估桌面顯示五個檢視報告的步驟：1 開啟報告、2 確認應用程式與目標、3 閱讀發現、4 需要時編輯、5 儲存報告。如果評估描述的是正確的應用程式與目標，就不要更動它。新增需求是選用的。",
+    art: `${heading("讓報告派上用場", "檢查發現。需要時才新增需求。", { font: "Trebuchet MS, Verdana, sans-serif", size: 53 })}
       <path d="M32 190L1034 165 1061 766 69 790Z" fill="${p.surface}" stroke="${p.line}" stroke-width="2"/>
       <path d="M38 713L155 795H44ZM995 167L1061 257V167Z" fill="${p.a}"/>
       <path d="M974 717l19-17 19 17 19-17 19 17" fill="none" stroke="${p.b}" stroke-width="8"/>
@@ -279,7 +279,7 @@ function investigation(p, { text, path, number, lines, heading }) {
         <path d="M-27-93H26v24H-27Z" fill="${p.a}" opacity=".9"/>
       </g>
       ${number(94, 239, "1")}
-      ${text(176, 425, "Open report", { size: 28, anchor: "middle", weight: 700 })}
+      ${text(176, 425, "開啟報告", { size: 28, anchor: "middle", weight: 700 })}
       <g transform="translate(536 290) rotate(5)">
         <path d="M-92-65H69V48H-92Z" fill="${p.soft}" stroke="${p.ink}" stroke-width="4"/>
         <path d="M-106 48H82L97 68H-121Z" fill="${p.a}" stroke="${p.ink}" stroke-width="3"/>
@@ -290,7 +290,7 @@ function investigation(p, { text, path, number, lines, heading }) {
         <path d="M43 22h34M60 5v34" stroke="${p.accent}" stroke-width="4"/>
       </g>
       ${number(436, 212, "2")}
-      ${text(535, 425, "Confirm app & target", { size: 26, anchor: "middle", weight: 700 })}
+      ${text(535, 425, "確認應用程式與目標", { size: 26, anchor: "middle", weight: 700 })}
       <g transform="translate(897 300) rotate(-4)">
         <rect x="-90" y="-67" width="177" height="128" fill="${p.soft}" stroke="${p.ink}" stroke-width="4"/>
         <path d="M-90-38H87" stroke="${p.ink}" stroke-width="3"/>
@@ -301,7 +301,7 @@ function investigation(p, { text, path, number, lines, heading }) {
         <path d="M67 25l12-8M54 12V-2M79 39l15 2" stroke="${p.b}" stroke-width="4" stroke-linecap="round"/>
       </g>
       ${number(810, 232, "3")}
-      ${text(892, 425, "Read findings", { size: 27, anchor: "middle", weight: 700 })}
+      ${text(892, 425, "閱讀發現", { size: 27, anchor: "middle", weight: 700 })}
       <g transform="translate(757 608) rotate(7)">
         <path d="M-77-77H46L65-56V75H-77Z" fill="${p.paper}" stroke="${p.ink}" stroke-width="3"/>
         <circle cx="-48" cy="-35" r="10" fill="none" stroke="${p.accent}" stroke-width="3"/>
@@ -312,7 +312,7 @@ function investigation(p, { text, path, number, lines, heading }) {
         <path d="M-56 53H38" stroke="${p.a}" stroke-width="10"/>
       </g>
       ${number(656, 537, "4")}
-      ${text(757, 746, "Edit if needed", { size: 29, anchor: "middle", weight: 700 })}
+      ${text(757, 746, "需要時編輯", { size: 29, anchor: "middle", weight: 700 })}
       <g transform="translate(316 617) rotate(-5)">
         <rect x="-70" y="-86" width="139" height="167" rx="6" fill="${p.soft}" stroke="${p.ink}" stroke-width="3"/>
         <path d="M-29-93h57v24h-57Z" fill="${p.b}" stroke="${p.ink}" stroke-width="3"/>
@@ -321,7 +321,7 @@ function investigation(p, { text, path, number, lines, heading }) {
         <path d="M78-29L94-13 78 3 94 19" fill="none" stroke="${p.a}" stroke-width="7"/>
       </g>
       ${number(221, 543, "5")}
-      ${text(316, 746, "Save report", { size: 29, anchor: "middle", weight: 700 })}
+      ${text(316, 746, "儲存報告", { size: 29, anchor: "middle", weight: 700 })}
       <path d="M126 521l-27 13 26 14-25 14" fill="none" stroke="${p.b}" stroke-width="7"/>
       <path d="M465 746l15-27 15 27Z" fill="${p.c}"/>
       <circle cx="556" cy="567" r="19" fill="none" stroke="${p.a}" stroke-width="7"/>`
@@ -338,55 +338,55 @@ function plan(p, { text, path, heading }) {
     ${text(x + 23, y + 38, caption, { size: 23, weight: 700, font: "Verdana, Tahoma, sans-serif", fill: p.accentText })}
     ${contents}`;
   return {
-    title: "Shape the upgrade plan",
-    description: "A desktop planning scene links 1 Request plan: Ask the agent, to 2 Review choices: In-place and EF Core, to 3 Check plan: Read tasks and checks. The stage guidance is Review before execution. Building and running the app happens in Chapter 06, not during planning.",
-    art: `${heading("Shape the upgrade plan", "Review the options. Make the next action clear.", { font: "Verdana, Tahoma, sans-serif", size: 43 })}
+    title: "形塑升級計畫",
+    description: "桌面規劃場景串連 1 提出計畫請求：詢問代理程式、2 檢視選項：原地升級與 EF Core、3 檢查計畫：閱讀工作與檢查項目。階段指引是執行前先檢查。建置與執行應用程式是在第 06 章進行，不是在規劃期間。",
+    art: `${heading("形塑升級計畫", "檢視選項。讓下一步清楚明瞭。", { font: "Verdana, Tahoma, sans-serif", size: 43 })}
       <rect x="35" y="177" width="1030" height="606" fill="${p.a}" opacity=".13"/>
       <path d="M35 783V177H1065" fill="none" stroke="${p.line}" stroke-width="3"/>
       <path d="M1065 177V783H35" fill="none" stroke="${p.surface}" stroke-width="3"/>
-      ${window(64, 219, 436, 213, "01  Request plan", `
+      ${window(64, 219, 436, 213, "01  提出計畫請求", `
         <path d="M96 291h57l23 23v88H96Z" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
         <path d="M153 291v23h23" fill="${p.c}" stroke="${p.accent}" stroke-width="3"/>
         <path d="M112 339h47M112 356h37M112 373h45" stroke="${p.line}" stroke-width="4"/>
-        ${text(202, 333, ["Ask the", "agent"], { size: 29, font: "Verdana, Tahoma, sans-serif" })}
+        ${text(202, 333, ["詢問", "代理程式"], { size: 29, font: "Verdana, Tahoma, sans-serif" })}
       `)}
       ${path("M512 326H609", { width: 6, arrow: true })}
-      ${window(625, 219, 409, 213, "02  Review choices", `
+      ${window(625, 219, 409, 213, "02  檢視選項", `
         <path d="M652 315v-24h40l14 14h45v83H652Z" fill="${p.b}" stroke="${p.accent}" stroke-width="3"/>
         <path d="M652 323h111l-13 65h-98Z" fill="${p.c}" stroke="${p.accent}" stroke-width="3"/>
-        ${text(780, 315, ["In-place", "and", "EF Core"], { size: 25, font: "Verdana, Tahoma, sans-serif" })}
+        ${text(780, 315, ["原地升級", "與", "EF Core"], { size: 25, font: "Verdana, Tahoma, sans-serif" })}
       `)}
       ${path("M835 445V468H734V492", { width: 6, arrow: true })}
-      ${window(281, 504, 572, 184, "03  Check plan", `
+      ${window(281, 504, 572, 184, "03  檢查計畫", `
         <path d="M311 573h58v80h-58Z" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
         <path d="M399 573h58v80h-58Z" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
         <path d="M323 593h33M323 610h33M323 627h24M410 593h33M410 610h33M410 627h24" stroke="${p.line}" stroke-width="4"/>
         <path d="M378 604h12M378 618h12" stroke="${p.accent}" stroke-width="4"/>
-        ${text(486, 603, ["Read tasks", "and checks"], { size: 28, font: "Verdana, Tahoma, sans-serif" })}
+        ${text(486, 603, ["閱讀工作", "與檢查項目"], { size: 28, font: "Verdana, Tahoma, sans-serif" })}
       `)}
       <path d="M79 590h139M79 604h95M903 569h99M903 583h66" stroke="${p.line}" stroke-width="2" opacity=".5"/>
       <rect x="48" y="714" width="1004" height="56" fill="${p.soft}" stroke="${p.line}" stroke-width="2"/>
       <path d="M51 767v-50h998" fill="none" stroke="${p.surface}" stroke-width="3"/>
-      ${text(75, 749, "STAGE", { size: 19, weight: 700, fill: p.muted, font: "Verdana, sans-serif", spacing: 1 })}
+      ${text(75, 749, "階段", { size: 19, weight: 700, fill: p.muted, font: "Verdana, sans-serif", spacing: 1 })}
       <path d="M173 725v34" stroke="${p.line}" stroke-width="2"/>
-      ${text(199, 751, "Review before execution", { size: 27, font: "Verdana, Tahoma, sans-serif" })}
+      ${text(199, 751, "執行前先檢查", { size: 27, font: "Verdana, Tahoma, sans-serif" })}
       <g fill="${p.accent}" opacity=".65"><rect x="974" y="733" width="8" height="18"/><rect x="989" y="727" width="8" height="24"/><rect x="1004" y="721" width="8" height="30"/></g>`
   };
 }
 
 function architecture(p, { text, path, heading }, prefix) {
   return {
-    title: "Follow one request",
-    description: "The browser sends a request to BooksController. The controller uses its injected ApplicationDbContext for data access to BookCatalogModernizedLab, and data returns to the context. The controller selects a Razor view. The view renders HTML back to the browser; the view does not query the database directly. Solid arrows show requests or data access, and dashed arrows show the response or returned data.",
+    title: "追蹤一個請求",
+    description: "瀏覽器傳送請求給 BooksController。控制器使用其注入的 ApplicationDbContext 存取 BookCatalogModernizedLab 的資料，資料再傳回內容。控制器選取 Razor 檢視。檢視將 HTML 產生回瀏覽器；檢視不會直接查詢資料庫。實線箭頭表示請求或資料存取，虛線箭頭表示回應或傳回的資料。",
     defs: `<linearGradient id="${prefix}-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.surface}"/><stop offset=".48" stop-color="${p.soft}"/><stop offset="1" stop-color="${p.paper}"/></linearGradient>
       <linearGradient id="${prefix}-metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${p.a}"/><stop offset=".35" stop-color="${p.surface}"/><stop offset="1" stop-color="${p.b}"/></linearGradient>`,
-    art: `${heading("Follow one request", "The controller coordinates the page and its data.", { size: 53 })}
+    art: `${heading("追蹤一個請求", "控制器協調頁面與其資料。", { size: 53 })}
       <ellipse cx="572" cy="731" rx="229" ry="22" fill="${p.ink}" opacity=".08"/>
       <ellipse cx="952" cy="629" rx="117" ry="17" fill="${p.ink}" opacity=".09"/>
       <rect x="376" y="235" width="423" height="481" rx="36" fill="url(#${prefix}-glass)" stroke="${p.line}" stroke-width="3"/>
       <path d="M394 266Q395 250 416 250H759" fill="none" stroke="${p.surface}" stroke-width="8" stroke-linecap="round"/>
       <path d="M789 281v383" stroke="${p.b}" stroke-width="8" stroke-linecap="round" opacity=".4"/>
-      ${text(588, 209, "Application", { size: 28, weight: 700, anchor: "middle" })}
+      ${text(588, 209, "應用程式", { size: 28, weight: 700, anchor: "middle" })}
       <g transform="translate(46 305)">
         <rect width="247" height="231" rx="14" fill="url(#${prefix}-glass)" stroke="${p.accent}" stroke-width="3"/>
         <path d="M0 47H247" stroke="${p.line}" stroke-width="2"/>
@@ -398,9 +398,9 @@ function architecture(p, { text, path, heading }, prefix) {
         <path d="M100 118l28-4 10 73h-27Z" fill="${p.c}"/>
         <path d="M24 190H146M159 124h50M159 144h42M159 165h49" stroke="${p.line}" stroke-width="4"/>
       </g>
-      ${text(170, 278, "Browser", { size: 28, weight: 700, anchor: "middle" })}
+      ${text(170, 278, "瀏覽器", { size: 28, weight: 700, anchor: "middle" })}
       ${path("M294 352H413", { width: 5, arrow: true })}
-      ${text(337, 331, "Request", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(337, 331, "請求", { size: 19, anchor: "middle", fill: p.muted })}
       <g>
         <rect x="417" y="300" width="345" height="95" rx="17" fill="${p.accent}"/>
         <path d="M430 310H749" stroke="${p.accentText}" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
@@ -408,14 +408,14 @@ function architecture(p, { text, path, heading }, prefix) {
         <path d="M447 286v-14m28 14v-14m229 14v-14m28 14v-14" stroke="${p.line}" stroke-width="5" stroke-linecap="round"/>
       </g>
       ${path("M591 397V446", { width: 4, arrow: true })}
-      ${text(620, 430, "uses", { size: 19, fill: p.muted })}
+      ${text(620, 430, "使用", { size: 19, fill: p.muted })}
       <rect x="429" y="452" width="333" height="95" rx="12" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
-      ${text(595, 481, "injected", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(595, 481, "注入的", { size: 19, anchor: "middle", fill: p.muted })}
       ${text(595, 520, "ApplicationDbContext", { size: 26, weight: 700, anchor: "middle" })}
       ${path("M764 485H862", { width: 4, arrow: true })}
-      ${text(829, 466, "query", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(829, 466, "查詢", { size: 19, anchor: "middle", fill: p.muted })}
       ${path("M862 531H765", { stroke: p.muted, width: 3, dash: "7 7", arrow: "return" })}
-      ${text(829, 560, "data", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(829, 560, "資料", { size: 19, anchor: "middle", fill: p.muted })}
       <g transform="translate(865 405)">
         <path d="M0 34V166C0 210 182 210 182 166V34" fill="url(#${prefix}-metal)" stroke="${p.accent}" stroke-width="3"/>
         <ellipse cx="91" cy="34" rx="91" ry="30" fill="${p.soft}" stroke="${p.accent}" stroke-width="3"/>
@@ -423,22 +423,22 @@ function architecture(p, { text, path, heading }, prefix) {
         <path d="M0 94c0 43 182 43 182 0M0 148c0 43 182 43 182 0" fill="none" stroke="${p.accent}" stroke-width="3"/>
         <path d="M18 75v15m0 39v16m0 35v9" stroke="${p.surface}" stroke-width="6" stroke-linecap="round"/>
       </g>
-      ${text(956, 379, "Data store", { size: 26, weight: 700, anchor: "middle" })}
+      ${text(956, 379, "資料存放區", { size: 26, weight: 700, anchor: "middle" })}
       <g aria-label="BookCatalogModernizedLab">
         ${text(956, 672, ["BookCatalog", "ModernizedLab"], { size: 25, weight: 700, anchor: "middle" })}
       </g>
       ${path("M418 378H399V638H434", { width: 4, arrow: true })}
-      ${text(443, 584, "selects", { size: 19, fill: p.muted })}
+      ${text(443, 584, "選取", { size: 19, fill: p.muted })}
       <rect x="441" y="604" width="292" height="78" rx="10" fill="${p.surface}" stroke="${p.accent}" stroke-width="3"/>
       <path d="M460 619h30l13 13v36h-43Z" fill="${p.soft}" stroke="${p.line}" stroke-width="2"/>
       <path d="M490 619v13h13M469 643h25m-25 10h18" fill="none" stroke="${p.line}" stroke-width="2"/>
-      ${text(613, 652, "Razor view", { size: 27, weight: 700, anchor: "middle" })}
+      ${text(613, 652, "Razor 檢視", { size: 27, weight: 700, anchor: "middle" })}
       ${path("M439 657H172V538", { stroke: p.muted, width: 3, dash: "8 8", arrow: "return" })}
-      ${text(258, 625, "Rendered HTML", { size: 20, anchor: "middle", fill: p.muted })}
+      ${text(258, 625, "產生的 HTML", { size: 20, anchor: "middle", fill: p.muted })}
       ${path("M88 796h65", { width: 4, arrow: true })}
-      ${text(172, 803, "Request / data access", { size: 21 })}
+      ${text(172, 803, "請求／資料存取", { size: 21 })}
       ${path("M563 796h65", { stroke: p.muted, width: 3, dash: "7 7", arrow: "return" })}
-      ${text(647, 803, "Response / returned data", { size: 21 })}`
+      ${text(647, 803, "回應／傳回的資料", { size: 21 })}`
   };
 }
 
@@ -451,17 +451,17 @@ function azure(p, { text, path, heading, key }, prefix) {
     <path d="M-20-46Q0-64 20-46" fill="none" stroke="${p.accent}" stroke-width="4" stroke-linecap="round"/>
   </g>`;
   return {
-    title: "A proposed home in Azure",
-    description: "Proposed target, not an existing deployment. Demo data only. A public sample user sends HTTPS requests to App Service running BookCatalog. The application accesses Key Vault for its connection setting and Azure SQL for Books. Its runtime managed identity authorizes access to both Key Vault and SQL. Separately, an approved administrator creates the schema from the EF Core model and adds demo seed data. Solid arrows are runtime requests or access; the dashed arrow is administrator setup, not runtime identity.",
+    title: "在 Azure 的建議落腳處",
+    description: "建議目標，不是既有部署。僅使用示範資料。公開範例使用者傳送 HTTPS 請求到執行 BookCatalog 的 App Service。應用程式存取 Key Vault 取得連線設定，並存取 Azure SQL 取得 Books。其執行階段受控識別授權存取 Key Vault 與 SQL。另外，已核准的系統管理員從 EF Core 模型建立結構描述並新增示範種子資料。實線箭頭是執行階段請求或存取；虛線箭頭是系統管理員設定，不是執行階段識別。",
     defs: `<linearGradient id="${prefix}-sculpture" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.surface}"/><stop offset="1" stop-color="${p.soft}"/></linearGradient>`,
-    art: `${heading("A proposed home in Azure", "Disposable sample data only", { size: 49 })}
-      ${text(63, 185, "PROPOSED TARGET", { size: 18, spacing: 2, weight: 700, fill: p.muted })}
+    art: `${heading("在 Azure 的建議落腳處", "僅使用可丟棄的範例資料", { size: 49 })}
+      ${text(63, 185, "建議目標", { size: 18, spacing: 2, weight: 700, fill: p.muted })}
       <path d="M361 285Q514 178 670 285L694 496Q533 578 354 510Z" fill="${p.soft}"/>
       <ellipse cx="523" cy="595" rx="184" ry="28" fill="${p.ink}" opacity=".065"/>
       <ellipse cx="927" cy="356" rx="96" ry="18" fill="${p.ink}" opacity=".075"/>
       <ellipse cx="932" cy="656" rx="104" ry="17" fill="${p.ink}" opacity=".075"/>
       ${person(123, 352)}
-      ${text(123, 482, ["Public sample", "user"], { size: 24, anchor: "middle" })}
+      ${text(123, 482, ["公開範例", "使用者"], { size: 24, anchor: "middle" })}
       ${path("M195 365H371", { width: 4, arrow: true })}
       ${text(284, 343, "HTTPS", { size: 21, anchor: "middle", fill: p.muted })}
       ${text(522, 246, "App Service", { size: 28, weight: 700, anchor: "middle" })}
@@ -480,10 +480,10 @@ function azure(p, { text, path, heading, key }, prefix) {
         <circle cx="606" cy="491" r="4" fill="${p.accent}"/>
         <rect x="378" y="536" width="299" height="53" rx="26" fill="${p.surface}" stroke="${p.line}" stroke-width="2"/>
         ${key(405, 562, .8)}
-        ${text(547, 569, "Managed identity", { size: 23, anchor: "middle" })}
+        ${text(547, 569, "受控識別", { size: 23, anchor: "middle" })}
       </g>
       ${path("M678 338H756V283H844", { width: 4, arrow: true })}
-      ${text(765, 257, "Read setting", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(765, 257, "讀取設定", { size: 19, anchor: "middle", fill: p.muted })}
       <g transform="translate(928 272)">
         <path d="M-65-58L-41-75H65L44-58Z" fill="${p.c}"/>
         <path d="M44-58L65-75V69L44 87Z" fill="${p.a}"/>
@@ -493,12 +493,12 @@ function azure(p, { text, path, heading, key }, prefix) {
         <path d="M-17 15h14l5 28h-24Z" fill="${p.accent}"/>
       </g>
       ${text(924, 403, "Key Vault", { size: 27, weight: 700, anchor: "middle" })}
-      ${text(924, 433, "connection setting", { size: 20, anchor: "middle", fill: p.muted })}
+      ${text(924, 433, "連線設定", { size: 20, anchor: "middle", fill: p.muted })}
       ${path("M679 472H735V580H841", { width: 4, arrow: true })}
-      ${text(797, 555, "Query data", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(797, 555, "查詢資料", { size: 19, anchor: "middle", fill: p.muted })}
       ${key(812, 475, .7)}
-      ${text(951, 482, "Managed identity", { size: 20, anchor: "middle" })}
-      ${text(951, 509, "authorizes both", { size: 19, anchor: "middle", fill: p.muted })}
+      ${text(951, 482, "受控識別", { size: 20, anchor: "middle" })}
+      ${text(951, 509, "同時授權兩者", { size: 19, anchor: "middle", fill: p.muted })}
       <g transform="translate(852 526)">
         <path d="M0 25V102C0 141 168 141 168 102V25" fill="url(#${prefix}-sculpture)" stroke="${p.line}" stroke-width="2"/>
         <path d="M137 39V119Q166 114 168 102V25Z" fill="${p.a}" opacity=".5"/>
@@ -511,13 +511,13 @@ function azure(p, { text, path, heading, key }, prefix) {
       ${text(936, 724, "Books", { size: 22, anchor: "middle", fill: p.muted })}
       <path d="M62 646H666" stroke="${p.line}" stroke-width="2" opacity=".5"/>
       ${person(343, 731, .69)}
-      ${text(76, 745, ["Approved", "administrator"], { size: 24 })}
-      ${text(467, 696, "ONE-TIME SETUP", { size: 18, weight: 700, spacing: 1, fill: p.muted })}
+      ${text(76, 745, ["已核准的", "系統管理員"], { size: 24 })}
+      ${text(467, 696, "一次性設定", { size: 18, weight: 700, spacing: 1, fill: p.muted })}
       ${path("M391 759H1061V628H1024", { stroke: p.muted, width: 3, dash: "8 9", arrow: "return" })}
-      ${text(692, 795, "Schema and demo seed data", { size: 22, anchor: "middle", fill: p.muted })}
+      ${text(692, 795, "結構描述與示範種子資料", { size: 22, anchor: "middle", fill: p.muted })}
       ${path("M65 857h53", { width: 4, arrow: true })}
-      ${text(134, 864, "Runtime requests / access", { size: 21 })}
+      ${text(134, 864, "執行階段請求／存取", { size: 21 })}
       ${path("M628 857h53", { stroke: p.muted, width: 3, dash: "8 8", arrow: "return" })}
-      ${text(698, 864, "Administrator setup", { size: 21 })}`
+      ${text(698, 864, "系統管理員設定", { size: 21 })}`
   };
 }

@@ -1,93 +1,93 @@
-# Optional: check requests and stored values
+# 選修：檢查要求與儲存的值
 
-These checks go beyond the core course's ordinary app use. Use them when you want to inspect server validation, request protection, or stored timestamps.
+這些檢查超越核心課程的一般應用程式使用。當你想檢查伺服器驗證、要求保護或儲存的時間戳記時，請使用它們。
 
-You can skip them and continue with [the local upgrade](../06-upgrade-execution/README.md) or [Azure planning](../07-cloud/README.md).
+你可以略過它們，繼續進行[本機升級](../06-upgrade-execution/README.md)或 [Azure 規劃](../07-cloud/README.md)。
 
-Use your actual learner app. Tests of the completed reference don't automatically validate a different generated implementation.
+請使用你實際的學員應用程式。已完成參考的測試不會自動驗證另一份產生的實作。
 
-## Check behavior with a separate record
+## 以另一筆紀錄檢查行為
 
-Use your local `BookCatalogModernizedLab` demo database, or an explicitly approved Azure lab. Open the running app's address.
+使用你的本機 `BookCatalogModernizedLab` 示範資料庫，或明確核准的 Azure 實作。開啟正在執行的應用程式位址。
 
-Create a disposable active book with valid sample values. Save its ID and `/Books/Details/<actual-id>` path before making it inactive.
+建立一本有效的範例值、可拋棄的使用中書籍。在讓它變成未使用之前，儲存其 ID 與 `/Books/Details/<actual-id>` 路徑。
 
-Check one change at a time:
+一次檢查一項變更：
 
-1. Edit the disposable book and confirm its saved values.
-2. Restart the app and confirm those values remain.
-3. Clear **Active** and save. Confirm the book leaves the list but its details route still works.
-4. Restore **Active**. Confirm the book returns in title order.
-5. Complete any request or timestamp checks below before deleting it.
-6. Delete only that disposable record. Confirm its details route returns HTTP 404.
+1. 編輯可拋棄的書籍，確認其已儲存的值。
+2. 重新啟動應用程式，確認那些值仍然存在。
+3. 取消勾選 **Active** 並儲存。確認書籍離開清單，但其詳細資料路由仍然有效。
+4. 還原 **Active**。確認書籍以標題順序回到清單。
+5. 在刪除它之前，完成下方任何要求或時間戳記檢查。
+6. 只刪除該可拋棄紀錄。確認其詳細資料路由回傳 HTTP 404。
 
-For a separate missing-record check, use an ID you confirmed is unused. Don't assume `/Books/Details/2147483647` is unused in every database.
+對於另一項缺少紀錄的檢查，請使用你已確認未被使用的 ID。不要假設 `/Books/Details/2147483647` 在每個資料庫中都未被使用。
 
-Inspect the response status in browser developer tools. An error-looking page with HTTP 200 isn't a 404.
+在瀏覽器開發人員工具中檢查回應狀態。看起來像錯誤的頁面若為 HTTP 200，就不是 404。
 
-The [optional workbook](learner-record.md#behavior-checks) has a full checklist. You don't need to fill it in to continue the course.
+[選修練習簿](learner-record.md#行為檢查)有完整的檢查清單。你不需要填寫它才能繼續課程。
 
 <a id="how-to-check-the-server-and-stored-creation-time"></a>
-## Check server validation
+## 檢查伺服器驗證
 
-Browser validation can stop a form before the server receives it. Here, you want an actual invalid POST and an unchanged stored row.
+瀏覽器驗證可以在伺服器收到表單之前就阻止它。在這裡，你需要的是實際的無效 POST，以及未變更的儲存資料列。
 
-Open the disposable record's **Edit** form. In browser developer tools, open **Network** before testing.
+開啟可拋棄紀錄的 **Edit** 表單。在瀏覽器開發人員工具中，測試前先開啟 **Network**。
 
-In **Elements**, set `novalidate` on that form. This disables native browser validation, not JavaScript validation.
+在 **Elements** 中，為該表單設定 `novalidate`。這會停用原生瀏覽器驗證，而不是 JavaScript 驗證。
 
-For the overlong-title test, temporarily remove the title input's `maxlength` attribute. Otherwise, the browser can prevent the test input.
+對於標題過長的測試，請暫時移除標題輸入欄位的 `maxlength` 屬性。否則，瀏覽器可能會阻止測試輸入。
 
-Test one case at a time, keeping other required fields valid:
+一次測試一個案例，並讓其他必填欄位保持有效：
 
-| Input | Expected server behavior |
+| 輸入 | 預期的伺服器行為 |
 | --- | --- |
-| Empty title | Reject the edit |
-| Empty author | Reject the edit |
-| Title longer than 200 characters | Reject the edit |
-| Published year below 1800 or above 2100 | Reject the edit |
+| 標題為空 | 拒絕編輯 |
+| 作者為空 | 拒絕編輯 |
+| 標題超過 200 個字元 | 拒絕編輯 |
+| 出版年份低於 1800 或高於 2100 | 拒絕編輯 |
 
-Leave the hidden antiforgery token unchanged for these cases. Otherwise, token rejection can hide whether field validation works.
+這些案例請讓隱藏的防偽造權杖保持不變。否則，權杖拒絕可能會掩蓋欄位驗證是否有效。
 
-Submit the form. Inspect **Network** for an actual POST and its response. Reload the record separately to confirm its stored values didn't change.
+提交表單。在 **Network** 中檢查實際的 POST 及其回應。另行重新載入紀錄，確認其儲存的值沒有變更。
 
-An on-screen warning without a POST establishes only client validation. Invalid model data can return a form with HTTP 200 and validation errors.
+畫面上的警告若沒有 POST，只能證明用戶端驗證。無效的模型資料可能會回傳 HTTP 200 的表單與驗證錯誤。
 
-If JavaScript intercepts submission, use native form submission. First, confirm that the page's first form is your disposable **Edit** form.
+如果 JavaScript 攔截提交，請使用原生表單提交。先確認頁面的第一個表單就是你的可拋棄 **Edit** 表單。
 
-If it isn't, replace `'form'` below with a selector for that form. Run this only in the browser console on your test app:
+如果不是，請將下方的 `'form'` 替換為該表單的選取器。只在測試應用程式的瀏覽器主控台中執行（指令保留英文）：
 
 ```javascript
 HTMLFormElement.prototype.submit.call(document.querySelector('form'))
 ```
 
-This bypasses submit handlers while retaining the form's fields and token.
+這會略過提交處理常式，同時保留表單的欄位與權杖。
 
-Reload the page after each case. That restores attributes, values, and normal submission behavior.
+每個案例後重新載入頁面。那會還原屬性、值與正常的提交行為。
 
-Don't disable validation in application code to make a test reach the server.
+不要在應用程式程式碼中停用驗證，來讓測試到達伺服器。
 
-## Check antiforgery protection
+## 檢查防偽造保護
 
-Antiforgery protection helps reject forged form submissions. It doesn't authenticate website users.
+防偽造保護有助於拒絕偽造的表單提交。它不會驗證網站使用者身分。
 
-Load a fresh disposable **Edit** form with valid field values. In developer tools, remove its hidden `__RequestVerificationToken` input.
+載入一份新的可拋棄 **Edit** 表單，填入有效的欄位值。在開發人員工具中，移除其隱藏的 `__RequestVerificationToken` 輸入欄位。
 
-Submit and confirm that **Network** shows an actual POST. Use the native submission above if JavaScript blocks it.
+提交並確認 **Network** 顯示實際的 POST。如果 JavaScript 阻止它，請使用上方的原生提交方式。
 
-Confirm the request was rejected and the stored row didn't change. ASP.NET MVC 5 and ASP.NET Core can present different error pages or status codes.
+確認要求已被拒絕，且儲存的資料列沒有變更。ASP.NET MVC 5 與 ASP.NET Core 可能呈現不同的錯誤頁面或狀態碼。
 
-A redirect or successful write isn't a passing protection check. Investigate the actual response rather than matching an error page's appearance.
+重新導向或成功的寫入都不是通過的保護檢查。請調查實際回應，而不是比對錯誤頁面的外觀。
 
-Reload the form afterward. Don't disable antiforgery protection in application code.
+之後重新載入表單。不要在應用程式程式碼中停用防偽造保護。
 
-## Check stored creation time
+## 檢查儲存的建立時間
 
-The details view displays only a date. That display can't show whether an edit changed the stored time or fractional seconds.
+詳細資料檢視只顯示日期。該顯示無法呈現編輯是否變更了儲存的時間或小數秒。
 
-Open SQL Server Object Explorer. Select the database the app **actually uses**, not another clone's database.
+開啟 SQL Server Object Explorer。選擇應用程式**實際使用**的資料庫，而不是另一份複本的資料庫。
 
-Replace `<throwaway-id>` in this read-only query:
+替換這段唯讀查詢中的 `<throwaway-id>`（指令保留英文）：
 
 ```sql
 SELECT Id, CONVERT(nvarchar(27), CreatedDate, 126) AS StoredCreatedDate
@@ -95,26 +95,26 @@ FROM dbo.Books
 WHERE Id = <throwaway-id>;
 ```
 
-Run it before and after a valid web edit. Compare the returned stored values. Editing a book must leave its `CreatedDate` unchanged.
+在有效的網頁編輯前後各執行一次。比對回傳的儲存值。編輯書籍必須讓其 `CreatedDate` 保持不變。
 
-The legacy and completed-reference create actions use `DateTime.Now`. This check tests edit behavior, not a requirement to preserve legacy data.
+既有應用程式與已完成參考的建立動作都使用 `DateTime.Now`。這項檢查測試的是編輯行為，不是保留既有資料的要求。
 
-Don't reduce timestamp precision, post a replacement creation date, or change the comparison value to conceal a mismatch.
+不要降低時間戳記精確度、送出替代的建立日期，或變更比對值來掩蓋不相符。
 
-### Use these checks in Azure only after approval
+### 只有在核准後才在 Azure 中使用這些檢查
 
-Use the deployed app's URL for browser requests. Use the approved SQL administrator and `BookCatalogLab` for SQL inspection.
+瀏覽器要求請使用已部署應用程式的 URL。SQL 檢查請使用已核准的 SQL 管理員與 `BookCatalogLab`。
 
-Follow deployment's [bounded client-access instructions](../07-cloud/deployment.md#verify-stored-values-after-restart). Keep the temporary firewall rule open only for those checks.
+依照部署的[範圍受限用戶端存取指示](../07-cloud/deployment.md#重新啟動後驗證已儲存的值)。暫時防火牆規則只在那些檢查期間保持開啟。
 
-Don't broaden the firewall or grant schema permissions to the runtime identity to hide an access failure.
+不要擴大防火牆，或將結構描述權限授予執行階段識別，來掩蓋存取失敗。
 
-The public sample has no user authentication. Use disposable sample data, then complete [scoped cleanup](../07-cloud/deployment.md#delete-the-dedicated-lab-group).
+公開範例沒有使用者驗證。請使用可拋棄的範例資料，然後完成[範圍受限的清理](../07-cloud/deployment.md#刪除專用實驗群組)。
 
-## Interpret the result
+## 解讀結果
 
-Keep **Not run**, **Fail**, and **Pass** distinct. A successful build, a screenshot, and a stored-value comparison establish different things.
+請讓 **Not run**、**Fail** 與 **Pass** 保持區別。成功的建置、螢幕擷取畫面與儲存值比對所證明的事情各不相同。
 
-If a check fails, keep the actual request or error and inspect the relevant controller, model, or configuration. Don't overwrite your learner app with the reference.
+如果檢查失敗，請保留實際的要求或錯誤，並檢查相關的控制器、模型或設定。不要以參考覆寫你的學員應用程式。
 
-**[Return to the local upgrade](../06-upgrade-execution/README.md)** · **[Optional workbook](learner-record.md)**
+**[返回本機升級](../06-upgrade-execution/README.md)** · **[選修練習簿](learner-record.md)**

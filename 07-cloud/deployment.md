@@ -1,28 +1,28 @@
-# Optional: deploy BookCatalog to Azure
+# 選用：將 BookCatalog 部署到 Azure
 
-This lab executes the reviewed plan from [Chapter 07](README.md). It isn't part of the course path.
+本實驗執行[第 07 章](README.md)中已審閱的規劃。它不屬於課程路徑的一部分。
 
-Use your upgraded learner application. Don't deploy the completed reference instead.
+請使用你升級後的學員應用程式。不要改為部署已完成的參考版本。
 
-You'll generate the schema and seeds from EF Core, then check a new disposable record through the cloud app.
+你將從 EF Core 產生結構描述（schema）與種子資料（seeds），然後透過雲端應用程式檢查一筆新的可拋棄紀錄。
 
-> **Approval required.** This lab creates billable resources and a public application with no user authentication.
+> **需要核准。** 本實驗會建立需付費的資源，以及一個沒有使用者驗證的公開應用程式。
 >
-> Anyone with its URL can change book records. Use sample data only and an approved, dedicated lab scope.
+> 任何知道其 URL 的人都可以變更書籍紀錄。請僅使用範例資料，並使用已核准的專用實驗範圍。
 
-The sequence is application preparation, local checks, resource approval, provisioning, schema and seed preparation, deployment, app checks, and cleanup.
+整體順序為：應用程式準備、本機檢查、資源核准、佈建（provisioning）、結構描述與種子資料準備、部署、應用程式檢查，以及清理。
 
-This revision has not had a live Azure walkthrough. Local and mocked checks do not prove deployment or cleanup.
+本修訂版尚未進行實際的 Azure 實機演練。本機與模擬檢查並不能證明部署或清理可行。
 
-See the [validation record](../docs/validation.md#unperformed-live-and-ui-checks) for that boundary.
+關於該界限，請參閱[驗證紀錄](../docs/validation.md#未執行的實際與-ui-檢查)。
 
-## Check tools, access, and costs first
+## 先檢查工具、存取權與成本
 
-Use PowerShell from the repository root. Keep the same shell for the variables in this procedure.
+從儲存庫根目錄使用 PowerShell。本程序中的變數請保持在同一個 shell 中使用。
 
-The bootstrap helper needs Node 24 or a compatible version supported by `package.json`. Node is a helper runtime, not the application's runtime.
+bootstrap 輔助程式需要 Node 24，或 `package.json` 所支援的相容版本。Node 是輔助程式的執行階段（runtime），不是應用程式的執行階段。
 
-Check existing tools before installing:
+安裝前先檢查既有工具：
 
 ```powershell
 az version
@@ -32,19 +32,19 @@ npm --version
 dotnet --list-sdks
 ```
 
-Use the [Azure CLI installer](https://learn.microsoft.com/cli/azure/install-azure-cli), [Bicep instructions](https://learn.microsoft.com/azure/azure-resource-manager/bicep/install), or [Node installer](https://nodejs.org/en/download) only for missing requirements.
+僅在缺少必要項目時，才使用 [Azure CLI 安裝程式](https://learn.microsoft.com/cli/azure/install-azure-cli)、[Bicep 說明](https://learn.microsoft.com/azure/azure-resource-manager/bicep/install) 或 [Node 安裝程式](https://nodejs.org/en/download)。
 
-Confirm a stable .NET SDK 10 or later with the [setup checks](../03-prerequisites/README.md#check-before-installing). Don't replace compatible runtimes merely to match a screenshot.
+請以[設定檢查](../03-prerequisites/README.md#安裝前先檢查)確認穩定的 .NET SDK 10 或更新版本。不要僅為了符合螢幕截圖而取代相容的執行階段。
 
-The app still targets .NET 10. Keep the .NET 10 runtime components installed for local checks, even with a later SDK.
+應用程式仍以 .NET 10 為目標。即使使用更新的 SDK，也請保留 .NET 10 執行階段元件以供本機檢查。
 
-Review all services in the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/). Obtain approval for the subscription, region, budget, and cleanup owner.
+在 [Azure 定價計算機](https://azure.microsoft.com/pricing/calculator/)中檢閱所有服務。取得訂閱、區域、預算與清理負責人的核准。
 
-The template defaults to App Service B1 and SQL Standard S0. They are not a promise of free hosting or regional capacity.
+範本預設為 App Service B1 與 SQL Standard S0。它們不保證免費託管或區域容量。
 
-Read [cleanup](#delete-the-dedicated-lab-group) before creating resources. Do not use a group that contains another workload.
+建立資源前，請先閱讀[清理](#刪除專用實驗群組)。不要使用包含其他工作負載的群組。
 
-After access approval, sign in and select the intended subscription. Replace the placeholder:
+取得存取核准後，登入並選取預期的訂閱。取代佔位符：
 
 ```powershell
 az login
@@ -56,35 +56,35 @@ az account show --query "{subscription:id,tenant:tenantId,user:user.name}" -o js
 if ($LASTEXITCODE -ne 0) { throw "Account verification failed." }
 ```
 
-| Operation | Required access |
+| 操作 | 所需存取權 |
 | --- | --- |
-| Create dedicated resources | Resource creation rights in the approved scope |
-| Assign Key Vault roles | Owner or appropriate delegated role-assignment rights |
-| Apply schema and seeds | The Microsoft Entra user configured as SQL administrator |
-| Store the connection setting | Key Vault Secrets Officer on the lab vault |
-| Run the application | User-assigned identity with restricted vault/table permissions |
+| 建立專用資源 | 在已核准範圍內建立資源的權限 |
+| 指派 Key Vault 角色 | Owner 或適當的委派角色指派權限 |
+| 套用結構描述與種子資料 | 設定為 SQL 系統管理員的 Microsoft Entra 使用者 |
+| 儲存連線設定 | 實驗 Key Vault 上的 Key Vault Secrets Officer |
+| 執行應用程式 | 具有受限 vault／資料表權限的使用者指派身分識別 |
 
-Contributor alone cannot assign roles. This template expects a signed-in Microsoft Entra **user**, not a service principal or group administrator.
+僅有 Contributor 無法指派角色。本範本預期使用已登入的 Microsoft Entra **使用者**，而非服務主體（service principal）或群組系統管理員。
 
-Keep administrator credentials and tokens out of files, chat, snapshots, and logs.
+請勿將系統管理員認證與權杖放入檔案、聊天、快照與記錄中。
 
-## Prepare the application explicitly
+## 明確地準備應用程式
 
-Start from your saved local checkpoint. Identify the learner project:
+從你已儲存的本機檢查點開始。找出學員專案：
 
 ```powershell
 $project = (Resolve-Path "shared-legacy-app\src\BookCatalog.Web\BookCatalog.Web.csproj" -ErrorAction Stop).Path
 ```
 
-The template uses a **user-assigned managed identity**, an Azure identity created separately and then assigned to the app.
-`AZURE_CLIENT_ID` identifies that identity. `KeyVaultName` selects the vault.
-`InitializeDatabase` controls automatic schema creation. These setting names must match the supplied template.
+範本使用**使用者指派的受控身分識別（user-assigned managed identity）**，這是一種另外建立、再指派給應用程式的 Azure 身分識別。
+`AZURE_CLIENT_ID` 用於識別該身分識別。`KeyVaultName` 用於選取 vault。
+`InitializeDatabase` 控制自動建立結構描述。這些設定名稱必須與所提供的範本一致。
 
-You'll also need **design-time support** so EF Core tooling can inspect the model without starting the web app.
-Here, the tooling generates SQL to create tables and seed books without connecting to a live database.
+你也需要**設計階段支援（design-time support）**，讓 EF Core 工具能在不啟動 Web 應用程式的情況下檢查模型。
+在此，工具會產生建立資料表與植入書籍種子資料的 SQL，而不連線到實際資料庫。
 
-In Visual Studio, open `shared-legacy-app\BookCatalog.sln`.
-In Copilot Chat, ask the modernization agent to execute only the approved application-preparation group:
+在 Visual Studio 中開啟 `shared-legacy-app\BookCatalog.sln`。
+在 Copilot Chat 中，請現代化代理程式僅執行已核准的應用程式準備群組（提示詞保留英文）：
 
 ```text
 @Modernize Prepare my learner application for the reviewed Azure plan.
@@ -96,11 +96,11 @@ Add design-time support to generate schema SQL, including the demo seed books, w
 Don't create Azure resources, deploy, or commit. Stop for diff review and local checks.
 ```
 
-Review the package additions, including `Azure.Identity`, `Azure.Extensions.AspNetCore.Configuration.Secrets`, and compatible EF Core design support.
+檢閱新增的套件，包括 `Azure.Identity`、`Azure.Extensions.AspNetCore.Configuration.Secrets`，以及相容的 EF Core 設計支援。
 
-In `Program.cs`, Key Vault configuration belongs after builder creation and before reading the connection string.
+在 `Program.cs` 中，Key Vault 設定應放在 builder 建立之後、讀取連線字串之前。
 
-This focused block illustrates the intended responsibility. Adapt it to your startup code rather than replacing the whole file:
+以下聚焦的程式碼區塊說明預期的職責。請依你的啟動程式碼調整，而非取代整個檔案：
 
 ```csharp
 var vaultName = builder.Configuration["KeyVaultName"];
@@ -115,29 +115,29 @@ if (!string.IsNullOrWhiteSpace(vaultName))
 }
 ```
 
-The code needs `using Azure.Identity;`. The reviewed template supplies `KeyVaultName` and `AZURE_CLIENT_ID` in Azure.
+程式碼需要 `using Azure.Identity;`。已審閱的範本會在 Azure 中提供 `KeyVaultName` 與 `AZURE_CLIENT_ID`。
 
-Without `KeyVaultName`, local startup must not contact Azure. Do not replace the local connection with a cloud connection.
+沒有 `KeyVaultName` 時，本機啟動不得聯絡 Azure。不要以雲端連線取代本機連線。
 
-Find every automatic schema call. Guard local initialization with `InitializeDatabase` and an exact `BookCatalogModernizedLab` database-name check.
+找出每個自動建立結構描述的呼叫。以 `InitializeDatabase` 與精確的 `BookCatalogModernizedLab` 資料庫名稱檢查來把關本機初始化。
 
-Inspect [the reference startup guard](../examples/modernized/src/BookCatalog.Web/Program.cs). The template sets `InitializeDatabase` to `false` in Azure.
+檢查[參考啟動把關邏輯](../examples/modernized/src/BookCatalog.Web/Program.cs)。範本在 Azure 中將 `InitializeDatabase` 設定為 `false`。
 
-The restricted runtime identity must not create schema. The approved administrator performs that step separately.
+受限的執行階段身分識別不得建立結構描述。該步驟由已核准的系統管理員另外執行。
 
-Rebuild and run locally as in Chapter 06. Add a book, edit it, restart the app, and confirm the saved edit remains.
+如第 06 章所述在本機重新建置並執行。新增一本書、編輯它、重新啟動應用程式，並確認已儲存的編輯仍然存在。
 
-Save reviewed application changes yourself. Ask the agent to reconcile plan progress with those actual checks.
+請自行儲存已審閱的應用程式變更。請代理程式依那些實際檢查結果來調和規劃進度。
 
-## Produce a schema from your application
+## 從你的應用程式產生結構描述
 
-An EF Core design-time factory supplies database options when tooling inspects the model. It lets you generate SQL without connecting to Azure.
+EF Core 設計階段 factory 會在工具檢查模型時提供資料庫選項。它讓你能在不連線到 Azure 的情況下產生 SQL。
 
-Review the factory the agent added against [the reference factory](../examples/modernized/src/BookCatalog.Web/Models/DesignDbContextFactory.cs).
+將代理程式新增的 factory 與[參考 factory](../examples/modernized/src/BookCatalog.Web/Models/DesignDbContextFactory.cs)對照檢閱。
 
-Match the context type and namespace to your app. Match `Microsoft.EntityFrameworkCore.Design` to its other EF Core package versions.
+使 context 類型與命名空間與你的應用程式一致。使 `Microsoft.EntityFrameworkCore.Design` 與其其他 EF Core 套件版本一致。
 
-From the repository root:
+從儲存庫根目錄執行：
 
 ```powershell
 dotnet tool restore
@@ -147,27 +147,27 @@ dotnet ef dbcontext script --project $project --output .azure-lab\schema.sql
 if ($LASTEXITCODE -ne 0) { throw "Schema generation failed." }
 ```
 
-Inspect `.azure-lab\schema.sql` with the agent before applying it. It must create the expected `Books` shape and retain the seed base.
+套用前，請與代理程式一起檢查 `.azure-lab\schema.sql`。它必須建立預期的 `Books` 結構，並保留種子資料基礎。
 
-Compare the generated `Books` columns with your EF Core `Book` model. Check required fields, string lengths, and the primary key.
+將產生的 `Books` 欄位與你的 EF Core `Book` 模型比較。檢查必要欄位、字串長度與主鍵。
 
-Check that the SQL includes the reviewed seed inserts. A runtime-only seed method isn't included by `dotnet ef dbcontext script`.
+檢查 SQL 是否包含已審閱的種子資料 insert。僅在執行階段執行的種子方法不會被 `dotnet ef dbcontext script` 包含。
 
-If inserts are missing, ask the agent to include fixed model seed data, then regenerate and review the SQL before proceeding.
+若缺少 insert，請代理程式加入固定的模型種子資料，然後重新產生並檢閱 SQL，再繼續進行。
 
-Review existing runtime seeding too. Local restarts mustn't duplicate seed records or replace existing stored values.
+也要檢閱既有的執行階段種子植入。本機重新啟動不得重複植入種子紀錄，或取代既有的已儲存值。
 
-Don't enable cloud startup initialization to compensate. The runtime identity won't have schema-change permissions.
+不要啟用雲端啟動初始化來補償。執行階段身分識別不會有變更結構描述的權限。
 
-The cloud lab starts with demo seed data. It doesn't need records from the legacy app.
+雲端實驗以示範種子資料開始。它不需要來自既有應用程式的紀錄。
 
-## Review the infrastructure
+## 檢閱基礎結構
 
-Open [the supplied Bicep template](../examples/azure/main.bicep) and [helper guide](../examples/azure/README.md).
+開啟[所提供的 Bicep 範本](../examples/azure/main.bicep)與[輔助程式指南](../examples/azure/README.md)。
 
-Bicep describes the Azure resources and their configuration. The supplied template bounds this lab and defines the outputs its helpers accept.
+Bicep 描述 Azure 資源及其設定。所提供的範本界定本實驗的範圍，並定義其輔助程式接受的輸出。
 
-In Copilot Chat, ask the modernization agent:
+在 Copilot Chat 中，請現代化代理程式（提示詞保留英文）：
 
 ```text
 @Modernize Compare our cloud plan and proposed changes with examples\azure\main.bicep.
@@ -176,38 +176,38 @@ Explain the cost and public-access boundaries.
 Do not replace the reviewed template or deploy anything yet.
 ```
 
-The template creates App Service, Azure SQL, Key Vault, and a user-assigned identity. SQL uses Microsoft Entra authentication without a SQL administrator password.
+範本會建立 App Service、Azure SQL、Key Vault 與使用者指派身分識別。SQL 使用 Microsoft Entra 驗證，沒有 SQL 系統管理員密碼。
 
-> The SQL firewall allows Azure-service traffic for this lab. That rule is broader than an application-specific network rule.
+> SQL 防火牆允許本實驗的 Azure 服務流量。該規則比應用程式專屬的網路規則更寬鬆。
 >
-> Public endpoints, sample data, and limited permissions do not make this design production ready. Production needs its own access and networking review.
+> 公開端點、範例資料與受限權限並不會使此設計達到可上正式環境的程度。正式環境需要其自身的存取與網路檢閱。
 
-Compile the template locally:
+在本機編譯範本：
 
 ```powershell
 az bicep build --file examples\azure\main.bicep --outfile .azure-lab\main.json
 if ($LASTEXITCODE -ne 0) { throw "Bicep compilation failed." }
 ```
 
-Compilation checks syntax and types. It does not establish quota, permissions, identity propagation, or live deployment success.
+編譯會檢查語法與類型。它並不能確立配額、權限、身分識別傳播，或實際部署成功。
 
 <div class="activity">
 
-### Your review: what can each identity do?
+### 你的檢閱：每個身分識別能做什麼？
 
-Find the two Key Vault role assignments. Identify the runtime identity and your administrator identity.
+找出兩個 Key Vault 角色指派。辨識執行階段身分識別與你的系統管理員身分識別。
 
-Explain why the runtime needs secret reads but not secret writes. Inspect the SQL helper's table permissions.
+說明為什麼執行階段需要讀取祕密、但不需要寫入祕密。檢查 SQL 輔助程式的資料表權限。
 
-Explain why schema preparation uses your approved administrator identity instead.
+說明為什麼結構描述準備改用你已核准的系統管理員身分識別。
 
 </div>
 
-## Provision the dedicated lab
+## 佈建專用實驗
 
-> The following commands create resources. Recheck subscription, region, budget, and scope approval before running them.
+> 以下指令會建立資源。執行前請重新檢查訂閱、區域、預算與範圍核准。
 
-Replace the region placeholder. Create a unique dedicated group:
+取代區域佔位符。建立一個唯一的專用群組：
 
 ```powershell
 $location = "<approved-region>"
@@ -219,9 +219,9 @@ az group create --name $group --location $location --tags workshop=dotnet-modern
 if ($LASTEXITCODE -ne 0) { throw "Resource group creation failed." }
 ```
 
-Record the group name immediately. You need it for cleanup even if deployment fails before producing outputs.
+立即記錄群組名稱。即使部署在產生輸出前失敗，你清理時也需要它。
 
-Check proposed resource changes:
+檢查提議的資源變更：
 
 ```powershell
 az deployment group what-if --resource-group $group `
@@ -230,9 +230,9 @@ az deployment group what-if --resource-group $group `
 if ($LASTEXITCODE -ne 0) { throw "The what-if check failed." }
 ```
 
-What-if calls Azure. It does not create the proposed resources, but it also does not guarantee available capacity.
+What-if 會呼叫 Azure。它不會建立提議的資源，但也不保證有可用容量。
 
-Review the result against the plan. Then deploy the template:
+對照規劃檢閱結果。然後部署範本：
 
 ```powershell
 $result = az deployment group create --name bookcatalog --resource-group $group `
@@ -244,19 +244,19 @@ $result | Out-File .azure-lab\outputs.json -Encoding utf8 -ErrorAction Stop
 $outputs = $result | ConvertFrom-Json -ErrorAction Stop
 ```
 
-Inspect the outputs. Confirm the exact group, subscription, SQL server, `BookCatalogLab` database, application, vault, and identity.
+檢查輸出。確認精確的群組、訂閱、SQL 伺服器、`BookCatalogLab` 資料庫、應用程式、vault 與身分識別。
 
-Do not change region or tier without reviewing cost and resource placement again. No particular quota failure is an expected lesson step.
+未重新檢閱成本與資源放置前，不要變更區域或層級。沒有任何特定的配額失敗是預期的課程步驟。
 
-## Apply the schema and application permissions
+## 套用結構描述與應用程式權限
 
-The supplied Node helper prepares an empty database using your reviewed schema and seed SQL. It grants runtime permissions but doesn't copy local records.
+所提供的 Node 輔助程式使用你已檢閱的結構描述與種子 SQL 來準備一個空資料庫。它授予執行階段權限，但不複製本機紀錄。
 
-Check helper dependencies with `npm ls --depth=0`. If required dependencies are missing, run `npm ci` from the repository root.
+以 `npm ls --depth=0` 檢查輔助程式相依性。若缺少必要的相依性，從儲存庫根目錄執行 `npm ci`。
 
-Stop if dependency installation fails. Do not continue with an incomplete helper environment.
+若相依性安裝失敗，請停止。不要以不完整的輔助程式環境繼續。
 
-Set `$clientIp` to your current public IPv4 address from approved network tools. Never use `0.0.0.0` as the client rule.
+將 `$clientIp` 設定為你從已核准網路工具取得的目前公開 IPv4 位址。切勿使用 `0.0.0.0` 作為用戶端規則。
 
 ```powershell
 $clientIp = "<your-public-ipv4>"
@@ -264,25 +264,25 @@ node examples\azure\lab.mjs bootstrap .azure-lab\outputs.json $clientIp .azure-l
 if ($LASTEXITCODE -ne 0) { throw "Database preparation failed. Inspect the helper error." }
 ```
 
-The helper uses your Azure CLI administrator identity. It opens a temporary firewall rule for exactly that IPv4 address and removes it afterward.
+輔助程式使用你的 Azure CLI 系統管理員身分識別。它為該精確的 IPv4 位址開啟一條暫時防火牆規則，之後再將其移除。
 
-It applies the schema transactionally and records its fingerprint. An exact retry accepts that schema. An unrelated existing database or changed fingerprint is refused.
+它以交易方式套用結構描述，並記錄其指紋（fingerprint）。精確的重試會接受該結構描述。無關的既有資料庫或已變更的指紋會被拒絕。
 
-The runtime identity receives `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on `dbo.Books`, not schema-change permissions.
+執行階段身分識別在 `dbo.Books` 上取得 `SELECT`、`INSERT`、`UPDATE` 與 `DELETE`，而非變更結構描述的權限。
 
-The helper stores `ConnectionStrings--BookCatalogContext` in Key Vault. The configuration provider maps `--` to `:`.
+輔助程式將 `ConnectionStrings--BookCatalogContext` 儲存在 Key Vault 中。設定提供者會將 `--` 對應為 `:`。
 
-If roles or identity changes are not yet available, inspect the error before retrying. A fixed wait is not proof that access is ready.
+若角色或身分識別變更尚未可用，重試前請先檢查錯誤。固定等待並不能證明存取已就緒。
 
-If firewall cleanup fails, remove only that run's named temporary rule. Do not remove another learner's rule.
+若防火牆清理失敗，僅移除該次執行所命名的暫時規則。不要移除其他學員的規則。
 
-Successful bootstrap reports that schema, runtime identity, and Key Vault configuration are ready. Continue with publishing.
+Bootstrap 成功時會回報結構描述、執行階段身分識別與 Key Vault 設定已就緒。繼續進行發佈。
 
-## Publish your learner application
+## 發佈你的學員應用程式
 
-Check that `$project` still points to `shared-legacy-app`, not `examples\modernized`.
+檢查 `$project` 是否仍指向 `shared-legacy-app`，而非 `examples\modernized`。
 
-If an earlier attempt left `.azure-lab\publish`, inspect it before reusing the directory. Remove only that attempt's old build output.
+若先前的嘗試留下了 `.azure-lab\publish`，重用該目錄前請先檢查它。僅移除該次嘗試的舊建置輸出。
 
 ```powershell
 dotnet publish $project -c Release -o .azure-lab\publish
@@ -293,46 +293,46 @@ az webapp deploy --subscription $outputs.subscriptionId.value --resource-group $
 if ($LASTEXITCODE -ne 0) { throw "Application deployment failed." }
 ```
 
-Open `$outputs.appUrl.value`. Confirm that the seeded catalog loads.
+開啟 `$outputs.appUrl.value`。確認已植入種子資料的目錄能載入。
 
-Create a **new disposable cloud book** with valid sample values and **Active** selected. Save its actual ID and details path.
+以有效的範例值建立一本**新的可拋棄雲端書籍**，並選取 **Active**。儲存其實際 ID 與詳細資料路徑。
 
-Edit that record and confirm the saved values. Check active filtering and title order.
+編輯該紀錄並確認已儲存的值。檢查 active 篩選與標題排序。
 
-Use the cloud URL for these requests.
+這些請求請使用雲端 URL。
 
-Restart the application before deleting that record:
+刪除該紀錄前，先重新啟動應用程式：
 
 ```powershell
 az webapp restart --subscription $outputs.subscriptionId.value --resource-group $group --name $outputs.appName.value
 if ($LASTEXITCODE -ne 0) { throw "Application restart failed." }
 ```
 
-Check the disposable book's saved values after restart.
+重新啟動後，檢查可拋棄書籍的已儲存值。
 
-Clear **Active**, save, and confirm it leaves the list while its details route still works. Restore **Active** and check title order.
+清除 **Active**、儲存，並確認它離開清單，而其詳細資料路由仍可運作。還原 **Active** 並檢查標題排序。
 
-If you want deeper validation, use the [optional advanced checks](../docs/advanced-checks.md) against the cloud app.
+若你想進行更深入的驗證，請對雲端應用程式使用[選用的進階檢查](../docs/advanced-checks.md)。
 
-Keep the disposable record until any optional timestamp check below is finished. Otherwise, skip to [finish the app checks](#finish-the-app-checks).
+保留可拋棄紀錄，直到下方任何選用的時間戳記檢查完成為止。否則，跳至[完成應用程式檢查](#完成應用程式檢查)。
 
-HTTP 200 alone doesn't establish database writes or persistence. Confirm the edited values through the app after restart.
+僅有 HTTP 200 並不能確立資料庫寫入或持久化。重新啟動後，請透過應用程式確認已編輯的值。
 
-For a startup failure, inspect App Service logs. Check identity binding, vault role, secret name, SQL user, and schema separately.
+若啟動失敗，檢查 App Service 記錄。分別檢查身分識別繫結、vault 角色、祕密名稱、SQL 使用者與結構描述。
 
-Do not grant broad runtime permissions to hide an administrator setup error.
+不要授予寬鬆的執行階段權限來掩蓋系統管理員設定錯誤。
 
-### Verify stored values after restart
+### 重新啟動後驗證已儲存的值
 
-**Optional advanced check.** This checks the disposable book's stored creation time. It doesn't require a snapshot.
+**選用的進階檢查。** 這會檢查可拋棄書籍已儲存的建立時間。它不需要快照。
 
-Reopen only the narrow client rule for this check. The client needs approved outbound TCP port 1433.
+僅為此檢查重新開啟狹窄的用戶端規則。用戶端需要已核准的對外 TCP 連接埠 1433。
 
-The pause in this block keeps client access open for SQL Server Object Explorer. Connect to `$outputs.sqlServerFqdn.value` with the approved administrator.
+此區塊中的暫停會讓用戶端存取保持開啟，以供 SQL Server Object Explorer 使用。以已核准的系統管理員連線到 `$outputs.sqlServerFqdn.value`。
 
-Select `BookCatalogLab`. Use the [read-only creation-time query](../docs/advanced-checks.md#check-stored-creation-time) with your cloud disposable ID.
+選取 `BookCatalogLab`。以你的雲端可拋棄 ID 使用[唯讀建立時間查詢](../docs/advanced-checks.md#檢查儲存的建立時間)。
 
-Record its stored `CreatedDate`, edit that record through the website, and query again. After comparing the values, return to PowerShell and press Enter.
+記錄其已儲存的 `CreatedDate`，透過網站編輯該紀錄，然後再次查詢。比較值後，回到 PowerShell 並按 Enter。
 
 ```powershell
 $verifyRule = "workshop-verify-$([guid]::NewGuid().ToString('N'))"
@@ -348,41 +348,41 @@ finally {
 }
 ```
 
-A date-only details page doesn't establish timestamp preservation. Compare the actual stored values and keep an unrun check distinct from a pass.
+僅顯示日期的詳細資料頁面並不能確立時間戳記被保留。請比較實際已儲存的值，並將未執行的檢查與通過區分開來。
 
-### Finish the app checks
+### 完成應用程式檢查
 
-Delete the disposable book through the website. Confirm its details route returns HTTP 404.
+透過網站刪除可拋棄書籍。確認其詳細資料路由回傳 HTTP 404。
 
-Ask the agent to reconcile the cloud plan's progress with your observations and unresolved failures. Optional checks you skipped aren't passing results.
+請代理程式依你的觀察與未解決的失敗來調和雲端計畫的進度。你略過的選用檢查不是通過的結果。
 
-If deployment must be rolled back, follow the reviewed recovery boundary. Restoring application code does not restore database state.
+若部署必須回復（rollback），請遵循已審閱的復原界限。還原應用程式程式碼並不會還原資料庫狀態。
 
-## Delete the dedicated lab group
+## 刪除專用實驗群組
 
-> Cleanup deletes every resource in the named group. Inspect `.azure-lab\outputs.json` and confirm ownership before authorizing it.
+> 清理會刪除具名群組中的每個資源。授權前，請檢查 `.azure-lab\outputs.json` 並確認擁有權。
 
-From the repository root:
+從儲存庫根目錄執行：
 
 ```powershell
 node examples\azure\lab.mjs cleanup .azure-lab\outputs.json --confirm-delete
 if ($LASTEXITCODE -ne 0) { throw "Cleanup is not complete." }
 ```
 
-The helper checks the subscription and workshop tag. It waits for deletion and confirms that the exact group no longer exists.
+輔助程式會檢查訂閱與 workshop 標籤。它會等待刪除，並確認該精確群組已不存在。
 
-Key Vault can retain recoverable metadata. Do not purge it for this exercise.
+Key Vault 可能保留可復原的中繼資料。本練習請勿將其清除（purge）。
 
-If deployment failed before producing outputs, use your recorded `$group` and the Azure portal. Delete only that dedicated group after inspecting its contents and ownership.
+若部署在產生輸出前失敗，請使用你記錄的 `$group` 與 Azure 入口網站。檢查其內容與擁有權後，僅刪除該專用群組。
 
-Cloud cleanup removes the dedicated Azure group. It doesn't operate on local files or databases.
+雲端清理會移除專用的 Azure 群組。它不會操作本機檔案或資料庫。
 
-Record cleanup as passed only after confirming resource-group removal. Record failed or unrun application checks separately.
+僅在確認資源群組已移除後，才將清理記錄為通過。失敗或未執行的應用程式檢查請另外記錄。
 
 <a id="copy-the-same-selected-records"></a>
 <a id="verify-original-records-after-restart"></a>
-## Standalone data-transfer reference
+## 獨立的資料傳輸參考
 
-For a separate import exercise, use [data transfer](../docs/data-transfer.md#optional-azure-copy). Import and snapshot verification aren't part of this deployment procedure.
+如需獨立的匯入練習，請使用[資料傳輸](../docs/data-transfer.md#選修-azure-複製)。匯入與快照驗證不屬於本部署程序的一部分。
 
-**[Return to Azure planning](README.md)** · **[Course overview](../README.md)**
+**[回到 Azure 規劃](README.md)** · **[課程總覽](../README.md)**

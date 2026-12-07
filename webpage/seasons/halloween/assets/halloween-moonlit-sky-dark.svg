@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" role="img" aria-labelledby="title" data-scene="moonlit-sky" data-theme="dark">
-    <title id="title">Moonlit sky</title>
+    <title id="title">月光下的天空</title>
     <defs>
       <clipPath id="scene"><path d="M24 616V287a336 263 0 0 1 672 0v329Z"/></clipPath>
       <pattern id="engraving" width="9" height="9" patternUnits="userSpaceOnUse"><path d="m0 9 9-9" stroke="#e7d19e" stroke-width=".6" opacity=".11"/></pattern>

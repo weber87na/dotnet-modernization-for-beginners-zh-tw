@@ -1,19 +1,19 @@
 <a id="workshop-website"></a>
-# Course website
+# 課程網站
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=webpage%2FREADME.md) for the best reading experience and navigation.
+> **偏好網頁體驗？** [在課程網站開啟此頁](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=webpage%2FREADME.md)，以獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-The reader uses the course READMEs as its source. Edit those files instead of generated HTML.
-Repository-only notes can use `<!-- repo-only:start -->` and `<!-- repo-only:end -->`. The build removes the marked content from the website while keeping it visible in repository Markdown.
+閱讀器以課程的 README 作為來源。請編輯那些檔案，而不是產生的 HTML。
+僅限儲存庫的備註可使用 `<!-- repo-only:start -->` 與 `<!-- repo-only:end -->`。建置會從網站移除標記的內容，同時保留其在儲存庫 Markdown 中的可見性。
 
-## Build and preview
+## 建置與預覽
 
-Use Node 24 or later, npm, and Python 3.9 or later. CI uses Node 24. Keep a compatible installed runtime.
+使用 Node 24 或更新版本、npm 與 Python 3.9 或更新版本。CI 使用 Node 24。請保留相容的已安裝執行階段。
 
-From the repository root, check the tools:
+從儲存庫根目錄檢查工具：
 
 ```powershell
 node --version
@@ -27,11 +27,11 @@ npm --version
 python3 --version
 ```
 
-Install missing tools from [Node.js](https://nodejs.org/) or [Python](https://www.python.org/downloads/).
-On Windows, include the Python launcher (`py`) when installing Python.
-A Windows Store alias alone is not a working Python installation.
+從 [Node.js](https://nodejs.org/) 或 [Python](https://www.python.org/downloads/) 安裝缺少的工具。
+在 Windows 上，安裝 Python 時請包含 Python 啟動器（`py`）。
+僅有 Windows Store 別名並不代表 Python 已正確安裝。
 
-Restore dependencies for a clean clone, then preview:
+為乾淨的複製還原相依性，然後預覽：
 
 ```powershell
 npm ci
@@ -43,177 +43,177 @@ npm ci
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. Stop the preview with Ctrl+C.
-After editing a lesson, stop and restart `npm run preview` to rebuild the site.
-The preview server doesn't watch source files.
+開啟 `http://127.0.0.1:4173/`。以 Ctrl+C 停止預覽。
+編輯課程後，停止並重新啟動 `npm run preview` 以重新建置網站。
+預覽伺服器不會監視來源檔案。
 
-Preview builds `_site` before it starts the local server. The build refuses to replace an existing directory without its build marker.
-On Windows, it briefly retries a busy output-directory rename and reports each retry.
-If the error persists, close the preview and retry the build. A persistent error still fails the build.
+預覽會先建置 `_site`，再啟動本機伺服器。建置拒絕在沒有其建置標記的情況下取代既有目錄。
+在 Windows 上，它會短暫重試忙碌中的輸出目錄重新命名，並回報每次重試。
+若錯誤持續，請關閉預覽並重試建置。持續存在的錯誤仍會使建置失敗。
 
-The build includes local fonts, scripts, illustrations, and reference downloads.
-The reader doesn't load these files from a content delivery network (CDN).
+建置包含本機字型、指令碼、插圖與參考下載內容。
+閱讀器不會從內容傳遞網路（CDN）載入這些檔案。
 
-Both the build and `npm run test:language` use `tools/python.mjs`.
-On Windows, it checks `py -3`, then `python`, then `python3`.
-Other platforms check `python3`, then `python`.
-It selects a working Python 3.9+ interpreter before running the script.
-A script error stops the command. The launcher does not retry the script with another interpreter.
+建置與 `npm run test:language` 都使用 `tools/python.mjs`。
+在 Windows 上，它依序檢查 `py -3`、`python`、`python3`。
+其他平台依序檢查 `python3`、`python`。
+它會在執行指令碼前選取可運作的 Python 3.9+ 直譯器。
+指令碼錯誤會停止該指令。啟動器不會改用另一個直譯器重試該指令碼。
 
-## Source ownership
+## 來源歸屬
 
-| File | Responsibility |
+| 檔案 | 職責 |
 | --- | --- |
-| `index.html` | Shared page shell and Microsoft Clarity tracking script |
-| `scripts/chapters.js` | Chapter order, stable identifiers, and reference routes |
-| `scripts/reader.js` | Markdown, links, themed illustrations, and code copy |
-| `scripts/illustrations.js` | Illustration locations, captions, and text descriptions |
-| `scripts/state.js` | Exercise revisions, completion history, and old reading marks |
-| `scripts/ui.js` | Navigation, outline, drawers, and theme |
-| `seasons/seasons.js` | Active season, calendar windows, and the `?season=` preview |
-| `seasons/<id>/` | One seasonal look: palettes, stylesheet, art, and copy |
-| `scripts/eras.js` | Applies the active season's era palette and art |
-| `tools/build.mjs` | Curated content and local dependency assets |
-| `tools/public-content.mjs` | Public source allowlist for tracked and new files |
-| `tools/illustration-art.mjs` | Classic vector compositions using the page palettes |
-| `tools/render-illustrations.mjs` | Reproducible light and dark SVG images |
-| `../docs/illustrations/` | Generated image files used by the READMEs and website |
+| `index.html` | 共用頁面外殼與 Microsoft Clarity 追蹤指令碼 |
+| `scripts/chapters.js` | 章節順序、穩定識別字與參考路由 |
+| `scripts/reader.js` | Markdown、連結、主題插圖與程式碼複製 |
+| `scripts/illustrations.js` | 插圖位置、圖說與文字說明 |
+| `scripts/state.js` | 練習修訂、完成歷程與舊閱讀標記 |
+| `scripts/ui.js` | 導覽、大綱、抽屜與主題 |
+| `seasons/seasons.js` | 目前啟用的主題包、日曆期間與 `?season=` 預覽 |
+| `seasons/<id>/` | 一種季節外觀：色票、樣式表、美術與文案 |
+| `scripts/eras.js` | 套用目前主題包的年代色票與美術 |
+| `tools/build.mjs` | 精選內容與本機相依性資產 |
+| `tools/public-content.mjs` | 已追蹤與新檔案的公開來源允許清單 |
+| `tools/illustration-art.mjs` | 使用頁面色票的經典向量構圖 |
+| `tools/render-illustrations.mjs` | 可重現的淺色與深色 SVG 圖片 |
+| `../docs/illustrations/` | README 與網站使用的產生的圖片檔案 |
 
-New reference documents belong in `scripts/chapters.js`. The build uses this shared list.
-The optional modernization reference guide helps people and coding agents use the lessons as source material.
-Its source is `docs/modernization-reference.md`. It doesn't add a required course step.
-The build copies the repository's `llms.txt` to the website root.
-Keep its links on the public GitHub Pages address and point them to plain Markdown under `content/`.
-The index doesn't require the JavaScript reader. It doesn't guarantee discovery by search engines or agents.
-Chapter folders use their course numbers, from `02-introduction` through `07-cloud`.
-The root `README.md` is Chapter 01. Setup is in `03-prerequisites`.
-Keep the chapter slugs unchanged: they identify existing website links and saved progress, not source folders.
-The reader accepts old reference paths and maps them to the renamed folders.
-The data-transfer lab, application checks, author-filter challenge, learner record, and deployment are optional reference routes.
-The previous BookCatalog sample run supplies example reports and screenshots for the continuing course app.
-Instructor preparation isn't a required step.
+新的參考文件應放在 `scripts/chapters.js`。建置使用這份共用清單。
+選用的現代化參考指南可協助人們與程式撰寫代理程式將課程用作來源素材。
+其來源為 `docs/modernization-reference.md`。它不會新增必修的課程步驟。
+建置會將儲存庫的 `llms.txt` 複製到網站根目錄。
+請讓其連結保持使用公開的 GitHub Pages 位址，並指向 `content/` 底下的純 Markdown。
+此索引不需要 JavaScript 閱讀器。它不保證搜尋引擎或代理程式能發現它。
+章節資料夾使用其課程編號，從 `02-introduction` 到 `07-cloud`。
+根目錄的 `README.md` 是第 01 章。設定位於 `03-prerequisites`。
+請保持章節 slug 不變：它們識別既有的網站連結與已儲存的進度，而非來源資料夾。
+閱讀器接受舊的參考路徑，並將其對應到已重新命名的資料夾。
+資料傳輸實驗、應用程式檢查、作者篩選挑戰、學員紀錄與部署都是選用的參考路由。
+先前的 BookCatalog 範例執行為延續的課程應用程式提供範例報告與螢幕擷取畫面。
+講師準備不是必修步驟。
 
-The download contains sample source, helper source, both application test projects, and their supporting scripts.
-The build combines tracked files with explicitly allowed new public files. It does not require staging or a commit.
-New helper `.cs` and `.csproj` files and declared reference documents are allowed before a commit.
-Add other public files to the allowlist deliberately. Do not broaden it to all untracked files.
-Local snapshots, databases, credentials, build outputs, and `.bookcatalog-lab` are excluded.
-Recorded examples use exact filenames, including their images. Never allowlist an entire scenario directory.
-The sample ZIP includes these curated files and images.
-Links to lessons outside the ZIP, including Setup, point to `microsoft/dotnet-modernization-for-beginners` instead.
+下載內容包含範例來源、輔助程式來源、兩個應用程式測試專案及其支援指令碼。
+建置將已追蹤檔案與明確允許的新公開檔案結合。它不需要暫存或提交。
+新的輔助程式 `.cs` 與 `.csproj` 檔案，以及已宣告的參考文件，在提交前即允許。
+請刻意地將其他公開檔案加入允許清單。不要將其擴大到所有未追蹤檔案。
+本機快照、資料庫、憑證、建置輸出與 `.bookcatalog-lab` 均排除在外。
+紀錄的範例使用確切的檔案名稱，包括其圖片。切勿將整個情境目錄加入允許清單。
+範例 ZIP 包含這些精選檔案與圖片。
+指向 ZIP 外課程的連結，包括設定，則改為指向 `microsoft/dotnet-modernization-for-beginners`。
 
-The Start page uses the retro-resort design. The chapter controls the visual era. Your saved light/dark choice remains separate.
+開始頁面使用復古度假村設計。章節控制視覺年代。你儲存的淺色／深色選擇保持獨立。
 
-## Visual eras
+## 視覺年代
 
-The full interface changes with each chapter. Light/dark mode remains a separate choice.
+整個介面隨每個章節改變。淺色／深色模式仍是獨立的選擇。
 
-| Page | Era | Main accents |
+| 頁面 | 年代 | 主要點綴 |
 | --- | --- | --- |
-| Start | 1960s | Resort-poster illustration and geometric sunbursts |
-| Meet the app and tools | 1970s | Broad curved stripes and warm layered panels |
-| Setup | Soundcheck interlude | Cream concert poster, plum lettering, orange and teal ribbons, starbursts, and tickets |
-| Assess the app | 1980s | Large angular shapes and bright geometric frames |
-| Choose the plan | 1990s | Beveled controls and desktop-style panels |
-| Upgrade and check | 2000s / 2010s | Glossy details and layered web-app surfaces |
-| Plan for Azure | 2020s | Sculptural shapes and quieter controls |
+| 從這裡開始 | 1960 年代 | 度假村海報插圖與幾何放射光芒 |
+| 認識應用程式與工具 | 1970 年代 | 寬闊的曲線條紋與溫暖的層疊面板 |
+| 做好準備 | 試音 | 奶油色演唱會海報、梅紫色字體、橘色與藍綠色緞帶、星芒與票券 |
+| 評估應用程式 | 1980 年代 | 大型稜角形狀與明亮的幾何邊框 |
+| 選擇計畫 | 1990 年代 | 斜面控制項與桌面風格面板 |
+| 升級與檢查 | 2000 年代／2010 年代 | 光澤細節與層疊的網頁應用程式表面 |
+| 規劃 Azure | 2020 年代 | 雕塑般的形狀與較低調的控制項 |
 
-`scripts/chapters.js` selects the era. The active season supplies its palettes, typography, and art.
-This table describes the classic season. Other seasons restyle the same eras.
+`scripts/chapters.js` 選取年代。目前啟用的主題包提供其色票、字體排印與美術。
+此表描述經典主題包。其他主題包會為相同年代重新設計風格。
 
-The reader sets `data-era` before it loads chapter content. `data-theme` retains the selected color mode.
-`data-season` names the active season. Seasons with named scenes also set `data-scene`.
+閱讀器在載入章節內容前設定 `data-era`。`data-theme` 保留選取的色彩模式。
+`data-season` 命名目前啟用的主題包。具有命名場景的主題包也會設定 `data-scene`。
 
-Most references use a quiet 2020s treatment.
-The overview's local **Samples and help** pages each use a theme tied to their purpose.
-The legacy quickstart has a workshop-manual theme with olive ink, brass accents, typewriter headings, and an illustrated parts cabinet.
-The instructor companion has a mission-briefing theme with navy and cyan, a planning-board illustration, and structured section markers.
-Each local Samples and help page has its own theme. None reuses a chapter theme.
-The previous BookCatalog sample run uses a 1950s test-flight-log theme: ivory, navy, orange accents, and an original illustrated logbook.
-Dated tabs link to the September 18 launch and September 21 assessment and upgrade attempt.
-The theme doesn't imply a completed upgrade. The page keeps its unfinished checks explicit.
-Its linked excerpts retain the quiet reference style.
-The completed BookCatalog reference uses a 2050s archive theme, with an illuminated book and circuit-style details.
-Its light and dark modes keep the instructions and code readable.
-The theme applies to the course page, not to the BookCatalog application's forms.
-References look the same on direct access and after chapter navigation.
-Setup doesn't move the existing eras to other chapters.
-Its expressive lettering stays in the header and artwork. Instructions and code use readable fonts.
-No page needs a visible decade badge.
+大多數參考資料使用低調的 2020 年代處理方式。
+總覽的本機 **範例與協助** 頁面各使用與其用途相關的主題。
+既有應用程式快速入門具有工作坊手冊主題，包含橄欖色墨水、黃銅點綴、打字機風格標題與插圖零件櫃。
+講師配套指南具有任務簡報主題，包含海軍藍與青色、規劃板插圖與結構化章節標記。
+每個本機「範例與協助」頁面都有自己的主題。沒有任何頁面重用章節主題。
+先前的 BookCatalog 範例執行使用 1950 年代試飛日誌主題：象牙色、海軍藍、橘色點綴與原創插圖日誌簿。
+帶日期的索引標籤連結到 9 月 18 日的推出，以及 9 月 21 日的評估與升級嘗試。
+此主題並不意味升級已完成。該頁面明確保留未完成的檢查。
+其連結的摘錄保留低調的參考資料風格。
+已完成的 BookCatalog 參考資料使用 2050 年代檔案館主題，包含發光的書本與電路風格細節。
+其淺色與深色模式讓指示與程式碼保持可讀。
+此主題適用於課程頁面，而非 BookCatalog 應用程式的表單。
+參考資料在直接存取與章節導覽後外觀相同。
+設定不會將既有年代移到其他章節。
+其富有表現力的字體保留在標頭與美術作品中。指示與程式碼使用易讀的字型。
+沒有任何頁面需要可見的年代徽章。
 
-## Seasonal looks
+## 季節主題外觀
 
-The classic eras are the default look. Optional season packs restyle every stop for a holiday or event, without changing lessons or saved progress. They turn on automatically in each visitor's local date window and return to classic afterward. Use `?season=<id>` to preview a pack.
+經典年代是預設外觀。選用的主題包會為節日或活動重新設計每個站點的風格，而不改變課程或已儲存的進度。它們會在每位訪客的本機日期期間內自動啟用，之後回到經典外觀。使用 `?season=<id>` 預覽主題包。
 
-The [seasonal looks guide](seasons/README.md) documents the schedule, previews, and pack contents. Follow the Thanksgiving floats in Pie Parade or tour the Christmas lights on Tinsel Lane. For New Year, Midnight Mixtape takes you to a party from a different decade in each chapter.
+[季節主題外觀指南](seasons/README.md) 記錄排程、預覽與主題包內容。跟隨 Pie Parade 中的感恩節花車，或遊覽 Tinsel Lane 上的耶誕燈飾。至於新年，Midnight Mixtape 會在每個章節帶你參加不同年代的派對。
 
-## Course illustrations
+## 課程插圖
 
-The course uses original illustrations instead of Mermaid diagrams. Each composition uses its chapter's palette and visual style.
+本課程使用原創插圖，而非 Mermaid 圖表。每個構圖都使用其章節的色票與視覺風格。
 
-The READMEs embed ordinary SVG images with descriptive alternative text. They work without website scripts.
-The website switches between light and dark image files when the reader changes the theme.
-Each image has a full-size link and an expandable text explanation. These remain useful on small screens.
+README 嵌入帶有描述性替代文字的一般 SVG 圖片。它們無需網站指令碼即可運作。
+當閱讀器變更主題時，網站會在淺色與深色圖片檔案之間切換。
+每張圖片都有全尺寸連結與可展開的文字說明。這些在小螢幕上仍很有用。
 
-Edit the artwork in `tools/illustration-art.mjs`. Edit captions and descriptions in `scripts/illustrations.js`.
-Edit the shared colors in `scripts/eras.js`. Do not edit the generated SVG files by hand.
+在 `tools/illustration-art.mjs` 中編輯美術作品。在 `scripts/illustrations.js` 中編輯圖說與說明。
+在 `scripts/eras.js` 中編輯共用色彩。不要手動編輯產生的 SVG 檔案。
 
-After changing artwork or palettes, regenerate the images from the repository root:
+變更美術作品或色票後，從儲存庫根目錄重新產生圖片：
 
 ```powershell
 npm run illustrations
 npm run build
 ```
 
-The generator also creates the classic soundcheck headers and each season's generated art.
-The build checks that the saved images match their source. It stops with regeneration instructions if an image is missing or outdated.
-Include both variants from `docs/illustrations/` when committing an artwork change.
-README wording changes need only a normal site build.
+產生器也會建立經典試音標頭與每個主題包產生的美術作品。
+建置會檢查已儲存的圖片是否與其來源相符。若圖片缺失或過時，它會停止並提供重新產生的指示。
+提交美術作品變更時，請包含 `docs/illustrations/` 中的兩個變體。
+README 文字變更只需要一般的網站建置。
 
-Only the declared image files enter the public content allowlist. Arbitrary files in `docs/illustrations/` are not published.
-The image generator does not need a browser or an image service. The browser tests still use Playwright.
+只有已宣告的圖片檔案會進入公開內容允許清單。`docs/illustrations/` 中的任意檔案不會發布。
+圖片產生器不需要瀏覽器或圖片服務。瀏覽器測試仍使用 Playwright。
 
-Keep technical labels, relationships, optional steps, and access boundaries accurate when changing a composition.
-Original era-inspired shapes do not require historical photographs or third-party logos.
+變更構圖時，請保持技術標籤、關係、選用步驟與存取界限準確。
+受年代啟發的原創形狀不需要歷史照片或第三方標誌。
 
-Keep code legible in every era. Do not add simulated CRT effects, flashing elements, or patterns behind paragraphs.
+讓程式碼在每個年代都清晰易讀。不要加入模擬 CRT 效果、閃爍元素，或段落後方的圖案。
 
-## Progress and privacy
+## 進度與隱私
 
-The reader stores progress in this browser.
+閱讀器將進度儲存在此瀏覽器中。
 
-The website also uses Microsoft Clarity for usage analytics. Its script loads from `www.clarity.ms` and sends usage data to Microsoft Clarity.
-The tracking code is in the shared `index.html` head, so it loads for every chapter and reference page.
+網站也使用 Microsoft Clarity 進行使用情況分析。其指令碼從 `www.clarity.ms` 載入，並將使用資料傳送給 Microsoft Clarity。
+追蹤程式碼位於共用的 `index.html` head 中，因此會為每個章節與參考頁面載入。
 
-Completion means the learner marked a step after following its instructions. It doesn't mean the website tested the application.
+完成表示學員在遵循指示後標記了該步驟。它並不表示網站已測試該應用程式。
 
-All seven numbered chapters count toward progress, including **Start here**.
-Each chapter has a **Mark step complete** button.
-Chapter 07 completion means an Azure assessment and migration plan.
+全部七個編號章節都計入進度，包括 **從這裡開始**。
+每個章節都有 **標記步驟完成** 按鈕。
+第 07 章完成表示已完成 Azure 評估與移轉計畫。
 
-Storage schema 3 uses the existing `dotnet-modernization-workshop:v2:<site-root-path>` key for continuity.
-Each completion records the chapter's `exerciseRevision` from `scripts/chapters.js`.
-Increase that revision when a new required action makes an earlier completion incompatible, not for a wording-only edit.
-Marks with unchanged revisions still count. Earlier revisions remain in `previousCompleted` as history.
-The existing lessons retain revision 2 completion.
-Start here uses revision 2 so older reading marks don't complete it automatically.
-Existing six-step progress keeps its completion marks. Start here remains incomplete until the learner marks it.
-Returning to Start here doesn't replace a saved resume destination.
-Without a saved destination, the Start link opens the first incomplete chapter.
-The demo rebuild removes data-preservation work. It doesn't add a new completion requirement.
-Making assessment edits optional also leaves earlier completions valid.
-Setup starts incomplete for learners who used the course before that chapter existed.
-Schema 2 marks still become revision 1 history. That migration is separate from the addition of Setup.
-The older `dotnet-modernization-course-progress` key contains reading marks only. The reader does not change that key.
+儲存結構描述 3 使用既有的 `dotnet-modernization-workshop:v2:<site-root-path>` 金鑰以保持連續性。
+每次完成都會記錄章節在 `scripts/chapters.js` 中的 `exerciseRevision`。
+當新的必要動作使先前的完成不相容時，請提高該修訂版號；僅文字編輯時不要提高。
+修訂版號未變更的標記仍計入。較早的修訂版號保留在 `previousCompleted` 中作為歷程。
+既有課程保留修訂版 2 的完成狀態。
+「從這裡開始」使用修訂版 2，因此較舊的閱讀標記不會自動完成它。
+既有的六步驟進度保留其完成標記。「從這裡開始」在學員標記它之前保持未完成。
+回到「從這裡開始」不會取代已儲存的繼續閱讀目的地。
+若沒有已儲存的目的地，「開始」連結會開啟第一個未完成的章節。
+示範重建移除了資料保留工作。它不會新增完成要求。
+將評估編輯改為選用，也會讓先前的完成保持有效。
+對於在該章節存在之前使用過本課程的學員，設定一開始為未完成。
+結構描述 2 的標記仍會成為修訂版 1 歷程。該移轉與新增設定是分開的。
+較舊的 `dotnet-modernization-course-progress` 金鑰僅包含閱讀標記。閱讀器不會變更該金鑰。
 
-Migration keeps the theme and a valid last chapter. Reference pages do not replace the resume destination.
-Reset removes this course's progress and history, but keeps the theme and unrelated browser data.
+移轉會保留主題與有效的最後章節。參考頁面不會取代繼續閱讀目的地。
+重設會移除本課程的進度與歷程，但保留主題與無關的瀏覽器資料。
 
-## Checks and publication
+## 檢查與發布
 
-Run the commands in [the validation guide](../docs/validation.md).
+執行[驗證指南](../docs/validation.md)中的指令。
 
-The Pages workflow builds this artifact on its existing triggers. Pull request checks do not publish the site.
-The deployment job runs only on `main`, including manual runs. Feature-branch validation cannot deploy.
+Pages 工作流程會依其既有觸發條件建置此成品。Pull request 檢查不會發布網站。
+部署作業僅在 `main` 上執行，包括手動執行。功能分支驗證無法部署。
 
-Keep chapter slugs and public anchors stable. Add an alias before changing a published section identifier.
+保持章節 slug 與公開錨點穩定。在變更已發布的區段識別字之前，先新增別名。

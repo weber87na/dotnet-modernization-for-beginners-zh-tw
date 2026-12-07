@@ -8,7 +8,7 @@ export let eras = classic.eras;
 
 export function useSeason(pack) {
   const missing = Object.keys(classic.eras).filter(id => !Object.hasOwn(pack.eras, id));
-  if (missing.length) throw new Error(`Season ${pack.id} is missing eras: ${missing.join(", ")}`);
+  if (missing.length) throw new Error(`季節主題 ${pack.id} 缺少以下年代：${missing.join(", ")}`);
   season = pack;
   eras = pack.eras;
 }
@@ -17,12 +17,12 @@ export const activeSeason = () => season;
 export const seasonAsset = (file, pack = season) => `seasons/${pack.id}/assets/${file}`;
 
 export function getEra(id, pack = season) {
-  if (!Object.hasOwn(pack.eras, id)) throw new Error(`Unknown visual era: ${id}`);
+  if (!Object.hasOwn(pack.eras, id)) throw new Error(`未知的視覺年代：${id}`);
   return pack.eras[id];
 }
 
 export function eraPalette(id, mode, pack = season) {
-  if (!["light", "dark"].includes(mode)) throw new Error(`Unknown color mode: ${mode}`);
+  if (!["light", "dark"].includes(mode)) throw new Error(`未知的色彩模式：${mode}`);
   const era = getEra(id, pack);
   const p = era[mode];
   return {

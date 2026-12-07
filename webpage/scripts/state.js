@@ -11,7 +11,7 @@ const fresh = () => ({
 export function createProgressStore(storage, key) {
   let state = fresh();
   let warning = "";
-  const storageWarning = "Your browser cannot save progress. Changes last for this visit only.";
+  const storageWarning = "你的瀏覽器無法儲存進度。變更僅保留在本次造訪期間。";
   function save() {
     try { storage.setItem(key, JSON.stringify(state)); } catch { warning = storageWarning; }
   }
@@ -22,7 +22,7 @@ export function createProgressStore(storage, key) {
       state.theme = saved?.theme === "dark" ? "dark" : "light";
       state.lastVisited = lessonIds.includes(saved?.lastVisited) ? saved.lastVisited : "";
       if (![2, 3].includes(saved?.version) || !Array.isArray(saved.completed)
-          || !Array.isArray(saved.previousReading)) throw new Error("Invalid progress fields.");
+          || !Array.isArray(saved.previousReading)) throw new Error("進度欄位無效。");
       state.previousReading = validIds(saved.previousReading);
       const archive = (slug, revision) => {
         if (!lessonIds.includes(slug) || !Number.isInteger(revision) || revision < 1) return;
@@ -45,19 +45,19 @@ export function createProgressStore(storage, key) {
       const legacy = storage.getItem("dotnet-modernization-course-progress");
       if (legacy) {
         const reading = JSON.parse(legacy);
-        if (!Array.isArray(reading)) throw new Error("Invalid previous reading marks.");
+        if (!Array.isArray(reading)) throw new Error("先前的閱讀標記無效。");
         state.previousReading = validIds(reading);
       }
       save();
     }
   } catch {
-    warning = "Your browser could not read saved progress. Changes last for this visit unless saving succeeds.";
+    warning = "你的瀏覽器無法讀取已儲存的進度。除非儲存成功，否則變更僅保留在本次造訪期間。";
   }
   return {
     get value() { return structuredClone(state); },
     get warning() { return warning; },
     toggle(slug) {
-      if (!lessonIds.includes(slug)) throw new Error("Unknown chapter.");
+      if (!lessonIds.includes(slug)) throw new Error("未知的章節。");
       state.completed = state.completed.includes(slug)
         ? state.completed.filter(value => value !== slug) : [...state.completed, slug];
       if (state.completed.includes(slug)) state.completionRevisions[slug] = revisionFor(slug);
@@ -71,7 +71,7 @@ export function createProgressStore(storage, key) {
       save();
     },
     theme(value) {
-      if (!["light", "dark"].includes(value)) throw new Error("Unknown theme.");
+      if (!["light", "dark"].includes(value)) throw new Error("未知的主題。");
       state.theme = value;
       save();
     },

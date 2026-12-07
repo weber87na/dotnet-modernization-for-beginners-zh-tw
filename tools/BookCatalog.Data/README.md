@@ -1,121 +1,121 @@
-# Copy selected BookCatalog records
+# 複製選定的 BookCatalog 紀錄
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=tools%2FBookCatalog.Data%2FREADME.md) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？**[在課程網站上開啟此頁](https://microsoft.github.io/dotnet-modernization-for-beginners/#/reference?path=tools%2FBookCatalog.Data%2FREADME.md)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-This .NET 10 console helper copies a small, explicit set of book records.
-It is not part of the learner's BookCatalog solution.
-Do not include it in the agent's application upgrade scope.
+這個 .NET 10 主控台輔助工具會複製一組小而明確的書籍記錄。
+它不屬於學員的 BookCatalog 方案。
+請勿將它納入代理程式的應用程式升級範圍。
 
-Inspect the selected IDs and destination before you apply a copy.
-The helper does not create a database, apply a schema, or fix a conflict.
-This exercise is not a production backup, migration, or cutover procedure.
+套用複製前，請先檢查選定的 ID 與目的地。
+此輔助工具不會建立資料庫、套用結構描述，也不會修正衝突。
+本練習不是正式環境的備份、移轉或切換程序。
 
-This is a standalone, opt-in helper. The core course and Azure deployment rebuild demo data through EF Core instead.
+這是一個獨立、需主動選用的輔助工具。核心課程與 Azure 部署改為透過 EF Core 重建示範資料。
 
-For the complete exercise, follow the [data-transfer reference](../../docs/data-transfer.md).
+完整的練習步驟，請參閱[資料傳輸參考](../../docs/data-transfer.md)。
 
-The exercise creates its own untouched legacy source clone under `.bookcatalog-lab\legacy-source`.
+本練習會在 `.bookcatalog-lab\legacy-source` 下建立自己未經更動的既有來源複本。
 
-It doesn't depend on your learner copy retaining its legacy configuration or records. Don't add export as an upgrade prerequisite.
+它不依賴學員複本保留其既有設定或記錄。請勿把匯出加入升級的先決條件。
 
-## What each command does
+## 每個指令的作用
 
-| Command | Result | Database changes |
+| 指令 | 結果 | 資料庫變更 |
 | --- | --- | --- |
-| `export` | Writes a new, versioned JSON snapshot of the selected source rows. | None. |
-| `import` | Reports missing, matching, and conflicting destination rows. This is the default preview. | None. |
-| `import --apply` | Inserts missing rows with their original IDs. Verifies the selected set before commit. | One transaction. No updates or deletes. |
-| `verify` | Compares every selected ID and stored field with the snapshot. | None. |
+| `export` | 寫入一份新的、具版本資訊的 JSON 快照，內容為選定的來源資料列。 | 無。 |
+| `import` | 回報目的地缺少、相符與衝突的資料列。這是預設的預覽模式。 | 無。 |
+| `import --apply` | 以原始 ID 插入缺少的資料列。提交前會驗證選定的集合。 | 一個交易。不更新也不刪除。 |
+| `verify` | 將每個選定的 ID 與儲存的欄位和快照比對。 | 無。 |
 
-Matching rows are reported as already present. A repeated apply inserts nothing.
-A conflicting ID stops the entire copy.
-A failed insert or exact comparison rolls back the transaction.
-The helper never deletes, recreates, detaches, overwrites, or repairs a database.
-It never replaces an existing snapshot or configuration file.
+相符的資料列會回報為已存在。重複套用不會插入任何資料。
+衝突的 ID 會中止整個複製作業。
+插入失敗或精確比對失敗會回復交易。
+此輔助工具絕不會刪除、重新建立、分離、覆寫或修復資料庫。
+它也絕不會取代既有的快照或設定檔。
 
-An exit code of `0` means that the requested operation passed.
-An exit code of `1` means a validation, file, connection, authentication, or SQL failure.
-Preview also fails if an existing ID conflicts.
-Verification fails if any selected row is missing or different.
-Unexpected runtime faults also terminate unsuccessfully.
-They are not reported as a successful copy.
-After a connection failure during apply, run `verify` before retrying.
-A lost commit response can leave the client unable to confirm a completed commit.
+結束代碼為 `0`，表示要求的操作已通過。
+結束代碼為 `1`，表示驗證、檔案、連線、驗證身分或 SQL 失敗。
+若既有的 ID 發生衝突，預覽也會失敗。
+若任何選定的資料列缺少或不同，驗證會失敗。
+未預期的執行階段錯誤也會以失敗結束。
+它們不會被回報為複製成功。
+套用期間發生連線失敗後，重試前請先執行 `verify`。
+若提交回應遺失，用戶端可能無法確認已完成的提交。
 
-## Prerequisites and limits
+## 先決條件與限制
 
-For the local exercise:
+本機練習需要：
 
-- Use Windows, PowerShell, a stable .NET SDK 10 or later, and SQL Server LocalDB.
-- Start the standalone source from `.bookcatalog-lab\legacy-source\shared-legacy-app\BookCatalog.sln`. Its database must already be attached.
-- Before import, run the completed reference to create its EF Core schema and seeds.
-- Confirm the destination uses Windows integrated security and `BookCatalogModernizedLab`.
-- Run commands from the repository root.
-- Use the actual IDs selected in the optional lab. Do not infer IDs from book titles.
-- Close the apps before the copy so that their initializers and users do not change the data.
+- 使用 Windows、PowerShell、穩定的 .NET SDK 10 或更新版本，以及 SQL Server LocalDB。
+- 從 `.bookcatalog-lab\legacy-source\shared-legacy-app\BookCatalog.sln` 啟動獨立來源。其資料庫必須已附加。
+- 匯入前，執行已完成的參考範例，以建立其 EF Core 結構描述與種子資料。
+- 確認目的地使用 Windows 整合式安全性與 `BookCatalogModernizedLab`。
+- 從儲存庫根目錄執行指令。
+- 使用選用實驗中實際選定的 ID。請勿從書名推斷 ID。
+- 複製前關閉應用程式，以免其初始化程式與使用者變更資料。
 
-NuGet dependencies restore through `dotnet run` or `dotnet test`.
-A separate NuGet CLI, Node.js, and Python are not required by this helper.
-Local operations do not run Azure CLI or acquire Azure credentials.
+NuGet 相依性會透過 `dotnet run` 或 `dotnet test` 還原。
+此輔助工具不需要另外的 NuGet CLI、Node.js 與 Python。
+本機操作不會執行 Azure CLI，也不會取得 Azure 認證。
 
-The helper still targets .NET 10. A later SDK doesn't replace its required .NET 10 runtime.
+此輔助工具仍以 .NET 10 為目標。更新的 SDK 不會取代它所需的 .NET 10 執行階段。
 
-Run `dotnet --list-runtimes` and look for `Microsoft.NETCore.App 10.0.x`. If it's missing, add the .NET 10 runtime through the [setup instructions](../../03-prerequisites/README.md#check-before-installing).
+執行 `dotnet --list-runtimes`，並尋找 `Microsoft.NETCore.App 10.0.x`。若缺少，請透過[安裝設定說明](../../03-prerequisites/README.md#安裝前先檢查)加入 .NET 10 執行階段。
 
-The helper reads the named configuration file only.
-It does not merge `appsettings.Development.json`, environment variables, or user secrets.
-Ensure that the file identifies the same database your application actually uses.
+此輔助工具只讀取指定的設定檔。
+它不會合併 `appsettings.Development.json`、環境變數或使用者祕密。
+請確保該檔案指出的是你的應用程式實際使用的同一個資料庫。
 
-Keep the exercise's source project on .NET Framework 4.8. Initialize the destination before import.
+請讓本練習的來源專案維持在 .NET Framework 4.8。匯入前先初始化目的地。
 
-The helper's destination and schema restrictions apply to explicit imports, not to the required modernization workflow.
+此輔助工具的目的地與結構描述限制適用於明確的匯入，不適用於必要的現代化工作流程。
 
-Only the `dbo.Books` table is supported, with these columns:
+只支援 `dbo.Books` 資料表，且欄位如下：
 
-| Column | Required SQL shape |
+| 欄位 | 要求的 SQL 形式 |
 | --- | --- |
-| `Id` | `int`, non-null, identity, single-column primary key |
-| `Title` | `nvarchar(200)`, non-null |
-| `Author` | `nvarchar(100)`, non-null |
-| `ISBN` | `nvarchar(13)`, nullable |
-| `PublishedYear` | `int`, nullable |
-| `IsActive` | `bit`, non-null |
-| `CreatedDate` | Non-null. Source: `datetime` or `datetime2`. Destination: `datetime2(7)`. |
+| `Id` | `int`、非 null、identity、單欄主鍵 |
+| `Title` | `nvarchar(200)`、非 null |
+| `Author` | `nvarchar(100)`、非 null |
+| `ISBN` | `nvarchar(13)`、可為 null |
+| `PublishedYear` | `int`、可為 null |
+| `IsActive` | `bit`、非 null |
+| `CreatedDate` | 非 null。來源：`datetime` 或 `datetime2`。目的地：`datetime2(7)`。 |
 
-Additional columns, computed columns, custom alias types, temporal tables, and enabled destination triggers are refused.
-Other tables, such as EF migration history and the Azure lab marker, are left alone.
-The helper does not copy relationships or other tables.
-Destination constraints still apply. A rejected insert rolls back the selected set.
+額外欄位、計算欄位、自訂別名型別、時態資料表，以及已啟用的目的地觸發程序都會被拒絕。
+其他資料表，例如 EF 移轉歷程記錄與 Azure 實驗標記，不會被更動。
+此輔助工具不會複製關聯或其他資料表。
+目的地限制仍然適用。被拒絕的插入會回復選定的集合。
 
-Select between 1 and 1,000 distinct positive IDs.
-Missing selected source IDs fail the export without a snapshot.
-Seed rows 1–7 receive no special treatment.
-Matching rows are safe. Different values are conflicts.
-The destination must be separate from the source recorded in the snapshot.
-Source identity uses the named LocalDB endpoint and database, not its changing process name.
-Keep this provenance unchanged when you copy the snapshot.
+請選取 1 到 1,000 個不同的正整數 ID。
+若選定的來源 ID 缺少，匯出會失敗且不會產生快照。
+種子資料列 1–7 不會獲得特殊處理。
+相符的資料列是安全的。不同的值即為衝突。
+目的地必須與快照中記錄的來源不同。
+來源身分使用指定的 LocalDB 端點與資料庫，而非其會變動的處理程序名稱。
+複製快照時，請保持此來源出處資訊不變。
 
-The current Windows identity needs source read and schema-metadata access.
-Resolving an attached MDF also needs visibility of that file in `master.sys.master_files`.
-LocalDB's instance owner normally has these permissions.
-Apply needs destination `SELECT`, `INSERT`, and permission to enable `IDENTITY_INSERT` (`ALTER` on the table).
-Do not grant the deployed application's runtime identity extra migration permissions.
+目前的 Windows 身分需要來源的讀取與結構描述中繼資料存取權限。
+解析已附加的 MDF，也需要能在 `master.sys.master_files` 中看見該檔案。
+LocalDB 的執行個體擁有者通常具備這些權限。
+套用需要目的地的 `SELECT`、`INSERT`，以及啟用 `IDENTITY_INSERT` 的權限（資料表上的 `ALTER`）。
+請勿授予已部署應用程式的執行階段身分額外的移轉權限。
 
 <a id="export-before-the-upgrade"></a>
-## Export from the standalone source
+## 從獨立來源匯出
 
-Use PowerShell from the repository root. Stop debugging after saving your selected records.
+從儲存庫根目錄使用 PowerShell。儲存選定的記錄後，停止偵錯。
 
-First complete [standalone source preparation](../../docs/data-transfer.md#prepare-a-standalone-legacy-source) and create its two sample records.
+先完成[獨立來源準備](../../docs/data-transfer.md#準備獨立的既有應用程式來源)，並建立其兩筆範例記錄。
 
-That procedure creates `.bookcatalog-lab` and the source clone. Use its `Web.config`, not the core learner project's configuration.
+該程序會建立 `.bookcatalog-lab` 與來源複本。請使用它的 `Web.config`，而非核心學員專案的設定。
 
-Replace both placeholders below with your actual selected IDs.
-Use your active record ID and your inactive record ID.
-Do not run the export with the placeholder text.
+將下方兩個預留位置取代為你實際選定的 ID。
+使用你使用中的記錄 ID 與未使用中的記錄 ID。
+請勿以預留位置文字執行匯出。
 
 ```powershell
 $ids = "<active-id>,<inactive-id>"
@@ -127,35 +127,35 @@ dotnet run --project tools\BookCatalog.Data -- export `
 if ($LASTEXITCODE -ne 0) { throw "Source export failed. Inspect the error before retrying the export." }
 ```
 
-`|DataDirectory|` in `AttachDbFilename` resolves to `App_Data` beside that `Web.config`.
-The helper looks up the already attached file.
-It does not attach an MDF or create an empty file if the database is missing.
-If lookup fails, check the legacy app and configuration before you retry.
+`AttachDbFilename` 中的 `|DataDirectory|` 會解析為該 `Web.config` 旁的 `App_Data`。
+此輔助工具會查詢已附加的檔案。
+若資料庫缺少，它不會附加 MDF，也不會建立空檔案。
+若查詢失敗，重試前請先檢查既有應用程式與設定。
 
-Export also accepts a .NET `appsettings.json` source configuration with an existing LocalDB database.
-It does not support an Azure source.
+匯出也接受具有既有 LocalDB 資料庫的 .NET `appsettings.json` 來源設定。
+它不支援 Azure 來源。
 
-Read the snapshot. Confirm the IDs, values, nulls, and inactive records.
-Keep it unchanged as your baseline.
-If you need a new export, use a new filename rather than replacing the original.
-Snapshot files contain application data.
-Keep them under `.bookcatalog-lab`.
-Do not commit or publish them.
-They contain no connection string, password, token, or account credential.
+請讀取快照。確認 ID、值、null 與未使用中的記錄。
+保持它不變，作為你的基準。
+若需要新的匯出，請使用新的檔案名稱，而非取代原始檔案。
+快照檔案含有應用程式資料。
+請將它們保留在 `.bookcatalog-lab` 下。
+請勿提交或發佈它們。
+它們不含連線字串、密碼、權杖或帳戶認證。
 
-## Preview, apply, and verify locally
+## 在本機預覽、套用並驗證
 
-The standalone exercise uses the completed reference and `BookCatalogModernizedLab` as its destination.
+獨立練習使用已完成的參考範例與 `BookCatalogModernizedLab` 作為目的地。
 
-Run it once with `dotnet run --project examples\modernized\src\BookCatalog.Web` from the original repository root. Stop it with Ctrl+C before import.
+從原始儲存庫根目錄以 `dotnet run --project examples\modernized\src\BookCatalog.Web` 執行一次。匯入前以 Ctrl+C 停止它。
 
-Set the configuration file for the following commands:
+為下列指令設定設定檔：
 
 ```powershell
 $targetConfig = "examples\modernized\src\BookCatalog.Web\appsettings.json"
 ```
 
-Preview:
+預覽：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- import `
@@ -164,12 +164,12 @@ dotnet run --project tools\BookCatalog.Data -- import `
 if ($LASTEXITCODE -ne 0) { throw "Import preview failed. Do not apply." }
 ```
 
-Read the printed server and database.
-Check each reported ID. `PREVIEW ONLY` means that no rows changed.
-Preview is a point-in-time check, not a reserved import.
-Apply rechecks the schema and rows inside a serializable transaction.
+請讀取印出的伺服器與資料庫。
+檢查每個回報的 ID。`PREVIEW ONLY` 表示沒有資料列被變更。
+預覽是某個時間點的檢查，不是保留的匯入。
+套用會在可序列化交易內重新檢查結構描述與資料列。
 
-Apply only after you approve that destination:
+只有在你核准該目的地後才套用：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- import `
@@ -179,7 +179,7 @@ dotnet run --project tools\BookCatalog.Data -- import `
 if ($LASTEXITCODE -ne 0) { throw "Import failed. Inspect the error before continuing." }
 ```
 
-Compare the stored values:
+比對儲存的值：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- verify `
@@ -188,66 +188,66 @@ dotnet run --project tools\BookCatalog.Data -- verify `
 if ($LASTEXITCODE -ne 0) { throw "Stored values do not match." }
 ```
 
-To use your own upgraded app, set `$targetConfig` to `shared-legacy-app\src\BookCatalog.Web\appsettings.json` before preview.
+若要使用你自己升級後的應用程式，請在預覽前將 `$targetConfig` 設為 `shared-legacy-app\src\BookCatalog.Web\appsettings.json`。
 
-Use that app for initialization and browser checks too. Reference results don't validate a different learner implementation.
+初始化與瀏覽器檢查也請使用該應用程式。參考範例的結果無法驗證不同的學員實作。
 
-The snapshot preserves `Id`, `Title`, `Author`, `ISBN`, `PublishedYear`, `IsActive`, and `CreatedDate`.
-Strings compare ordinally, including case and trailing spaces.
-Null and empty string are different.
-The helper uses SQL parameters and supplies every field explicitly.
-It does not assign a new ID or invoke model constructors with default dates or active states.
+快照會保留 `Id`、`Title`、`Author`、`ISBN`、`PublishedYear`、`IsActive` 與 `CreatedDate`。
+字串以序數方式比對，包括大小寫與尾隨空格。
+Null 與空字串不同。
+此輔助工具使用 SQL 參數，並明確提供每個欄位。
+它不會指派新的 ID，也不會以預設日期或使用中狀態呼叫模型建構函式。
 
-Snapshots record source timestamp type and scale.
-The snapshot is strict UTF-8 JSON with all version 1 fields present, even when their values are null.
-Unknown or duplicate fields, invalid Unicode, and unsupported versions are refused.
-Timestamps use seven fractional digits without a time-zone suffix.
-They preserve the stored values returned by SqlClient, not the date-only UI display.
-Legacy SQL `datetime` already rounds to its supported precision.
-Export cannot recover the original input before that rounding.
-The helper does not convert timestamps to UTC or substitute the current time.
+快照會記錄來源時間戳記的型別與小數位數。
+快照是嚴格的 UTF-8 JSON，所有版本 1 欄位都存在，即使其值為 null。
+未知或重複的欄位、無效的 Unicode 與不支援的版本都會被拒絕。
+時間戳記使用七位小數位數，且不帶時區尾碼。
+它們保留 SqlClient 傳回的儲存值，而非僅日期的 UI 顯示。
+既有的 SQL `datetime` 已捨入至其支援的精確度。
+匯出無法還原捨入前的原始輸入。
+此輔助工具不會將時間戳記轉換為 UTC，也不會以目前時間取代。
 
-## Optional Azure destination
+## 選用的 Azure 目的地
 
-Do not run these commands until the optional deployment is approved.
-They contact Azure, including for preview and verification.
-Local helper tests do not establish that live Azure permissions or networking work.
+在選用部署獲得核准前，請勿執行這些指令。
+它們會聯絡 Azure，包括預覽與驗證時。
+本機輔助工具測試無法證明即時 Azure 權限或網路可正常運作。
 
-Use the exported snapshot of the records you intend to copy.
-The deployment lab uses [new-record checks](../../07-cloud/deployment.md#publish-your-learner-application), not this import procedure.
+請使用你打算複製的記錄的已匯出快照。
+部署實驗使用[新記錄檢查](../../07-cloud/deployment.md#發佈你的學員應用程式)，而非此匯入程序。
 
-Before this step:
+在此步驟前：
 
-1. Use an approved deployed lab before its resource-group cleanup.
-   The [deployment procedure](../../07-cloud/deployment.md) prepares its resources, schema, and seeds.
-2. Obtain unmodified deployment outputs from `examples\azure\main.bicep`.
-   Keep the outputs object at `.azure-lab\outputs.json`.
-   Each output must retain its `type` and `value` fields.
-3. Confirm the intended subscription, dedicated `rg-bookcatalog-*` resource group, and `BookCatalogLab` database.
-4. Apply the reviewed schema with the Azure lab bootstrap helper first.
-5. Install Azure CLI for this optional operation, if it is not already available.
-6. Sign in as the approved Microsoft Entra **user** configured as the SQL server administrator.
-   Select the deployment's subscription with Azure CLI.
-   A service principal or the app's managed identity is not accepted for this exercise.
-   The user must be able to read their Microsoft Graph user object and the lab's Azure resource metadata.
-   This includes the resource-group tag and SQL server administrator configuration.
-7. Arrange approved, temporary SQL firewall access for your public IP and outbound TCP port 1433.
-   The bootstrap helper removes its own temporary firewall rule when it finishes.
-   This data helper does not create rules. Remove your approved rule after verification.
+1. 在其資源群組清理前，使用已核准的已部署實驗。
+   [部署程序](../../07-cloud/deployment.md)會準備其資源、結構描述與種子資料。
+2. 取得 `examples\azure\main.bicep` 未經修改的部署輸出。
+   將輸出物件保留在 `.azure-lab\outputs.json`。
+   每個輸出都必須保留其 `type` 與 `value` 欄位。
+3. 確認預期的訂閱、專用的 `rg-bookcatalog-*` 資源群組，以及 `BookCatalogLab` 資料庫。
+4. 先以 Azure 實驗 bootstrap 輔助工具套用已審查的結構描述。
+5. 若尚未提供，請為此選用操作安裝 Azure CLI。
+6. 以設定為 SQL 伺服器管理員的已核准 Microsoft Entra **使用者**身分登入。
+   以 Azure CLI 選取部署的訂閱。
+   本練習不接受服務主體或應用程式的受控識別。
+   該使用者必須能讀取自己的 Microsoft Graph 使用者物件，以及實驗的 Azure 資源中繼資料。
+   這包括資源群組標籤與 SQL 伺服器管理員設定。
+7. 安排已核准、暫時的 SQL 防火牆存取，涵蓋你的公開 IP 與輸出 TCP 連接埠 1433。
+   bootstrap 輔助工具完成時會移除自己的暫時防火牆規則。
+   此資料輔助工具不會建立規則。驗證後請移除你已核准的規則。
 
-The [standalone Azure-copy procedure](../../docs/data-transfer.md#optional-azure-copy) keeps firewall cleanup in `finally`, including after an import failure.
+[獨立的 Azure 複製程序](../../docs/data-transfer.md#選修-azure-複製)會將防火牆清理保留在 `finally` 中，包括匯入失敗後。
 
-The helper checks the CLI subscription and AzureCloud environment.
-It checks the signed-in user's object ID against the live SQL administrator.
-It also checks the server resource ID, FQDN, resource-group lab tag, connected database, and schema.
-Output names must match the reviewed template.
-The SQL token must identify the same user and tenant.
-Only Azure CLI credentials are used.
-There is no fallback to a developer IDE or managed identity.
-Tokens remain in memory and are not printed.
-The SQL connection requires encryption and certificate validation.
+此輔助工具會檢查 CLI 訂閱與 AzureCloud 環境。
+它會將登入使用者的物件 ID 與即時的 SQL 管理員比對。
+它也會檢查伺服器資源 ID、FQDN、資源群組實驗標籤、已連線的資料庫與結構描述。
+輸出名稱必須與已審查的範本相符。
+SQL 權杖必須識別相同的使用者與租用戶。
+只會使用 Azure CLI 認證。
+沒有後備到開發人員 IDE 或受控識別的機制。
+權杖保留在記憶體中，不會印出。
+SQL 連線需要加密與憑證驗證。
 
-Preview:
+預覽：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- import `
@@ -256,7 +256,7 @@ dotnet run --project tools\BookCatalog.Data -- import `
 if ($LASTEXITCODE -ne 0) { throw "Cloud import preview failed. Do not apply." }
 ```
 
-Apply after reviewing the identified server, database, and records:
+審查所識別的伺服器、資料庫與記錄後套用：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- import `
@@ -266,7 +266,7 @@ dotnet run --project tools\BookCatalog.Data -- import `
 if ($LASTEXITCODE -ne 0) { throw "Cloud import failed. Inspect the error before continuing." }
 ```
 
-Verify:
+驗證：
 
 ```powershell
 dotnet run --project tools\BookCatalog.Data -- verify `
@@ -275,48 +275,48 @@ dotnet run --project tools\BookCatalog.Data -- verify `
 if ($LASTEXITCODE -ne 0) { throw "Cloud stored-value verification failed." }
 ```
 
-Use either `--target-config` or `--azure-outputs`, never both.
-The helper does not provision resources, apply schema, change permissions, create secrets, or delete the lab.
-Complete the lab's resource and firewall cleanup steps even if data checks fail.
-The [learner record](../../docs/learner-record.md) is an optional place to save those results.
+請使用 `--target-config` 或 `--azure-outputs` 其中之一，絕不要兩者都用。
+此輔助工具不會佈建資源、套用結構描述、變更權限、建立祕密或刪除實驗。
+即使資料檢查失敗，也請完成實驗的資源與防火牆清理步驟。
+[學員記錄](../../docs/learner-record.md)是儲存這些結果的選用位置。
 
-## If a check fails
+## 若檢查失敗
 
-- **A conflicting ID:** inspect the destination and the fields named in the report.
-  Keep the snapshot unchanged so verification still compares against the exported values.
-  There is no force, overwrite, renumber, or delete option.
-- **Unexpected schema:** compare the application's model and reviewed schema.
-  Do not use this helper to repair the database.
-- **Missing source database:** start `.bookcatalog-lab\legacy-source\shared-legacy-app\BookCatalog.sln` with IIS Express in Visual Studio.
-  Do not create an empty MDF as a workaround.
-- **Missing target database:** start the completed reference for the local exercise, or apply the approved Azure schema.
-- **Azure failure:** check the approved user, subscription, permissions, output file, and firewall.
-  Error output deliberately excludes raw authentication and SQL messages that could expose sensitive data.
-- **Interrupted apply:** run `verify`, then preview again.
-  Matching rows are safe on a repeated apply. Conflicting rows still stop it.
+- **衝突的 ID：**檢查目的地與報告中指名的欄位。
+  保持快照不變，讓驗證仍與匯出的值比對。
+  沒有強制、覆寫、重新編號或刪除選項。
+- **未預期的結構描述：**比對應用程式的模型與已審查的結構描述。
+  請勿使用此輔助工具修復資料庫。
+- **缺少來源資料庫：**在 Visual Studio 中以 IIS Express 啟動 `.bookcatalog-lab\legacy-source\shared-legacy-app\BookCatalog.sln`。
+  請勿建立空的 MDF 作為變通方法。
+- **缺少目標資料庫：**為本機練習啟動已完成的參考範例，或套用已核准的 Azure 結構描述。
+- **Azure 失敗：**檢查已核准的使用者、訂閱、權限、輸出檔案與防火牆。
+  錯誤輸出刻意排除可能暴露敏感資料的原始驗證與 SQL 訊息。
+- **套用中斷：**執行 `verify`，然後再次預覽。
+  重複套用時，相符的資料列是安全的。衝突的資料列仍會中止它。
 
-## Maintainer checks
+## 維護者檢查
 
-Unit tests cover strict JSON, required nullable fields, timestamps, exact comparisons, conflicts, CLI modes, and destination/authentication guards:
+單元測試涵蓋嚴格的 JSON、必要的可為 null 欄位、時間戳記、精確比對、衝突、CLI 模式，以及目的地／驗證防護：
 
 ```powershell
 dotnet test tests\BookCatalog.Data.Tests\BookCatalog.Data.Tests.csproj
 ```
 
-The real SQL Server integration test is skipped in that command unless the isolated harness supplies its instance.
-Run the harness on Windows:
+除非隔離的測試框架提供其執行個體，否則該指令會略過真正的 SQL Server 整合測試。
+在 Windows 上執行測試框架：
 
 ```powershell
 .\scripts\Test-DataTransfer.ps1
 ```
 
-The harness creates a uniquely named LocalDB instance and run directory under `.bookcatalog-lab`.
-It creates its own legacy-shaped source and modernized destination.
-It tests attached-file resolution, deterministic export, preview, exact copy, repeat apply, conflicting IDs, mid-transaction SQL failure, schema guards, and source preservation.
-It also tests seven-digit `datetime2` values.
-It drops only its own databases, stops/deletes only its own instance, and removes only its marked run directory.
-It does not connect to `MSSQLLocalDB`, the learner's source, or Azure.
-If cleanup fails, it reports the owned instance and directory instead of deleting unrelated files.
+測試框架會在 `.bookcatalog-lab` 下建立唯一命名的 LocalDB 執行個體與執行目錄。
+它會建立自己的既有形式來源與現代化目的地。
+它會測試已附加檔案解析、確定性匯出、預覽、精確複製、重複套用、衝突 ID、交易中途的 SQL 失敗、結構描述防護與來源保留。
+它也會測試七位小數的 `datetime2` 值。
+它只會卸除自己的資料庫、停止／刪除自己的執行個體，並移除自己已標記的執行目錄。
+它不會連線到 `MSSQLLocalDB`、學員的來源或 Azure。
+若清理失敗，它會回報所擁有的執行個體與目錄，而非刪除無關的檔案。
 
-Azure path tests use mocked CLI responses and token acquisition.
-Live Azure validation remains a separate, explicitly approved check.
+Azure 路徑測試使用模擬的 CLI 回應與權杖取得。
+即時 Azure 驗證仍是另一個需明確核准的檢查。

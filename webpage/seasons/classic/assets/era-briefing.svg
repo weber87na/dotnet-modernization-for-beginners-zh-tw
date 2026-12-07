@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" fill="none">
-  <title>The instructor's mission board</title>
-  <desc>A navy planning board connects three demonstration cards. A compass-like marker and a row of discussion notes suggest preparation and guidance, not completed work.</desc>
+  <title>講師的任務看板</title>
+  <desc>深藍色規劃看板連接三張示範卡片，羅盤般的標記與一排討論筆記暗示準備與引導，而非已完成的工作。</desc>
   <rect x="24" y="29" width="432" height="302" rx="12" fill="#071b29" stroke="#6997a7" stroke-width="2"/>
   <path d="M24 77h432" stroke="#6997a7"/>
-  <text x="45" y="59" fill="#80dfe9" font-family="monospace" font-size="18" letter-spacing="2">MISSION / BRIEFING</text>
+  <text x="45" y="59" fill="#80dfe9" font-family="monospace" font-size="18" letter-spacing="2">任務／簡報</text>
   <circle cx="426" cy="53" r="6" fill="#eda478"/>
   <g stroke="#45b7c6" stroke-width="2">
     <path d="M113 142h85v70h93m-1 0h80v-70"/>
@@ -15,7 +15,7 @@
     <rect x="324" y="105" width="107" height="54" rx="4"/>
   </g>
   <g fill="#edfaff" font-family="monospace" font-size="15">
-    <text x="62" y="134">PREPARE</text><text x="251" y="213">DEMO</text><text x="337" y="137">DISCUSS</text>
+    <text x="62" y="134">準備</text><text x="251" y="213">示範</text><text x="337" y="137">討論</text>
   </g>
   <g stroke="#6997a7" stroke-width="3">
     <path d="M62 153h67m122 79h70"/>

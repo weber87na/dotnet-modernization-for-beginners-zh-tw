@@ -1,35 +1,37 @@
-# Chapter 04: Assess BookCatalog
+# 第 04 章：評估 BookCatalog
 
 <!-- repo-only:start -->
 > [!TIP]
-> **Prefer the web experience?** [Open this page on the course website](https://microsoft.github.io/dotnet-modernization-for-beginners/#/01-assessment) for the best reading experience and navigation.
+> **偏好網頁版體驗嗎？** [在課程網站開啟此頁面](https://microsoft.github.io/dotnet-modernization-for-beginners/#/01-assessment)，可獲得最佳閱讀體驗與導覽。
 <!-- repo-only:end -->
 
-The assessment is the first part of the upgrade process.
-It identifies what must change before an app can be upgraded to the .NET version you specify.
-The modernization agent generates an assessment report through GitHub Copilot in Visual Studio.
+評估是升級流程的第一部分。
+它會找出應用程式升級到你指定的 .NET 版本之前，必須先變更的項目。
+現代化代理程式會透過 Visual Studio 中的 GitHub Copilot 產生評估報告。
 
-We'll use `shared-legacy-app\BookCatalog.sln` inside your learner copy.
-It's the same solution you ran in Setup. Open it in Visual Studio and stop debugging if it's still running.
+我們將使用你學員副本中的 `shared-legacy-app\BookCatalog.sln`。
+這就是你在「設定」階段執行過的同一個方案。在 Visual Studio 中開啟它；如果它還在執行，請停止偵錯。
 
-## Why assess the app?
+## 為什麼要評估應用程式？
 
-The assessment report gives you a starting point for the upgrade. It identifies incompatible APIs, project changes, and package issues.
-You can share the report with your team or management when discussing the work.
-The modernization agent also uses it to prepare the upgrade plan.
+評估報告為升級提供起點。它會找出不相容的 API、專案變更與套件問題。
+你在與團隊或管理階層討論這項工作時，可以分享這份報告。
+現代化代理程式也會用它來準備升級計畫。
 
-## Ask for an assessment
+## 要求進行評估
 
-Open **GitHub Copilot Chat**. First, send just `@Modernize`.
-This opens the modernization agent, which scans the solution and asks what you want to do.
-You don't always have to start with only `@Modernize`, but it lets Copilot see what it's working with.
+開啟 **GitHub Copilot Chat**。先只傳送 `@Modernize`。
+這會開啟現代化代理程式，它會掃描方案並詢問你想做什麼。
+你不一定要每次都只從 `@Modernize` 開始，但這樣能讓 Copilot 先了解它要處理的內容。
 
-**Guided mode** pauses between stages so you can review the assessment and plan before approving more work.
-A **scenario** tracks one upgrade, including its reports, decisions, and task progress.
-The agent saves those files in a scenario folder.
+**Guided mode（引導模式）** 會在各階段之間暫停，讓你在核准後續工作之前，先檢閱評估與計畫。
+**scenario（情境）** 會追蹤一次升級，包括其報告、決策與任務進度。
+代理程式會把這些檔案儲存在情境資料夾中。
 
-Instead of selecting a suggestion, use the request below to name the solution and stop after assessment.
-The solution path keeps the repository's other samples and tools outside this assessment.
+不要選取建議項目，改用下方要求，指定方案並在評估後停止。
+方案路徑可讓儲存庫中的其他範例與工具不納入這次評估。
+
+以下給 Copilot 的指令保留英文，請直接貼上使用：
 
 ```text
 @Modernize Assess only shared-legacy-app\BookCatalog.sln for .NET 10 in Guided mode.
@@ -37,64 +39,64 @@ Show the assessment path and scenario folder.
 Stop before planning or changing application code. Don't create Git commits.
 ```
 
-The agent may ask permission to inspect Git information or run the assessment.
-Approve those requests for this learner copy. Don't approve a commit or application upgrade during this step.
+代理程式可能會要求權限，以檢視 Git 資訊或執行評估。
+請核准這些針對此學員副本的要求。在這個步驟中，不要核准提交或應用程式升級。
 
-Visual Studio usually opens the report when the assessment finishes.
-If it doesn't, open the generated report yourself.
-The usual location is `.github\upgrades\<scenarioId>\assessment.md`.
-The agent chooses `<scenarioId>`.
-Use the directory it reports, not a directory you create yourself.
-Ask for the full path if it's unclear which directory contains `.github`.
+評估完成時，Visual Studio 通常會開啟報告。
+如果沒有，請自行開啟產生的報告。
+常見位置是 `.github\upgrades\<scenarioId>\assessment.md`。
+`<scenarioId>` 由代理程式選定。
+請使用它回報的目錄，不要使用你自行建立的目錄。
+如果不清楚哪個目錄包含 `.github`，請要求它提供完整路徑。
 
-This is [an example assessment](../examples/assessments/bookcatalog/README.md) from a previous run.
+這是先前一次執行產生的[評估範例](../examples/assessments/bookcatalog/README.md)。
 
-Visual Studio may also open the **Upgrade Agent Dashboard**, a web page for tracking the modernization.
-If it doesn't, tell Copilot `@Modernize open the web version of the dashboard`.
-The dashboard looks like the example below.
+Visual Studio 也可能開啟 **Upgrade Agent Dashboard**，這是一個追蹤現代化進度的網頁。
+如果沒有開啟，請告訴 Copilot `@Modernize open the web version of the dashboard`（指令保留英文）。
+儀表板的外觀如下方範例所示。
 
-![The recorded Upgrade Agent Dashboard shows BookCatalog's completed assessment and the next planning stage.](../examples/assessments/bookcatalog/images/ch1-2-dashboard-assessment.png)
+![記錄中的 Upgrade Agent Dashboard 顯示 BookCatalog 已完成的評估，以及下一個規劃階段。](../examples/assessments/bookcatalog/images/ch1-2-dashboard-assessment.png)
 
-[Open the full-size dashboard screenshot](../examples/assessments/bookcatalog/images/ch1-2-dashboard-assessment.png).
+[開啟完整尺寸的儀表板螢幕擷取畫面](../examples/assessments/bookcatalog/images/ch1-2-dashboard-assessment.png)。
 
-## Read the report in a useful order
+## 以實用的順序閱讀報告
 
 <a id="separate-compatibility-from-priority"></a>
 <a id="trace-a-finding-into-the-application"></a>
 <a id="your-decision-can-this-finding-wait"></a>
 
-The supplied BookCatalog assessment has these sections:
+提供的 BookCatalog 評估包含以下章節：
 
-| Report section | What to check |
+| 報告章節 | 要檢查的內容 |
 | --- | --- |
-| **Executive Summary** | One web project, moving from `net48` (.NET Framework 4.8) to `net10.0` (.NET 10). These are target-framework names. |
-| **Projects Compatibility** | The `BookCatalog.Web.csproj` row describes the older project-file format that needs conversion |
-| **Top API Migration Challenges** | `System.Web` contains the old web APIs. Its MVC 5 APIs need ASP.NET Core replacements. |
-| **Project Details** | File and API entries locate the affected code. Binding redirects choose which compiled library version .NET Framework loads. |
+| **Executive Summary** | 一個 Web 專案，從 `net48`（.NET Framework 4.8）移轉到 `net10.0`（.NET 10）。這些是目標架構名稱。 |
+| **Projects Compatibility** | `BookCatalog.Web.csproj` 這一列說明了需要轉換的舊式專案檔格式 |
+| **Top API Migration Challenges** | `System.Web` 包含舊的 Web API。其 MVC 5 API 需要 ASP.NET Core 的替代方案。 |
+| **Project Details** | 檔案與 API 項目可定位受影響的程式碼。繫結重新導向（binding redirects）決定 .NET Framework 載入哪個已編譯的程式庫版本。 |
 
-The sample assessment report lists **89 incompatible API findings** and **three binding redirect issues**.
-_Those counts describe that run. Your results may differ._
-The report calls a compiled library an **assembly**.
-ASP.NET Core handles dependencies differently, so the old redirects aren't settings to copy into the upgraded app.
+範例評估報告列出 **89 項不相容 API 發現**與**三項繫結重新導向問題**。
+_這些數量描述的是那一次執行。你的結果可能不同。_
+報告把已編譯的程式庫稱為 **assembly（組件）**。
+ASP.NET Core 處理相依性的方式不同，因此舊的重新導向設定不是要複製到升級後應用程式的設定。
 
-The report also lists zero packages in its aggregate table, but seven package issues in the project row.
-Don't read that zero as proof that there are no package changes.
-Open `shared-legacy-app\src\BookCatalog.Web\packages.config` to see the legacy package list.
-Ask the agent to explain any mismatch before you approve its package choices.
+報告的彙總表格也列出套件數量為零，但專案列中有七項套件問題。
+不要把那個零解讀為沒有套件變更的證明。
+開啟 `shared-legacy-app\src\BookCatalog.Web\packages.config`，查看既有的套件清單。
+在核准代理程式的套件選擇之前，請它解釋任何不一致之處。
 
 <a id="what-the-numbers-do-not-prove"></a>
-Issue counts aren't an estimate of upgrade time.
-Read the affected code and proposed change, not only the severity icon.
+問題數量並不等於升級時間的估計。
+請閱讀受影響的程式碼與建議的變更，而不只是看嚴重性圖示。
 
 <a id="add-a-preference-copilot-can-use"></a>
-## Add a preference that the modernization agent will later use
+## 加入現代化代理程式之後會用到的偏好
 
 <a id="tell-the-agent-what-must-survive"></a>
-You don't need to edit the assessment report. But you can if you need to adjust its content.
-Keep it unchanged if it describes the right app and target.
-If you want to add a requirement, either edit the report or ask the agent to add it.
+你不需要編輯評估報告。但如果需要調整其內容，你可以編輯。
+如果報告描述的是正確的應用程式與目標，請保持不變。
+如果想加入一項需求，你可以編輯報告，或請代理程式加入。
 
-For example, open the generated `assessment.md` and add this at the bottom:
+例如，開啟產生的 `assessment.md`，並在底部加入以下內容（範例文字保留英文）：
 
 ```text
 ## Application requirements
@@ -103,14 +105,14 @@ Keep the current book-list page and forms.
 Upgrade the framework without redesigning the interface.
 ```
 
-Save the file. Then send this in the same chat:
+儲存檔案。然後在同一個聊天中傳送以下指令（指令保留英文）：
 
 ```text
 @Modernize Read the Application requirements I added to assessment.md.
 Use them when planning. Don't change application code or execute the upgrade yet.
 ```
 
-To have the agent make the edit instead, send this request rather than editing the file yourself:
+若要改由代理程式進行編輯，請傳送以下要求，不要自行編輯檔案（指令保留英文）：
 
 ```text
 @Modernize Add an Application requirements section to this scenario's assessment.md.
@@ -118,27 +120,27 @@ Add: Keep the current book-list page and forms. Don't redesign the interface.
 Use it when planning. Don't change application code or execute the upgrade yet.
 ```
 
-Check the saved `assessment.md` after either method.
-If you made no changes, move directly to the next section.
+無論使用哪種方法，之後都要檢查已儲存的 `assessment.md`。
+如果你沒有做任何變更，直接前往下一節即可。
 
-![Read the assessment, check its findings, and add an application requirement only if needed.](../docs/illustrations/investigation-light.svg)
+![閱讀評估、檢查其發現，只有在需要時才加入應用程式需求。](../docs/illustrations/investigation-light.svg)
 
-## Save the assessment for planning
+## 儲存評估以供規劃使用
 
-Keep the generated report and scenario files in your learner copy of this repo.
-They record the starting findings for the plan and for later discussions with your team or management.
-If you changed the report, note the explanation of your change with it.
+把產生的報告與情境檔案保留在你此儲存庫的學員副本中。
+它們記錄了計畫的起始發現，也可供之後與團隊或管理階層討論。
+如果你變更了報告，請把變更說明一併記錄。
 
-In Visual Studio, open **View > Git Changes**.
-Expect to see assessment and scenario files. You shouldn't see any converted application files.
-The next chapter starts from this assessment in the same GitHub Copilot modernization chat.
+在 Visual Studio 中，開啟 **View > Git Changes**。
+你應該會看到評估與情境檔案，不應該看到任何已轉換的應用程式檔案。
+下一章會在同一個 GitHub Copilot 現代化聊天中，從這份評估開始。
 
-## If the assessment differs or fails
+## 如果評估結果不同或失敗
 
-For a restore error, restore packages and rebuild `BookCatalog.sln`, then ask the agent to retry the assessment.
-For the wrong application or target, correct those details in chat and regenerate the report before planning.
+若發生還原錯誤，請還原套件並重新建置 `BookCatalog.sln`，然後請代理程式重試評估。
+若應用程式或目標錯誤，請在聊天中更正那些詳細資料，並在規劃前重新產生報告。
 
-If chat loses the scenario, send:
+如果聊天遺失了情境，請傳送（指令保留英文）：
 
 ```text
 @Modernize Find the existing BookCatalog .NET 10 assessment in this learner copy.
@@ -146,12 +148,12 @@ Show its scenario folder and assessment.md path.
 Don't create a second assessment or start the upgrade.
 ```
 
-Use that scenario for the next chapter.
+下一章請使用該情境。
 
-**[Next: Shape the upgrade plan](../05-planning/README.md)**
+**[下一章：擬定升級計畫](../05-planning/README.md)**
 
-## Reference
+## 參考
 
-- [Visual Studio upgrade walkthrough](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/how-to-upgrade-with-github-copilot?pivots=visualstudio)
-- [Upgrade concepts and flow modes](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/concepts)
-- [Previous BookCatalog sample run](../examples/assessments/bookcatalog/README.md)
+- [Visual Studio 升級操作說明](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/how-to-upgrade-with-github-copilot?pivots=visualstudio)
+- [升級概念與流程模式](https://learn.microsoft.com/dotnet/core/porting/github-copilot-upgrade/concepts)
+- [先前的 BookCatalog 範例執行](../examples/assessments/bookcatalog/README.md)

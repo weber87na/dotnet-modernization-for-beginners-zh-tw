@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="500" viewBox="0 0 520 500" fill="none">
-  <title>The library after the upgrade</title>
-  <desc>An open book floats above a circular archive. Fine circuits connect the pages to a surrounding network of nodes.</desc>
+  <title>升級後的圖書館</title>
+  <desc>一本打開的書漂浮在圓形檔案庫上方，細緻的電路將書頁連接到周圍的節點網路。</desc>
   <defs>
     <linearGradient id="pages" x1="161" y1="178" x2="349" y2="316" gradientUnits="userSpaceOnUse">
       <stop stop-color="#eff8e7"/><stop offset="1" stop-color="#a9ceba"/>
