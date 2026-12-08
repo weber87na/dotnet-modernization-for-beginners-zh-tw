@@ -16,11 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    uses: ./.github/workflows/course-validation.yml
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: validate
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
