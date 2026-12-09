@@ -29,12 +29,9 @@ const recordedBookCatalogFiles = [
     "ch3-2-most-tasks-complete"].map(name => `examples/assessments/bookcatalog/images/${name}.png`)
 ];
 
-test("the shared page head includes Clarity tracking", () => {
+test("the shared page does not load Microsoft Clarity", () => {
   const html = read("webpage/index.html");
-  const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
-  assert.ok(head, "The shared page must have a head element.");
-  assert.match(head, /<script type="text\/javascript">[\s\S]*https:\/\/www\.clarity\.ms\/tag\/[\s\S]*"ynx84zjbvb"[\s\S]*<\/script>/);
-  assert.equal(html.match(/https:\/\/www\.clarity\.ms\/tag\//g)?.length, 1);
+  assert.doesNotMatch(html, /clarity\.ms|ynx84zjbvb/i);
 });
 
 test("the published site retains the shared page shell", {
