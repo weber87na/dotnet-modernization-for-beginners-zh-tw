@@ -64,7 +64,7 @@ npm run preview
 
 | 檔案 | 職責 |
 | --- | --- |
-| `index.html` | 共用頁面外殼與 Microsoft Clarity 追蹤指令碼 |
+| `index.html` | 共用頁面外殼 |
 | `scripts/chapters.js` | 章節順序、穩定識別字與參考路由 |
 | `scripts/reader.js` | Markdown、連結、主題插圖與程式碼複製 |
 | `scripts/illustrations.js` | 插圖位置、圖說與文字說明 |
@@ -182,8 +182,7 @@ README 文字變更只需要一般的網站建置。
 
 閱讀器將進度儲存在此瀏覽器中。
 
-網站也使用 Microsoft Clarity 進行使用情況分析。其指令碼從 `www.clarity.ms` 載入，並將使用資料傳送給 Microsoft Clarity。
-追蹤程式碼位於共用的 `index.html` head 中，因此會為每個章節與參考頁面載入。
+繁體中文版不載入 Microsoft Clarity 追蹤程式碼。
 
 完成表示學員在遵循指示後標記了該步驟。它並不表示網站已測試該應用程式。
 
